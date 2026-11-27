@@ -30,5 +30,344 @@
  window.VoltsEmbed={show,hide};
 })();
 </script>
+ 
+<style>
+#volts-store {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 5, 8, .96);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-y: auto;
+    pointer-events: auto;
+}
+
+#volts-store * { box-sizing: border-box; }
+
+.vs-container {
+    width: min(1050px, 94%);
+    margin: 35px auto;
+}
+
+.vs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292929;
+    padding-bottom: 20px;
+}
+
+.vs-logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.vs-logo span { color: #ed2525; }
+
+.vs-subtitle {
+    color: #999;
+    font-size: 12px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+#vs-close {
+    border: 1px solid #444;
+    background: #191919;
+    color: white;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#vs-close:hover { background: #b51d1d; }
+
+.vs-welcome {
+    margin: 28px 0;
+}
+
+.vs-welcome h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.vs-welcome p {
+    color: #999;
+    font-size: 14px;
+    margin: 0;
+}
+
+.vs-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.vs-tab {
+    background: #171717;
+    color: #aaa;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    padding: 13px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.vs-tab.active {
+    background: #a71919;
+    border-color: #ed3030;
+    color: white;
+}
+
+.vs-section { display: none; }
+.vs-section.active { display: block; }
+
+.vs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.vs-card {
+    background: linear-gradient(145deg, #1b1b1b, #101010);
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 205px;
+    position: relative;
+    overflow: hidden;
+}
+
+.vs-card:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #c52222;
+}
+
+.vs-card h3 {
+    margin: 5px 0 12px;
+    font-size: 20px;
+}
+
+.vs-card p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 55px;
+}
+
+.vs-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.vs-bonus {
+    color: #ff5555;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.vs-coming {
+    display: inline-block;
+    background: #292020;
+    color: #ff7777;
+    border: 1px solid #713030;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.vs-info {
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 18px;
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.vs-footer {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    padding: 30px 0 15px;
+}
+
+@media(max-width: 500px) {
+    .vs-container { margin: 18px auto; }
+    .vs-welcome h1 { font-size: 24px; }
+    .vs-logo { font-size: 21px; }
+}
+</style>
+
+<div id="volts-store">
+    <div class="vs-container">
+
+        <header class="vs-header">
+            <div>
+                <div class="vs-logo">VOLTS <span>STORE</span></div>
+                <div class="vs-subtitle">LOJA OFICIAL • ROLEPLAY</div>
+            </div>
+            <button id="vs-close">FECHAR ✕</button>
+        </header>
+
+        <div class="vs-welcome">
+            <h1>Loja Volts RP</h1>
+            <p>Confira os benefícios e itens exclusivos disponíveis no servidor.</p>
+        </div>
+
+        <nav class="vs-tabs">
+            <button class="vs-tab active" data-tab="vips">VIPs</button>
+            <button class="vs-tab" data-tab="coins">Volts Coins</button>
+            <button class="vs-tab" data-tab="exclusive">VOLTS EXCLUSIVOS</button>
+        </nav>
+
+        <section class="vs-section active" id="vs-vips">
+            <div class="vs-grid">
+
+                <article class="vs-card">
+                    <div class="vs-icon">🥉</div>
+                    <h3>VIP Bronze</h3>
+                    <p>Adquira o plano Bronze e receba benefícios VIP no Volts RP.</p>
+                    <div class="vs-bonus">+150 VOLTS COINS</div>
+                    <span class="vs-coming">EM BREVE</span>
+                </article>
+
+                <article class="vs-card">
+                    <div class="vs-icon">🥇</div>
+                    <h3>VIP Gold</h3>
+                    <p>Um plano especial para quem quer evoluir sua experiência.</p>
+                    <div class="vs-bonus">+320 VOLTS COINS</div>
+                    <span class="vs-coming">EM BREVE</span>
+                </article>
+
+                <article class="vs-card">
+                    <div class="vs-icon">💎</div>
+                    <h3>VIP Platinum</h3>
+                    <p>Um dos planos VIP mais completos do servidor.</p>
+                    <div class="vs-bonus">+480 VOLTS COINS</div>
+                    <span class="vs-coming">EM BREVE</span>
+                </article>
+
+                <article class="vs-card">
+                    <div class="vs-icon">⚡</div>
+                    <h3>VIP Volts RP</h3>
+                    <p>O plano especial para quem quer fazer parte do topo.</p>
+                    <div class="vs-bonus">+740 VOLTS COINS</div>
+                    <span class="vs-coming">EM BREVE</span>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="vs-section" id="vs-coins">
+            <div class="vs-info">
+                <strong style="color:white">O que são Volts Coins?</strong><br>
+                Uma moeda especial do Volts RP. Você pode receber Volts Coins
+                adquirindo planos VIP ou participando de eventos oficiais do servidor.
+            </div>
+
+            <div class="vs-grid">
+                <article class="vs-card">
+                    <div class="vs-icon">⚡</div>
+                    <h3>Volts Coins</h3>
+                    <p>Receba moedas bônus ao adquirir um dos planos VIP disponíveis.</p>
+                    <span class="vs-coming">BÔNUS VIP</span>
+                </article>
+
+                <article class="vs-card">
+                    <div class="vs-icon">🎉</div>
+                    <h3>Eventos</h3>
+                    <p>Participe dos eventos oficiais e tenha a oportunidade de ganhar moedas.</p>
+                    <span class="vs-coming">EVENTOS DO SERVIDOR</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="vs-section" id="vs-exclusive">
+            <div class="vs-grid">
+
+                <article class="vs-card">
+                    <div class="vs-icon">🏠</div>
+                    <h3>Casas Exclusivas</h3>
+                    <p>Utilize Volts Coins para adquirir propriedades especiais no servidor.</p>
+                    <span class="vs-coming">EM BREVE</span>
+                </article>
+
+                <article class="vs-card">
+                    <div class="vs-icon">🚘</div>
+                    <h3>Vagas Extras</h3>
+                    <p>Expanda sua garagem com espaços adicionais para seus veículos.</p>
+                    <span class="vs-coming">EM BREVE</span>
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="vs-footer">
+            VOLTS ROLEPLAY • LOJA OFICIAL
+        </footer>
+    </div>
+</div>
+
+<script>
+(function () {
+    const store = document.getElementById('volts-store');
+    const close = document.getElementById('vs-close');
+    const tabs = document.querySelectorAll('.vs-tab');
+    const sections = document.querySelectorAll('.vs-section');
+
+    function openStore() {
+        store.style.display = 'block';
+    }
+
+    function closeStore() {
+        store.style.display = 'none';
+    }
+
+    close.addEventListener('click', closeStore);
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            const selected = tab.dataset.tab;
+
+            tabs.forEach(function (item) {
+                item.classList.remove('active');
+            });
+
+            sections.forEach(function (section) {
+                section.classList.remove('active');
+            });
+
+            tab.classList.add('active');
+            document.getElementById('vs-' + selected).classList.add('active');
+        });
+    });
+
+    if (window.cef && typeof window.cef.on === 'function') {
+        window.cef.on('volts:storeOpen', openStore);
+    }
+
+    window.VoltsStore = {
+        open: openStore,
+        close: closeStore
+    };
+})();
+</script>
+ 
 </body>
 </html>
