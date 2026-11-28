@@ -551,13 +551,14 @@ function showSection(id, button) {
 
 function closeStore() {
     try {
-        if (window.StoreBridge && typeof window.StoreBridge.close === 'function') {
-            window.StoreBridge.close();
+        if (window.AndroidStoreBridge &&
+            typeof window.AndroidStoreBridge.close === 'function') {
+            window.AndroidStoreBridge.close();
             return;
         }
-    } catch (e) {}
-
-    window.dispatchEvent(new CustomEvent('volts:storeClose'));
+    } catch (e) {
+        console.error('Erro ao fechar loja:', e);
+    }
 }
 
 function comingSoon() {
