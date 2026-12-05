@@ -38,6 +38,21 @@ body{display:grid;place-items:center;overflow:hidden}
 @media(max-width:950px){.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.vehicle-grid{grid-template-columns:1fr}}
 
+
+
+/* MAP EDITOR */
+.map-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:14px}
+.map-panel{background:linear-gradient(145deg,#151821,#101219);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.map-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.map-controls .btn{padding:12px 7px}
+.map-axis{font-size:9px;color:#ff8792;font-weight:900;letter-spacing:1px;margin:15px 0 7px}
+.map-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+.map-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:#0b0e14;border:1px solid #292f3b;border-radius:8px;color:#dce0e8;font-size:10px}
+.map-item.active{border-color:var(--red);background:rgba(229,45,64,.1)}
+.map-item button{padding:7px 9px}
+.map-help{padding:12px;border:1px solid #343a48;background:#111722;border-radius:9px;color:#aeb5c3;font-size:10px;line-height:1.7;margin-top:12px}
+.map-field{width:100%;margin:5px 0}
+@media(max-width:850px){.map-layout{grid-template-columns:1fr}}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><b><span>TK</span>DEV</b><small>VOLTS ROLEPLAY • STAFF</small></div>
@@ -52,7 +67,7 @@ body{display:grid;place-items:center;overflow:hidden}
 <button data-page="punish"><span class="ico">⚑</span>Punições</button>
 <button data-page="commands"><span class="ico">⌘</span>Comandos</button>
 <button data-page="logs"><span class="ico">≡</span>Logs Painel</button>
-<button data-page="teleports"><span class="ico">⌖</span>Teleportes</button>
+<button data-page="teleports"><span class="ico">⌖</span>Teleportes</button>\n<button data-page="mapeditor"><span class="ico">▦</span>Editor de Mapa</button>
 <button class="exit" id="exit"><span class="ico">↪</span>Sair</button>
 </nav><div class="side-foot">PAINEL ADMINISTRATIVO<br>Desenvolvido por <b>TKDEV</b></div></aside>
 <main class="main"><header class="top"><div class="top-title">⚙ &nbsp; Painel Admin</div><div class="top-right"><button class="bell" title="Notificações">♧<i class="dot"></i></button><div class="staff"><div class="avatar" id="avatar">S</div><div><b id="staffName">Staff</b><small id="staffRole">Equipe</small></div></div></div></header>
@@ -112,7 +127,46 @@ body{display:grid;place-items:center;overflow:hidden}
   <div class="vehicle-note"><b>COMANDOS ADMINISTRATIVOS</b><br>• Spawn: cria o veículo selecionado próximo ao Staff.<br>• Entrada automática no motorista e remoção pelo comando <b>/dv</b> precisam da integração no GameMode.<br>• Apenas contas autorizadas pela validação Staff do servidor podem executar essas ações.</div>
 </div>
 </section>
-</div></main></div><div class="embed-modal" id="embedModal" onclick="if(event.target===this)closeEmbedModal()">
+
+<section class="page" id="page-mapeditor">
+ <div class="eyebrow">CONSTRUÇÃO DO SERVIDOR</div><h1>Editor de Mapa</h1>
+ <p class="muted">Crie objetos, selecione-os e ajuste posição e rotação pelo painel. As alterações são salvas no banco do servidor.</p>
+ <div class="map-layout">
+  <div>
+   <div class="map-panel">
+    <div class="section-title" style="margin-top:0">Criar objeto</div>
+    <div class="toolbar"><input class="field" id="mapModel" type="number" min="1" max="20000" placeholder="ID do modelo do objeto"><button class="btn" onclick="mapCreate()">CRIAR NO MEU LOCAL</button></div>
+    <div class="section-title">Objetos salvos</div><div class="map-list" id="mapObjects"><div class="empty">Carregando objetos...</div></div>
+   </div>
+   <div class="map-panel" style="margin-top:14px">
+    <div class="section-title" style="margin-top:0">Remover construção original do GTA</div>
+    <p class="muted">Informe o ID do modelo e a remoção será aplicada ao redor da posição atual do seu personagem. O servidor reaplica a regra para quem entrar depois.</p>
+    <input class="field map-field" id="buildingModel" type="number" min="1" max="20000" placeholder="ID do modelo da construção">
+    <input class="field map-field" id="buildingRadius" type="number" min="1" max="500" value="100" placeholder="Raio em metros">
+    <button class="btn danger" onclick="mapRemoveBuilding()">REMOVER CONSTRUÇÃO NESTA ÁREA</button>
+    <div class="section-title">Regras de remoção salvas</div><div class="map-list" id="mapRemovals"><div class="empty">Nenhuma regra salva.</div></div>
+    <div class="map-help">A remoção é específica por jogador no GTA/open.mp. Para restaurar uma construção, remova a regra salva e reconecte os jogadores; a API não restaura o modelo removido instantaneamente na sessão atual.</div>
+   </div>
+  </div>
+  <div class="map-panel">
+   <div class="section-title" style="margin-top:0">Transformar objeto selecionado</div>
+   <p class="muted" id="mapSelectedInfo">Nenhum objeto selecionado.</p>
+   <div class="map-axis">MOVER • PASSO DE 0,25 METRO</div>
+   <div class="map-controls">
+    <button class="btn secondary" onclick="mapAdjust('move','x',-0.25)">X −</button><button class="btn secondary" onclick="mapAdjust('move','y',-0.25)">Y −</button><button class="btn secondary" onclick="mapAdjust('move','z',-0.25)">Z −</button>
+    <button class="btn secondary" onclick="mapAdjust('move','x',0.25)">X +</button><button class="btn secondary" onclick="mapAdjust('move','y',0.25)">Y +</button><button class="btn secondary" onclick="mapAdjust('move','z',0.25)">Z +</button>
+   </div>
+   <div class="map-axis">GIRAR • PASSO DE 5 GRAUS</div>
+   <div class="map-controls">
+    <button class="btn secondary" onclick="mapAdjust('rotate','x',-5)">RX −</button><button class="btn secondary" onclick="mapAdjust('rotate','y',-5)">RY −</button><button class="btn secondary" onclick="mapAdjust('rotate','z',-5)">RZ −</button>
+    <button class="btn secondary" onclick="mapAdjust('rotate','x',5)">RX +</button><button class="btn secondary" onclick="mapAdjust('rotate','y',5)">RY +</button><button class="btn secondary" onclick="mapAdjust('rotate','z',5)">RZ +</button>
+   </div>
+   <button class="btn danger" style="width:100%;margin-top:12px" onclick="mapDelete()">APAGAR OBJETO SELECIONADO</button>
+   <div class="map-help">Os botões alteram o objeto no mundo do jogo. A posição e a rotação são gravadas automaticamente.</div>
+  </div>
+ </div>
+</section>
+\n</div></main></div><div class="embed-modal" id="embedModal" onclick="if(event.target===this)closeEmbedModal()">
   <div class="embed-modal-box">
     <div class="embed-modal-head"><div><div class="eyebrow">VOLTS RP • COMUNICAÇÃO</div><h2 id="embedModalTitle">Novo anúncio</h2><p class="muted">A mensagem será enviada para todos os jogadores conectados.</p></div><button class="btn secondary" type="button" onclick="closeEmbedModal()">FECHAR ✕</button></div>
     <div class="embed-form-grid">
@@ -198,7 +252,7 @@ document.querySelectorAll('.vehicle-category').forEach(b=>b.addEventListener('cl
 
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
 function emit(name,data={}){if(!window.cef||typeof window.cef.emit!=='function'){toast('Comunicação com o servidor indisponível.');return false}window.cef.emit(name,data);return true}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const p=$('page-'+name);if(p)p.classList.add('active');if(name==='players')request('players');if(name==='logs')request('logs');if(name==='teleports')request('teleports');if(name==='staff')request('staff');if(name==='carros')renderAdminVehicles()}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const p=$('page-'+name);if(p)p.classList.add('active');if(name==='players')request('players');if(name==='logs')request('logs');if(name==='teleports')request('teleports');if(name==='staff')request('staff');if(name==='carros')renderAdminVehicles();if(name==='mapeditor')request('mapeditor')}
 document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 const commandSearch=$('commandSearch');
 if(commandSearch)commandSearch.addEventListener('input',()=>{const q=commandSearch.value.trim().toLocaleLowerCase('pt-BR');let visible=0;document.querySelectorAll('.command-card').forEach(card=>{const match=card.dataset.command.toLocaleLowerCase('pt-BR').includes(q);card.style.display=match?'flex':'none';if(match)visible++});$('commandsCount').textContent=visible+' COMANDO'+(visible===1?'':'S');$('commandsEmpty').style.display=visible?'none':'block'});
@@ -233,9 +287,54 @@ function showPlayerProfile(p){$('profileTitle').textContent=`${p.name||'Jogador'
 function setLogs(items){const el=$('logsList'),home=$('homeLogs');const render=target=>{target.replaceChildren();if(!Array.isArray(items)||!items.length){target.innerHTML='<div class="empty">Nenhum registro disponível.</div>';return}items.slice(0,30).forEach(x=>{const row=document.createElement('div');row.className='log-row';row.innerHTML=`<span><b>${esc(x.staff||'Staff')}</b> • ${esc(x.action||'Ação')} <small>${esc(x.details||'')}</small></span><small>${esc(x.time||'')}</small>`;target.appendChild(row)})};render(el);render(home)}
 function setTeleports(items){const el=$('teleportsList');el.replaceChildren();if(!Array.isArray(items)||!items.length){el.innerHTML='<div class="empty">Nenhum teleporte salvo.</div>';return}items.forEach(x=>{const row=document.createElement('div');row.className='log-row';row.innerHTML=`<span><b>${esc(x.name)}</b><br><small>${esc(x.creator||'')}</small></span><button class="btn secondary">USAR</button>`;row.querySelector('button').addEventListener('click',()=>action('use_teleport','',{name:String(x.name)}));el.appendChild(row)})}
 function onEvent(name,fn){if(window.cef&&typeof window.cef.on==='function')window.cef.on(name,value=>{let data=value;if(typeof value==='string'){try{data=JSON.parse(value)}catch(e){data=value}}fn(data)})}
+
+let mapObjects=[],mapSelectedId=0;
+function mapCreate(){
+ const model=Number($('mapModel').value);
+ if(!Number.isInteger(model)||model<1||model>20000){toast('Informe um ID de modelo válido.');return}
+ emit('volts:staffAction',{action:'map_editor',mapAction:'create',model});
+}
+function mapAdjust(kind,axis,value){
+ if(!staffAuthorized||!mapSelectedId){toast('Selecione um objeto primeiro.');return}
+ emit('volts:staffAction',{action:'map_editor',mapAction:kind,axis,value,id:mapSelectedId});
+}
+function mapDelete(){
+ if(!mapSelectedId)return toast('Selecione um objeto primeiro.');
+ if(confirm('Apagar definitivamente este objeto salvo do mapa?'))emit('volts:staffAction',{action:'map_editor',mapAction:'delete',id:mapSelectedId});
+}
+function mapRemoveBuilding(){
+ const model=Number($('buildingModel').value),radius=Number($('buildingRadius').value||100);
+ if(!Number.isInteger(model)||model<1||model>20000)return toast('Informe um ID de modelo válido.');
+ if(!confirm('Remover o modelo '+model+' ao redor da sua posição atual e salvar a regra para o servidor?'))return;
+ emit('volts:staffAction',{action:'map_editor',mapAction:'remove_building',model,radius});
+}
+function setMapObjects(items){
+ mapObjects=Array.isArray(items)?items:[];const list=$('mapObjects');list.replaceChildren();
+ if(!mapObjects.length){list.innerHTML='<div class="empty">Nenhum objeto salvo no mapa.</div>';mapSelectedId=0;$('mapSelectedInfo').textContent='Nenhum objeto selecionado.';return}
+ mapObjects.forEach(o=>{
+  const row=document.createElement('div');row.className='map-item'+(Number(o.id)===mapSelectedId?' active':'');
+  row.innerHTML='<span><b>Modelo '+esc(o.model)+'</b><br><small>ID salvo '+esc(o.id)+' • X '+esc(o.x)+' / Y '+esc(o.y)+' / Z '+esc(o.z)+'</small></span><button class="btn secondary">SELECIONAR</button>';
+  row.querySelector('button').addEventListener('click',()=>{mapSelectedId=Number(o.id);emit('volts:staffAction',{action:'map_editor',mapAction:'select',id:mapSelectedId});setMapObjects(mapObjects)});
+  list.appendChild(row);
+ });
+ const selected=mapObjects.find(o=>Number(o.id)===mapSelectedId);
+ $('mapSelectedInfo').textContent=selected?('Modelo '+selected.model+' • X '+selected.x+' • Y '+selected.y+' • Z '+selected.z):'Selecione um objeto na lista.';
+ if(!selected&&mapObjects.length){mapSelectedId=Number(mapObjects[0].id);setMapObjects(mapObjects)}
+}
+
+function setMapRemovals(items){
+ const list=$('mapRemovals');if(!list)return;list.replaceChildren();
+ if(!Array.isArray(items)||!items.length){list.innerHTML='<div class="empty">Nenhuma regra de remoção salva.</div>';return}
+ items.forEach(item=>{
+  const row=document.createElement('div');row.className='map-item';
+  row.innerHTML='<span><b>Modelo '+esc(item.model)+'</b><br><small>Raio '+esc(item.radius)+' m • Regra #'+esc(item.id)+'</small></span><button class="btn secondary">RESTAURAR</button>';
+  row.querySelector('button').addEventListener('click',()=>{if(confirm('Apagar a regra de remoção do modelo '+item.model+'? Os jogadores precisarão reconectar para ver a construção novamente.'))emit('volts:staffAction',{action:'map_editor',mapAction:'restore_building',id:Number(item.id)})});
+  list.appendChild(row);
+ });
+}
 function registerBridge(){if(cefReady||!window.cef||typeof window.cef.on!=='function')return;cefReady=true;
 onEvent('volts:staffData',d=>{staffAuthorized=!!(d&&d.authorized);if(!staffAuthorized){toast('Acesso negado pelo servidor.');return}currentRank=Number(d.rank||0);maxManageRank=Number(d.maxManageRank||0);setStaff(d.name,d.roleName);$('staffNav').style.display=staffAuthorized?'flex':'none';updateRoleOptions();if(d.stats){$('statPlayers').textContent=d.stats.players??'--';$('statStaff').textContent=d.stats.staff??'--'}toast('Painel conectado ao servidor.')});
-onEvent('volts:staffPlayers',setPlayers);onEvent('volts:staffPlayerProfile',showPlayerProfile);onEvent('volts:staffLogs',setLogs);onEvent('volts:staffTeleports',setTeleports);onEvent('volts:staffTeam',setStaffTeam);
+onEvent('volts:staffPlayers',setPlayers);onEvent('volts:mapObjects',setMapObjects);onEvent('volts:mapRemovals',setMapRemovals);onEvent('volts:staffPlayerProfile',showPlayerProfile);onEvent('volts:staffLogs',setLogs);onEvent('volts:staffTeleports',setTeleports);onEvent('volts:staffTeam',setStaffTeam);
 onEvent('volts:staffStats',s=>{$('statPlayers').textContent=s.players??'--';$('statStaff').textContent=s.staff??'--'});
 onEvent('volts:staffMessage',m=>toast(typeof m==='string'?m:(m&&m.message)||'Ação processada.'));
 onEvent('volts:staffDenied',m=>{staffAuthorized=false;toast(m||'Acesso negado.')});
