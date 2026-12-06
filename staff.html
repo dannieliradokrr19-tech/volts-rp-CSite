@@ -14,6 +14,7 @@ body{display:grid;place-items:center;overflow:hidden}
 .content{overflow-y:auto}
 .profile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.76);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.profile-overlay.show{display:flex}.profile-box{width:min(680px,100%);max-height:90vh;overflow:auto;background:#11141c;border:1px solid #343a48;border-radius:14px;padding:20px;box-shadow:0 20px 70px #000}.profile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.profile-head h2{margin:0;font-size:18px}.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.profile-item{background:#0b0e14;border:1px solid #292f3b;border-radius:9px;padding:11px;min-width:0}.profile-item small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}.profile-item b{display:block;font-size:13px;overflow-wrap:anywhere}.profile-section{font-size:10px;color:var(--red);font-weight:900;letter-spacing:1.5px;margin:17px 0 9px}@media(max-width:600px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-box{padding:14px}}
 
+
 .commands-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px}.commands-head h1{font-size:25px;margin:8px 0}.commands-search{position:relative;width:min(320px,100%)}.commands-search>span{position:absolute;left:13px;top:9px;font-size:20px;color:#858c9a;z-index:1}.commands-search .field{width:100%;padding-left:40px}.commands-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.commands-section-head h2{font-size:17px;margin:7px 0 0}.commands-count{font-size:9px;letter-spacing:1px;font-weight:900;color:#ff8792;border:1px solid rgba(229,45,64,.3);background:rgba(229,45,64,.08);padding:8px 10px;border-radius:7px}.commands-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.command-card{display:flex;align-items:center;gap:13px;min-width:0;padding:15px;background:linear-gradient(145deg,#151821,#101219);border:1px solid var(--line);border-radius:11px;transition:border-color .18s,transform .18s}.command-card:hover{border-color:rgba(229,45,64,.55);transform:translateY(-1px)}.command-icon{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:rgba(229,45,64,.12);color:#ff8792;display:grid;place-items:center;font-size:19px}.command-copy{flex:1;min-width:0}.command-copy h3{font-size:12px;margin:0 0 5px}.command-copy p{font-size:10px;line-height:1.5;color:var(--muted);margin:0}.command-open{padding:9px 11px;white-space:nowrap}.commands-empty{margin-top:12px}@media(max-width:700px){.commands-head{align-items:stretch;flex-direction:column}.commands-search{width:100%}.commands-grid{grid-template-columns:1fr}.command-card{padding:12px}.commands-section-head h2{font-size:15px}}
 
 .embed-modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}.embed-modal.show{display:flex}.embed-modal-box{width:min(820px,100%);max-height:92vh;overflow:auto;background:#10131b;border:1px solid #343a48;border-radius:15px;padding:20px;box-shadow:0 24px 90px #000}.embed-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.embed-modal-head h2{margin:7px 0 3px;font-size:20px}.embed-form-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.embed-form{display:flex;flex-direction:column;gap:8px}.embed-label{display:block;color:#aeb5c3;font-size:10px;font-weight:900;letter-spacing:1px;margin:7px 0 2px}.embed-form .field{width:100%;font:inherit}.embed-form textarea{resize:vertical;min-height:110px}.embed-inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-field{height:42px;padding:4px!important}.embed-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.embed-preview-wrap{padding:12px;background:#0b0e14;border:1px solid #282e3a;border-radius:12px}.embed-preview{--embed-color:#e52d40;background:linear-gradient(145deg,#171b25,#0d1017);border:1px solid color-mix(in srgb,var(--embed-color),transparent 45%);border-left:4px solid var(--embed-color);border-radius:10px;padding:16px;margin-top:10px;box-shadow:0 12px 35px #0008}.embed-preview-top{display:flex;align-items:center;gap:9px;color:#aeb5c3;font-size:9px;font-weight:900;letter-spacing:1.4px}.embed-preview-top span:first-child{font-size:25px}.embed-preview-top i{width:7px;height:7px;border-radius:50%;background:var(--embed-color);margin-left:auto;box-shadow:0 0 12px var(--embed-color)}.embed-preview-title{font-size:16px;font-weight:900;margin:17px 0 9px;color:#fff}.embed-preview-message{font-size:12px;line-height:1.7;color:#c7ccd6;white-space:pre-wrap;overflow-wrap:anywhere;min-height:45px}.embed-preview-foot{border-top:1px solid #303642;margin-top:15px;padding-top:10px;color:#858d9d;font-size:8px;letter-spacing:1px}.embed-preview-foot b{color:#fff}.commands-grid .command-card{min-height:112px}
@@ -53,6 +54,64 @@ body{display:grid;place-items:center;overflow:hidden}
 .map-help{padding:12px;border:1px solid #343a48;background:#111722;border-radius:9px;color:#aeb5c3;font-size:10px;line-height:1.7;margin-top:12px}
 .map-field{width:100%;margin:5px 0}
 @media(max-width:850px){.map-layout{grid-template-columns:1fr}}
+/* FACCOES E MEMBROS */
+.faction-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:12px;
+}
+
+.faction-members{
+    margin-top:12px;
+    padding:12px;
+    background:#0b0e14;
+    border:1px solid #292f3b;
+    border-radius:9px;
+}
+
+.faction-member-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:11px;
+}
+
+.faction-member-row:last-child{
+    border-bottom:0;
+}
+
+.member-rank{
+    color:#ff8792;
+    font-size:10px;
+    font-weight:900;
+}
+
+.member-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.82);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:50;
+}
+
+.member-modal.show{
+    display:flex;
+}
+
+.member-modal-box{
+    width:min(460px,100%);
+    background:#11141c;
+    border:1px solid #343a48;
+    border-radius:14px;
+    padding:20px;
+}
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand"><b><span>TK</span>DEV</b><small>VOLTS ROLEPLAY • STAFF</small></div>
@@ -237,7 +296,33 @@ body{display:grid;place-items:center;overflow:hidden}
     </div>
   </div>
 </div>
-<div class="profile-overlay" id="profileOverlay" onclick="if(event.target===this)closePlayerProfile()"><div class="profile-box"><div class="profile-head"><div><div class="eyebrow">FICHA DO JOGADOR</div><h2 id="profileTitle">Carregando perfil...</h2></div><button class="btn secondary" onclick="closePlayerProfile()">FECHAR ✕</button></div><div class="profile-section">IDENTIFICAÇÃO</div><div class="profile-grid" id="profileIdentity"></div><div class="profile-section">PERSONAGEM E PATRIMÔNIO</div><div class="profile-grid" id="profileCharacter"></div><div class="profile-section">SITUAÇÃO EM TEMPO REAL</div><div class="profile-grid" id="profileLive"></div></div></div><div class="toast" id="toast"></div>
+<div class="profile-overlay" id="profileOverlay" onclick="if(event.target===this)closePlayerProfile()"><div class="profile-box"><div class="profile-head"><div><div class="eyebrow">FICHA DO JOGADOR</div><h2 id="profileTitle">Carregando perfil...</h2></div><button class="btn secondary" onclick="closePlayerProfile()">FECHAR ✕</button></div><div class="profile-section">IDENTIFICAÇÃO</div><div class="profile-grid" id="profileIdentity"></div><div class="profile-section">PERSONAGEM E PATRIMÔNIO</div><div class="profile-grid" id="profileCharacter"></div><div class="profile-section">SITUAÇÃO EM TEMPO REAL</div><div class="profile-grid" id="profileLive"></div></div></div><div class="member-modal" id="memberModal"
+     onclick="if(event.target===this)closeMemberModal()">
+  <div class="member-modal-box">
+    <div class="eyebrow">VOLTS RP • FACÇÕES</div>
+    <h2>Adicionar membro</h2>
+    <p class="muted" id="memberFactionName">Selecione um personagem.</p>
+
+    <label class="embed-label">PERSONAGEM DISPONÍVEL</label>
+    <select class="field" id="availableCharacter">
+      <option value="">Carregando personagens...</option>
+    </select>
+
+    <label class="embed-label">CARGO INICIAL</label>
+    <select class="field" id="memberRank">
+      <option value="1">1 • Recruta</option>
+      <option value="2">2 • Membro</option>
+      <option value="3">3 • Veterano</option>
+      <option value="4">4 • Sub-líder</option>
+      <option value="5">5 • Líder</option>
+    </select>
+
+    <div class="faction-actions">
+      <button class="btn" onclick="confirmAddFactionMember()">ADICIONAR</button>
+      <button class="btn secondary" onclick="closeMemberModal()">CANCELAR</button>
+    </div>
+  </div>
+</div><div class="toast" id="toast"></div>
 <script>
 let cefReady=false,staffAuthorized=false,currentRank=0,maxManageRank=0;const $=id=>document.getElementById(id);
 
@@ -307,6 +392,127 @@ document.querySelectorAll('.vehicle-category').forEach(b=>b.addEventListener('cl
 
 let factionItems = [];
 
+let availableCharacters = [];
+let currentFactionId = 0;
+
+function openAddMember(id) {
+    if (!staffAuthorized) return toast('Ação não autorizada.');
+
+    const faction = factionItems.find(f => Number(f.id) === Number(id));
+    if (!faction) return;
+
+    currentFactionId = Number(id);
+
+    $('memberFactionName').textContent =
+        'Facção: ' + faction.name;
+
+    $('availableCharacter').innerHTML =
+        '<option value="">Carregando personagens...</option>';
+
+    $('memberModal').classList.add('show');
+
+    emit('volts:staffAction', {
+        action: 'faction_manager',
+        factionAction: 'list_available',
+        id: currentFactionId
+    });
+}
+
+function closeMemberModal() {
+    $('memberModal').classList.remove('show');
+}
+
+function setAvailableCharacters(items) {
+    availableCharacters = Array.isArray(items) ? items : [];
+
+    const select = $('availableCharacter');
+    select.replaceChildren();
+
+    if (!availableCharacters.length) {
+        const option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'Nenhum personagem disponível';
+        select.appendChild(option);
+        return;
+    }
+
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Selecione um personagem';
+    select.appendChild(placeholder);
+
+    availableCharacters.forEach(character => {
+        const option = document.createElement('option');
+        option.value = String(character.character_id);
+        option.textContent = character.name +
+            ' (ID ' + character.character_id + ')';
+        select.appendChild(option);
+    });
+}
+
+function confirmAddFactionMember() {
+    const characterID = Number($('availableCharacter').value);
+    const rankLevel = Number($('memberRank').value);
+
+    if (!currentFactionId || !characterID) {
+        return toast('Selecione um personagem.');
+    }
+
+    if (!confirm('Adicionar este personagem à facção?')) return;
+
+    emit('volts:staffAction', {
+        action: 'faction_manager',
+        factionAction: 'add_member',
+        id: currentFactionId,
+        character_id: characterID,
+        rank_level: rankLevel
+    });
+}
+
+function requestFactionMembers(id) {
+    if (!staffAuthorized) return;
+
+    currentFactionId = Number(id);
+
+    emit('volts:staffAction', {
+        action: 'faction_manager',
+        factionAction: 'list_members',
+        id: currentFactionId
+    });
+}
+
+function setFactionMembers(items) {
+    if (typeof items === 'string') {
+        try { items = JSON.parse(items); }
+        catch (e) { items = []; }
+    }
+
+    const container = $('members-' + currentFactionId);
+    if (!container) return;
+
+    container.replaceChildren();
+
+    if (!Array.isArray(items) || !items.length) {
+        container.textContent = 'Nenhum membro cadastrado.';
+        return;
+    }
+
+    items.forEach(member => {
+        const row = document.createElement('div');
+        row.className = 'faction-member-row';
+
+        const name = document.createElement('b');
+        name.textContent = member.name || 'Personagem';
+
+        const rank = document.createElement('span');
+        rank.className = 'member-rank';
+        rank.textContent = 'CARGO ' + member.rank_level;
+
+        row.append(name, rank);
+        container.appendChild(row);
+    });
+}
+
 function setFactions(items) {
     if (typeof items === 'string') {
         try { items = JSON.parse(items); }
@@ -356,7 +562,26 @@ function setFactions(items) {
         del.textContent = 'EXCLUIR';
         del.onclick = () => deleteFaction(f.id);
 
-        card.append(title, info, edit, del);
+        const addMember = document.createElement('button');
+addMember.className = 'btn';
+addMember.textContent = 'ADICIONAR MEMBRO';
+addMember.onclick = () => openAddMember(f.id);
+
+const viewMembers = document.createElement('button');
+viewMembers.className = 'btn secondary';
+viewMembers.textContent = 'VER MEMBROS';
+viewMembers.onclick = () => requestFactionMembers(f.id);
+
+const actions = document.createElement('div');
+actions.className = 'faction-actions';
+actions.append(edit, del, addMember, viewMembers);
+
+const members = document.createElement('div');
+members.className = 'faction-members';
+members.id = 'members-' + Number(f.id);
+members.textContent = 'Clique em VER MEMBROS para consultar.';
+
+card.append(title, info, actions, members);
         list.appendChild(card);
     });
 }
@@ -522,6 +747,8 @@ onEvent('volts:staffStats',s=>{$('statPlayers').textContent=s.players??'--';$('s
 onEvent('volts:staffMessage',m=>toast(typeof m==='string'?m:(m&&m.message)||'Ação processada.'));
 onEvent('volts:staffDenied',m=>{staffAuthorized=false;toast(m||'Acesso negado.')});
 onEvent('volts:staffFactions',setFactions);
+onEvent('volts:staffAvailableCharacters', setAvailableCharacters);
+onEvent('volts:staffFactionMembers', setFactionMembers);
 emit('volts:staffReady',{});
 }
 let tries=0;const timer=setInterval(()=>{tries++;registerBridge();if(cefReady||tries>120)clearInterval(timer)},100);
