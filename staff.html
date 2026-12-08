@@ -131,6 +131,7 @@ body{display:grid;place-items:center;overflow:hidden}
     <span class="ico">♟</span>
     Facções e Organizações
 </button>
+<button data-page="favelas"><span class="ico">⌂</span>Favelas</button>
 <button class="exit" id="exit"><span class="ico">↪</span>Sair</button>
 </nav><div class="side-foot">PAINEL ADMINISTRATIVO<br>Desenvolvido por <b>TKDEV</b></div></aside>
 <main class="main"><header class="top"><div class="top-title">⚙ &nbsp; Painel Admin</div><div class="top-right"><button class="bell" title="Notificações">♧<i class="dot"></i></button><div class="staff"><div class="avatar" id="avatar">S</div><div><b id="staffName">Staff</b><small id="staffRole">Equipe</small></div></div></div></header>
@@ -275,6 +276,29 @@ body{display:grid;place-items:center;overflow:hidden}
       <div class="map-list" id="factionList">
         <div class="empty">Carregando facções e organizações...</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-favelas">
+  <div class="eyebrow">TERRITORIOS DO SERVIDOR</div>
+  <h1>Favelas</h1>
+  <p class="muted">Cadastre o território usando a posição atual do seu personagem. O raio define a área de domínio.</p>
+  <div class="map-layout">
+    <div class="map-panel">
+      <div class="section-title" style="margin-top:0">Cadastrar / Editar favela</div>
+      <input type="hidden" id="favelaId">
+      <label class="embed-label" for="favelaName">Nome da favela</label>
+      <input class="field map-field" id="favelaName" maxlength="60" placeholder="Ex.: Favela do Alemão">
+      <label class="embed-label" for="favelaRadius">Raio do território (metros)</label>
+      <input class="field map-field" id="favelaRadius" type="number" min="10" max="1000" value="100" step="5">
+      <p class="muted">Antes de salvar, fique no centro aproximado da favela dentro do jogo. Ao clicar, o servidor captura X, Y, Z, interior e mundo virtual automaticamente.</p>
+      <button class="btn" style="width:100%;margin-top:12px" onclick="saveFavela()">SALVAR NA MINHA POSIÇÃO ATUAL</button>
+      <button class="btn secondary" style="width:100%;margin-top:8px" onclick="clearFavelaForm()">LIMPAR FORMULÁRIO</button>
+    </div>
+    <div class="map-panel">
+      <div class="section-title" style="margin-top:0">Territórios cadastrados</div>
+      <div class="map-list" id="favelaList"><div class="empty">Carregando favelas...</div></div>
     </div>
   </div>
 </section>
@@ -658,9 +682,88 @@ function deleteFaction(id) {
 }
 
 
+let favelaItems = [];
+function setFavelas(items) {
+    if (typeof items === 'string') {
+        try { items = JSON.parse(items); } catch (e) { items = []; }
+    }
+    favelaItems = Array.isArray(items) ? items : [];
+    const list = $('favelaList');
+    if (!list) return;
+    list.replaceChildren();
+    if (!favelaItems.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Nenhuma favela cadastrada.';
+        list.appendChild(empty);
+        return;
+    }
+    favelaItems.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'map-item';
+        card.style.cssText = 'padding:14px;margin-bottom:10px;border:1px solid #333;border-radius:10px;';
+        const title = document.createElement('strong');
+        title.textContent = f.name || 'Favela';
+        const info = document.createElement('div');
+        info.className = 'muted';
+        info.style.margin = '8px 0';
+        info.textContent = 'Raio: ' + Number(f.radius).toFixed(0) + ' m • Domínio: ' + (f.owner_name || 'Sem domínio');
+        const coords = document.createElement('small');
+        coords.className = 'muted';
+        coords.textContent = 'Centro: X ' + Number(f.x).toFixed(2) + ' • Y ' + Number(f.y).toFixed(2) + ' • Z ' + Number(f.z).toFixed(2);
+        const edit = document.createElement('button');
+        edit.className = 'btn secondary';
+        edit.textContent = 'EDITAR / REMARCAR';
+        edit.style.marginRight = '8px';
+        edit.onclick = () => editFavela(f.id);
+        const del = document.createElement('button');
+        del.className = 'btn danger';
+        del.textContent = 'EXCLUIR';
+        del.onclick = () => deleteFavela(f.id);
+        const actions = document.createElement('div');
+        actions.className = 'faction-actions';
+        actions.append(edit, del);
+        card.append(title, info, coords, actions);
+        list.appendChild(card);
+    });
+}
+function clearFavelaForm() {
+    $('favelaId').value = '';
+    $('favelaName').value = '';
+    $('favelaRadius').value = '100';
+}
+function saveFavela() {
+    if (!staffAuthorized) { toast('Aguardando autorização do servidor.'); return; }
+    const id = $('favelaId').value;
+    const name = $('favelaName').value.trim();
+    const radius = Number($('favelaRadius').value);
+    if (name.length < 2 || name.length > 60) { toast('Informe um nome de 2 a 60 caracteres.'); return; }
+    if (!Number.isFinite(radius) || radius < 10 || radius > 1000) { toast('O raio deve ficar entre 10 e 1000 metros.'); return; }
+    emit('volts:staffAction', {
+        action: 'favela_manager',
+        favelaAction: id ? 'update' : 'create',
+        id: Number(id) || 0,
+        name,
+        radius: String(radius)
+    });
+}
+function editFavela(id) {
+    const f = favelaItems.find(item => Number(item.id) === Number(id));
+    if (!f) return;
+    $('favelaId').value = f.id;
+    $('favelaName').value = f.name || '';
+    $('favelaRadius').value = f.radius || 100;
+    toast('Edite os dados e salve estando no novo centro do território.');
+}
+function deleteFavela(id) {
+    const f = favelaItems.find(item => Number(item.id) === Number(id));
+    if (!f || !confirm('Deseja excluir a favela "' + f.name + '"?')) return;
+    emit('volts:staffAction', { action: 'favela_manager', favelaAction: 'delete', id: Number(id) });
+}
+
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
 function emit(name,data={}){if(!window.cef||typeof window.cef.emit!=='function'){toast('Comunicação com o servidor indisponível.');return false}window.cef.emit(name,data);return true}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const p=$('page-'+name);if(p)p.classList.add('active');if(name==='players')request('players');if(name==='logs')request('logs');if(name==='teleports')request('teleports');if(name==='staff')request('staff');if(name==='carros')renderAdminVehicles();if(name==='mapeditor')request('mapeditor');if(name==='factions')request('factions')}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const p=$('page-'+name);if(p)p.classList.add('active');if(name==='players')request('players');if(name==='logs')request('logs');if(name==='teleports')request('teleports');if(name==='staff')request('staff');if(name==='carros')renderAdminVehicles();if(name==='mapeditor')request('mapeditor');if(name==='factions')request('factions');if(name==='favelas')request('favelas')}
 document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 const commandSearch=$('commandSearch');
 if(commandSearch)commandSearch.addEventListener('input',()=>{const q=commandSearch.value.trim().toLocaleLowerCase('pt-BR');let visible=0;document.querySelectorAll('.command-card').forEach(card=>{const match=card.dataset.command.toLocaleLowerCase('pt-BR').includes(q);card.style.display=match?'flex':'none';if(match)visible++});$('commandsCount').textContent=visible+' COMANDO'+(visible===1?'':'S');$('commandsEmpty').style.display=visible?'none':'block'});
@@ -746,7 +849,7 @@ onEvent('volts:staffPlayers',setPlayers);onEvent('volts:mapObjects',setMapObject
 onEvent('volts:staffStats',s=>{$('statPlayers').textContent=s.players??'--';$('statStaff').textContent=s.staff??'--'});
 onEvent('volts:staffMessage',m=>toast(typeof m==='string'?m:(m&&m.message)||'Ação processada.'));
 onEvent('volts:staffDenied',m=>{staffAuthorized=false;toast(m||'Acesso negado.')});
-onEvent('volts:staffFactions',setFactions);
+onEvent('volts:staffFactions',setFactions);onEvent('volts:staffFavelas',setFavelas);
 onEvent('volts:staffAvailableCharacters', setAvailableCharacters);
 onEvent('volts:staffFactionMembers', setFactionMembers);
 emit('volts:staffReady',{});
