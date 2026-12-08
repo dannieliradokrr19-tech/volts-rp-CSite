@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090b12">
+<title>VOLTS • iPhone</title>
+<style>
+:root{--glass:rgba(255,255,255,.15);--line:rgba(255,255,255,.18);--muted:rgba(255,255,255,.68);--ink:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--ink);user-select:none}
+body{display:grid;place-items:center;padding:10px;background:radial-gradient(ellipse at 50% 45%,rgba(38,48,75,.35),rgba(0,0,0,.76))}
+.phone{position:relative;width:min(390px,100vw);height:min(820px,calc(100dvh - 20px));min-height:520px;padding:7px;border-radius:48px;background:linear-gradient(145deg,#30333b,#050608 38%,#20232a);border:1px solid #555963;box-shadow:0 28px 90px #000b, inset 0 0 0 2px #000;overflow:hidden}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:41px;background:#121827;background-image:linear-gradient(145deg,rgba(8,15,35,.15),rgba(4,8,18,.42)),radial-gradient(circle at 20% 15%,#5475a7 0,transparent 37%),radial-gradient(circle at 85% 75%,#704b82 0,transparent 34%),linear-gradient(145deg,#172b49,#27395a 48%,#171c35)}
+.screen:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.08) 48%,transparent 67%);pointer-events:none}
+.status{position:absolute;z-index:5;top:13px;left:22px;right:22px;height:28px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;text-shadow:0 1px 5px #0008}
+.status-right{display:flex;gap:6px;align-items:center}.signal{letter-spacing:-2px;font-size:14px}.battery{width:20px;height:10px;border:1.4px solid #fff;border-radius:3px;position:relative}.battery:before{content:"";position:absolute;inset:2px;background:#fff;border-radius:1px}.battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#fff;border-radius:0 2px 2px 0}
+.dynamic{position:absolute;z-index:7;top:10px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:20px;background:#020204;box-shadow:0 1px 2px #fff2;display:flex;align-items:center;justify-content:center}
+.dynamic:after{content:"";position:absolute;right:17px;width:6px;height:6px;border-radius:50%;background:#14233e;box-shadow:0 0 5px #5274a8}
+.header{position:absolute;z-index:2;top:60px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:end}.greeting small{font-size:12px;color:#ffffffb8}.greeting h1{font-size:27px;line-height:1.05;margin:4px 0 0;font-weight:750;letter-spacing:-.8px}.avatar{width:38px;height:38px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;background:#ffffff20;font-size:17px}
+.home{position:absolute;inset:125px 20px 92px;display:flex;flex-direction:column;justify-content:space-between;z-index:2}.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:23px 12px}.app{border:0;background:transparent;color:white;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;min-width:0}.app-icon{width:57px;height:57px;border-radius:17px;display:grid;place-items:center;font-size:27px;box-shadow:0 7px 18px #0004;border:1px solid #ffffff30;background:linear-gradient(145deg,#ffffff44,#ffffff12);backdrop-filter:blur(10px)}.app span:last-child{font-size:10px;font-weight:600;text-shadow:0 1px 4px #000b;white-space:nowrap}.green{background:linear-gradient(145deg,#45d879,#168b51)}.blue{background:linear-gradient(145deg,#55b9ff,#1765cb)}.purple{background:linear-gradient(145deg,#bd8bff,#7040bf)}.orange{background:linear-gradient(145deg,#ffbd66,#e66a27)}.gray{background:linear-gradient(145deg,#aeb7c6,#596170)}.red{background:linear-gradient(145deg,#ff777c,#c42d45)}.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 13px;border:1px solid #ffffff2b;border-radius:25px;background:#ffffff25;backdrop-filter:blur(18px)}.dock .app-icon{width:51px;height:51px}
+.page{position:absolute;z-index:8;inset:0;background:linear-gradient(160deg,#f4f6fb,#e7ebf3);color:#182033;display:none;padding:58px 20px 25px;overflow:auto}.page.active{display:block;animation:slide .22s ease}@keyframes slide{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}.page-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.back{border:0;background:#dce2ed;color:#26334a;border-radius:20px;padding:9px 13px;font-weight:700}.page h2{font-size:27px;margin:0;font-weight:800;letter-spacing:-.7px}.page-sub{font-size:13px;color:#758096;margin:7px 0 22px}.info-card{padding:17px;border-radius:18px;background:white;box-shadow:0 6px 22px #293b5812;margin-bottom:12px}.info-card strong{display:block;font-size:15px;margin-bottom:5px}.info-card p{font-size:12px;color:#778197;line-height:1.5;margin:0}.big-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;font-size:23px;margin-bottom:13px}.placeholder{margin-top:30px;text-align:center;color:#7c879c;font-size:13px;line-height:1.6;padding:24px 12px}.placeholder b{display:block;color:#26334a;font-size:15px;margin-bottom:6px}.close-phone{position:absolute;z-index:10;right:17px;top:48px;border:1px solid #ffffff55;border-radius:18px;padding:8px 12px;color:#fff;background:#0005;font-size:11px;font-weight:800;backdrop-filter:blur(10px)}.home-indicator{position:absolute;z-index:9;bottom:9px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:5px;background:#ffffffc9}.page .home-indicator{background:#28324766}
+@media(max-height:600px){.phone{min-height:0;height:calc(100dvh - 12px);border-radius:35px}.screen{border-radius:29px}.home{inset:105px 18px 75px}.apps{gap:12px}.app-icon{width:47px;height:47px;border-radius:14px;font-size:23px}.dock .app-icon{width:43px;height:43px}.header{top:48px}}
+</style>
+</head>
+<body>
+<div class="phone"><main class="screen" id="screen">
+  <div class="status"><span id="clock">09:41</span><span class="status-right"><span class="signal">▮▮▮</span><span>Wi-Fi</span><span class="battery"></span></span></div>
+  <div class="dynamic"></div>
+  <button class="close-phone" id="closePhone" type="button">FECHAR ✕</button>
+  <header class="header"><div class="greeting"><small>VOLTS ROLEPLAY</small><h1>Olá, cidadão.</h1></div><div class="avatar">⚡</div></header>
+  <section class="home" id="home">
+    <div class="apps">
+      <button class="app" data-app="telefone"><span class="app-icon green">☎</span><span>Telefone</span></button>
+      <button class="app" data-app="mensagens"><span class="app-icon green">▤</span><span>Mensagens</span></button>
+      <button class="app" data-app="contatos"><span class="app-icon gray">♟</span><span>Contatos</span></button>
+      <button class="app" data-app="banco"><span class="app-icon blue">▣</span><span>Banco</span></button>
+      <button class="app" data-app="camera"><span class="app-icon gray">◉</span><span>Câmera</span></button>
+      <button class="app" data-app="mapas"><span class="app-icon blue">⌖</span><span>Mapas</span></button>
+      <button class="app" data-app="ajustes"><span class="app-icon gray">⚙</span><span>Ajustes</span></button>
+      <button class="app" data-app="volts"><span class="app-icon red">⚡</span><span>Volts RP</span></button>
+    </div>
+    <div class="dock">
+      <button class="app" data-app="telefone"><span class="app-icon green">☎</span></button>
+      <button class="app" data-app="mensagens"><span class="app-icon green">▤</span></button>
+      <button class="app" data-app="contatos"><span class="app-icon gray">♟</span></button>
+      <button class="app" data-app="banco"><span class="app-icon blue">▣</span></button>
+    </div>
+  </section>
+  <section class="page" id="appPage"><div class="page-top"><button class="back" id="backHome" type="button">‹ Início</button><span style="font-size:11px;font-weight:800;color:#8490a5">VOLTS PHONE</span></div><div id="appContent"></div><div class="home-indicator"></div></section>
+  <div class="home-indicator"></div>
+</main></div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const home=$('home'), page=$('appPage'), content=$('appContent');
+  const titles={telefone:'Telefone',mensagens:'Mensagens',contatos:'Contatos',banco:'Banco',camera:'Câmera',mapas:'Mapas',ajustes:'Ajustes',volts:'Volts RP'};
+  const descriptions={
+    telefone:['☎','Chamadas','Seu telefone estará conectado ao sistema de comunicação do servidor quando essa função for integrada.'],
+    mensagens:['▤','Mensagens','Aqui ficarão suas conversas e mensagens recebidas dentro do Volts RolePlay.'],
+    contatos:['♟','Contatos','Sua lista de contatos ficará disponível aqui quando o sistema de contatos for integrado.'],
+    banco:['▣','Banco Volts','Consulte seu saldo e utilize os serviços bancários do personagem quando a integração financeira estiver pronta.'],
+    camera:['◉','Câmera','A interface da câmera será conectada aos recursos de captura do jogo em uma próxima etapa.'],
+    mapas:['⌖','Mapas','A navegação pelo mapa da cidade será adicionada nesta área.'],
+    ajustes:['⚙','Ajustes','Personalize as opções do seu celular Volts. Mais configurações serão adicionadas depois.'],
+    volts:['⚡','VOLTS ROLEPLAY','Seu dispositivo pessoal dentro da cidade. Novos aplicativos e funções serão liberados em atualizações.']
+  };
+  function openApp(name){const d=descriptions[name];if(!d)return;home.style.display='none';page.classList.add('active');content.replaceChildren();const icon=document.createElement('div');icon.className='big-icon';icon.style.background='linear-gradient(145deg,#ed3545,#9b1727)';icon.textContent=d[0];const h=document.createElement('h2');h.textContent=d[1];const sub=document.createElement('p');sub.className='page-sub';sub.textContent=titles[name]+' • VOLTS RP';const card=document.createElement('div');card.className='info-card';const strong=document.createElement('strong');strong.textContent='Em desenvolvimento';const p=document.createElement('p');p.textContent=d[2];card.append(strong,p);const placeholder=document.createElement('div');placeholder.className='placeholder';const b=document.createElement('b');b.textContent='Em breve no Volts';placeholder.append(b,document.createTextNode('Este aplicativo já está preparado visualmente. As funções serão conectadas aos sistemas do servidor nas próximas etapas.'));content.append(icon,h,sub,card,placeholder);if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:phoneApp',name);}
+  document.querySelectorAll('[data-app]').forEach(btn=>btn.addEventListener('click',()=>openApp(btn.dataset.app)));
+  $('backHome').addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex';});
+  function closePhone(){if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:close',{});}
+  $('closePhone').addEventListener('click',closePhone);
+  function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+  tick();setInterval(tick,15000);
+  if(window.cef&&typeof window.cef.on==='function'){window.cef.on('volts:phoneClose',closePhone);}
+  console.log('[VOLTS PHONE] Interface carregada.');
+})();
+</script>
+</body>
+</html>
