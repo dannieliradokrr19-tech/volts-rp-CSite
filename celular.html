@@ -902,7 +902,7 @@ body{display:block;padding:0;background:transparent}
       phoneSmsPeer=c.id;window.voltsPhoneDrawSms=paint;phoneSmsMessages=[];
       phoneEmit('volts:phoneSmsHistory',JSON.stringify({recipient:String(c.id)}));
     }
-    window.voltsPhoneDrawSmsList=drawList;
+    window.voltsPhoneDrawSmsList=drawList;window.voltsPhoneDirectoryRender=drawList;
     window.voltsPhoneDrawSmsHistory=()=>{if(chat&&window.voltsPhoneDrawSms)window.voltsPhoneDrawSms()};
     search.addEventListener('input',()=>{if(!chat)drawList()});
     drawList();phoneEmit('volts:phoneSmsDirectory','');
