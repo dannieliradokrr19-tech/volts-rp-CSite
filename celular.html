@@ -557,7 +557,7 @@ body{display:block;padding:0;background:transparent}
     const back=document.createElement('button');back.type='button';back.className='social-back';back.style.color='#fff';back.textContent='‹';back.addEventListener('click',socialBackHome);
     const brand=document.createElement('span');brand.className='wa-brand';brand.textContent='WhatsApp';
     const searchBtn=document.createElement('button');searchBtn.type='button';searchBtn.className='social-back';searchBtn.style.color='#fff';searchBtn.textContent='⌕';searchBtn.addEventListener('click',()=>{searchWrap.style.display=searchWrap.style.display==='none'?'flex':'none';searchInput.focus()});
-    const plusBtn=document.createElement('button');plusBtn.type='button';plusBtn.className='wa-plus';plusBtn.textContent='+';plusBtn.title='Adicionar contato';plusBtn.addEventListener('click',()=>{phoneDirectory=[];phoneEmit('volts:phoneWhatsappDirectory','');showDirectory()});
+    const plusBtn=document.createElement('button');plusBtn.type='button';plusBtn.className='wa-plus';plusBtn.textContent='+';plusBtn.title='Adicionar contato';plusBtn.addEventListener('click',()=>{phoneDirectory=[];showDirectory();phoneEmit('volts:phoneWhatsappDirectory','')});
     const menuBtn=document.createElement('button');menuBtn.type='button';menuBtn.className='social-back';menuBtn.style.color='#fff';menuBtn.textContent='⋮';menuBtn.addEventListener('click',()=>showPhoneProfile({id:0,name:'Meu perfil'},true));
     top.append(back,brand,searchBtn,plusBtn,menuBtn);
     const tabs=document.createElement('div');tabs.className='wa-tabs';
