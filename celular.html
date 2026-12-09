@@ -751,15 +751,21 @@ body{display:block;padding:0;background:transparent}
     return '<svg viewBox="0 0 102 102" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg'+safe+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+g[1]+'"/></linearGradient></defs><rect x="1" y="1" width="100" height="100" rx="25" fill="url(#bg'+safe+')"/><text x="51" y="65" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">'+mark+'</text></svg>';
   }
   const IOS_ICON_FILES={
-    settings:'ios26_lg_settings.png',appstore:'ios18_appstore.png',clock:'ios18_clock.png',
-    mail:'ios18_mail.png',weather:'ios18_weather.png',notes:'ios18_notes.png',
-    calculator:'ios18_calculator.png',instagram:'ios18_instagram.png',birdy:'ios18_twitter.png',
-    trendy:'ios18_tiktok.png',phone:'ios18_phone.png',messages:'ios18_messages.png',
-    camera:'ios18_camera.png',photos:'ios18_photos.png',wallet:'ios18_wallet.png'
+    ajustes:'ios26_lg_settings.png',settings:'ios26_lg_settings.png',
+    appstore:'ios18_appstore.png',clock:'ios18_clock.png',
+    mail:'ios18_mail.png',clima:'ios18_weather.png',weather:'ios18_weather.png',
+    notas:'ios18_notes.png',notes:'ios18_notes.png',
+    calculadora:'ios18_calculator.png',calculator:'ios18_calculator.png',
+    gravacoes:'ios18_voice_memos.png',voice:'ios18_voice_memos.png',
+    instagram:'ios18_instagram.png',birdy:'ios18_twitter.png',
+    trendy:'ios18_tiktok.png',phone:'ios18_phone.png',
+    mensagens:'ios18_messages.png',messages:'ios18_messages.png',
+    camera:'ios18_camera.png',galeria:'ios18_photos.png',photos:'ios18_photos.png',
+    wallet:'ios18_wallet.png'
   };
   function phoneIconHtml(id){
     const file=IOS_ICON_FILES[id];
-    if(file)return '<img src="assets/ios-icons/'+file+'?volts-ios-icons=5" alt="" draggable="false">';
+    if(file)return '<img src="assets/ios-icons/'+file+'?volts-ios-icons=6" alt="" draggable="false">';
     return phoneIconSvg(id);
   }
   function paintPhoneIcons(){
