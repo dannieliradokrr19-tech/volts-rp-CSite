@@ -147,6 +147,40 @@ body{display:block;padding:0;background:transparent}
 #socialRoot .ig-profile-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#e4e9ef;display:grid;place-items:center;font-weight:800;color:#43546b}
 .iphone-side-button{bottom:calc(12px + 145px)!important;right:7px!important;top:auto!important}
 
+
+/* Galeria, Maps e SMS */
+#appPage.utility-page{padding:0!important;overflow:hidden!important;background:#f5f7fb!important;color:#172033!important}
+#utilityRoot{position:absolute;inset:0;display:flex;flex-direction:column;background:#f5f7fb;color:#172033}
+#utilityRoot .u-head{height:34px;min-height:34px;background:#fff;border-bottom:1px solid #e7ebf1;display:flex;align-items:center;gap:8px;padding:0 8px}
+#utilityRoot .u-head strong{font-size:11px;flex:1}
+#utilityRoot .u-btn{border:0;border-radius:9px;padding:6px 8px;background:#e9eef6;color:#24334a;font-size:8px;font-weight:700}
+#utilityRoot .u-scroll{flex:1;min-height:0;overflow:auto;padding:7px;overscroll-behavior:contain}
+#utilityRoot .u-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#utilityRoot .u-photo{height:76px;border:0;border-radius:7px;overflow:hidden;padding:0;background:#dce4ef;position:relative}
+#utilityRoot .u-photo img{width:100%;height:100%;object-fit:cover}
+#utilityRoot .u-photo span{position:absolute;bottom:3px;left:4px;color:#fff;font-size:6px;text-shadow:0 1px 4px #000}
+#utilityRoot .u-empty{padding:20px 8px;text-align:center;color:#7c8798;font-size:8px}
+#utilityRoot .u-card{background:#fff;border:1px solid #e8edf4;border-radius:10px;padding:8px;margin-bottom:6px}
+#utilityRoot .u-place{width:100%;display:flex;align-items:center;gap:7px;text-align:left;border:0;background:#fff;padding:8px;border-bottom:1px solid #edf0f4;color:#172033}
+#utilityRoot .u-place strong{font-size:8px;display:block}
+#utilityRoot .u-place small{font-size:6px;color:#8993a3}
+#utilityRoot .u-pin{width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:#e7f1ff;color:#2878db;font-size:12px}
+#utilityRoot input{min-width:0;border:1px solid #dfe5ee;border-radius:9px;padding:7px;font-size:8px;color:#172033;background:#fff;outline:0}
+#utilityRoot .u-search{width:100%;margin-bottom:6px}
+#utilityRoot .u-chatrow{display:flex;align-items:center;gap:6px;padding:7px;background:#fff;border-bottom:1px solid #edf0f4;width:100%;text-align:left;color:#172033}
+#utilityRoot .u-chatrow strong{font-size:8px;display:block}
+#utilityRoot .u-chatrow small{font-size:6px;color:#8490a0}
+#utilityRoot .u-avatar{width:25px;height:25px;border-radius:50%;background:#dce9f4;color:#31516e;display:grid;place-items:center;font-size:9px;font-weight:800;flex:none}
+#utilityRoot .u-compose{display:flex;gap:4px;padding:5px;background:#fff;border-top:1px solid #e7ebf1}
+#utilityRoot .u-compose input{flex:1}
+#utilityRoot .u-send{border:0;border-radius:50%;width:25px;height:25px;background:#1684f8;color:#fff}
+#utilityRoot .u-bubble{max-width:85%;padding:6px 8px;border-radius:9px;margin:4px 0;font-size:8px;overflow-wrap:anywhere;background:#fff}
+#utilityRoot .u-bubble.mine{margin-left:auto;background:#d9fdd3}
+#utilityRoot .u-modal{position:absolute;inset:0;z-index:10;background:#000b;display:flex;align-items:center;justify-content:center;padding:10px}
+#utilityRoot .u-modal img{max-width:100%;max-height:85%;object-fit:contain;border-radius:8px}
+#utilityRoot .u-map{height:115px;border-radius:10px;margin-bottom:7px;position:relative;overflow:hidden;background-color:#d9e3d4;background-image:linear-gradient(35deg,transparent 46%,#fff 47%,#fff 51%,transparent 52%),linear-gradient(120deg,transparent 42%,#f7f4df 43%,#f7f4df 48%,transparent 49%),repeating-linear-gradient(0deg,transparent 0 18px,#c4d2c1 19px 20px),repeating-linear-gradient(90deg,transparent 0 24px,#c4d2c1 25px 26px)}
+#utilityRoot .u-map:after{content:"LOS SANTOS";position:absolute;left:8px;top:7px;font-size:7px;font-weight:900;color:#58745b;letter-spacing:1px}
+
 </style>
 </head>
 <body>
@@ -508,7 +542,7 @@ body{display:block;padding:0;background:transparent}
     root.append(stats,grid,status,reset);draw();
   }
 
-  let phoneContacts=[], phoneDirectory=[], phoneMessages=[], phonePeer=0, phonePosts=[];
+  let phoneContacts=[], phoneDirectory=[], phoneMessages=[], phonePeer=0, phonePosts=[], phoneSmsMessages=[], phoneSmsPeer=0;
   function phoneEmit(event,data){if(window.cef&&typeof window.cef.emit==='function')window.cef.emit(event,data||'');}
   function phoneButton(label,fn){const b=document.createElement('button');b.className='setting-action';b.textContent=label;b.addEventListener('click',fn);return b;}
   function socialBackHome(){
@@ -732,10 +766,153 @@ body{display:block;padding:0;background:transparent}
     window.cef.on('volts:phoneProfileData',data=>{try{const p=JSON.parse(data||'{}');if(window.voltsPhoneProfileRender)window.voltsPhoneProfileRender(p)}catch(e){}});
     window.cef.on('volts:phoneWhatsappHistory',data=>{try{phoneMessages=JSON.parse(data||'[]')}catch(e){phoneMessages=[]}if(window.voltsPhoneDrawMessages)window.voltsPhoneDrawMessages()});
     window.cef.on('volts:phoneInstagramFeed',data=>{try{phonePosts=JSON.parse(data||'[]')}catch(e){phonePosts=[]}if(window.voltsPhoneDrawFeed)window.voltsPhoneDrawFeed()});
+    window.cef.on('volts:phoneSmsDirectory',data=>{try{phoneDirectory=JSON.parse(data||'[]')}catch(e){phoneDirectory=[]}if(window.voltsPhoneDrawSmsList)window.voltsPhoneDrawSmsList()});
+    window.cef.on('volts:phoneSmsHistory',data=>{try{phoneSmsMessages=JSON.parse(data||'[]')}catch(e){phoneSmsMessages=[]}if(window.voltsPhoneDrawSmsHistory)window.voltsPhoneDrawSmsHistory()});
+  }
+
+
+  function utilityShell(title){
+    home.style.display='none';page.classList.remove('social-page');page.classList.add('active','utility-page');content.replaceChildren();
+    const root=document.createElement('div');root.id='utilityRoot';
+    const head=document.createElement('div');head.className='u-head';
+    const back=document.createElement('button');back.className='u-btn';back.textContent='‹';back.addEventListener('click',socialBackHome);
+    const name=document.createElement('strong');name.textContent=title;head.append(back,name);root.append(head);
+    const body=document.createElement('div');body.className='u-scroll';root.append(body);content.append(root);
+    return {root,head,body};
+  }
+  function renderGallery(){
+    const {root,head,body}=utilityShell('Galeria');
+    const add=phoneButton('+ Adicionar imagem',()=>{
+      const url=prompt('Cole o link HTTPS da imagem:');if(!url)return;
+      if(!/^https:\/\//i.test(url)){socialToast(root,'Use um link HTTPS válido.');return}
+      const list=galleryItems();list.unshift({url,name:'Minha foto'});saveSetting('gallery_items',JSON.stringify(list.slice(0,40)));draw();
+    });add.style.margin='5px 7px';head.append(add);
+    function galleryItems(){
+      try{return JSON.parse(readSetting('gallery_items','[]'))}catch(e){return []}
+    }
+    function draw(){
+      body.replaceChildren();
+      const saved=galleryItems();
+      const defaults=[
+        {name:'VOLTS • Azul',bg:wallpaperThemes.azul},
+        {name:'VOLTS • Roxo',bg:wallpaperThemes.roxo},
+        {name:'Street Art',bg:wallpaperThemes.cartoon_graffiti},
+        {name:'Funk',bg:wallpaperThemes.cartoon_funk},
+        {name:'DJ',bg:wallpaperThemes.cartoon_dj},
+        {name:'Cartoon',bg:wallpaperThemes.cartoon_mascote}
+      ];
+      const grid=document.createElement('div');grid.className='u-grid';
+      defaults.forEach(item=>{
+        const b=document.createElement('button');b.className='u-photo';b.style.background=item.bg;
+        const label=document.createElement('span');label.textContent=item.name;b.append(label);
+        b.addEventListener('click',()=>preview(null,item));grid.append(b);
+      });
+      saved.forEach((item,index)=>{
+        const b=document.createElement('button');b.className='u-photo';
+        const img=document.createElement('img');img.src=item.url;img.alt=item.name||'Foto';b.append(img);
+        const label=document.createElement('span');label.textContent=item.name||'Minha foto';b.append(label);
+        b.addEventListener('click',()=>preview(index,item));grid.append(b);
+      });
+      if(!saved.length){const note=document.createElement('div');note.className='u-empty';note.textContent='Suas imagens adicionadas aparecem aqui. Toque em + para adicionar uma foto por link.';body.append(note)}
+      body.append(grid);
+    }
+    function preview(index,item){
+      const modal=document.createElement('div');modal.className='u-modal';
+      const box=document.createElement('div');box.style.cssText='width:100%;display:flex;flex-direction:column;align-items:center;gap:8px';
+      if(item.url){const img=document.createElement('img');img.src=item.url;img.onerror=()=>socialToast(root,'Não foi possível carregar esta imagem.');box.append(img)}
+      else{const art=document.createElement('div');art.style.cssText='width:100%;height:230px;border-radius:9px;background:'+item.bg;box.append(art)}
+      const actions=document.createElement('div');actions.style.cssText='display:flex;gap:6px';
+      const close=phoneButton('Fechar',()=>modal.remove());close.style.margin='0';actions.append(close);
+      if(index!==null){const del=phoneButton('Excluir',()=>{const list=galleryItems();list.splice(index,1);saveSetting('gallery_items',JSON.stringify(list));modal.remove();draw()});del.style.margin='0';actions.append(del)}
+      box.append(actions);modal.append(box);root.append(modal);modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
+    }
+    draw();
+  }
+  function renderMaps(){
+    const {root,body}=utilityShell('VOLTS Maps');
+    const places=[
+      ['Prefeitura de Los Santos','Centro',1481.0,-1771.0,18.8],
+      ['Unity Station','Idlewood / estação',1685.9,-2333.4,13.5],
+      ['Pershing Square','Centro',1481.0,-1740.0,13.5],
+      ['Hospital All Saints','Market',1172.0,-1323.0,15.4],
+      ['Aeroporto LS','Verdant Bluffs',1685.0,-2333.0,13.5],
+      ['Idlewood','Zona sul',2075.0,-1816.0,13.5],
+      ['Ganton','East Los Santos',2222.0,-1722.0,13.5],
+      ['Rodeo','Zona oeste',450.0,-1500.0,31.0],
+      ['Vinewood','Norte de Los Santos',1380.0,-900.0,46.0],
+      ['Banco central','Centro',1460.0,-1010.0,26.8]
+    ];
+    const map=document.createElement('div');map.className='u-map';body.append(map);
+    const search=document.createElement('input');search.className='u-search';search.placeholder='Pesquisar local...';body.append(search);
+    const list=document.createElement('div');body.append(list);
+    function draw(){
+      list.replaceChildren();
+      places.filter(p=>p[0].toLowerCase().includes(search.value.toLowerCase())||p[1].toLowerCase().includes(search.value.toLowerCase())).forEach(p=>{
+        const b=document.createElement('button');b.className='u-place';b.type='button';
+        const pin=document.createElement('span');pin.className='u-pin';pin.textContent='⌖';
+        const label=document.createElement('span');label.style.flex='1';
+        const strong=document.createElement('strong');strong.textContent=p[0];
+        const small=document.createElement('small');small.textContent=p[1];label.append(strong,small);
+        const go=document.createElement('span');go.textContent='MARCAR ›';go.style.cssText='font-size:6px;color:#2878db;font-weight:800';
+        b.append(pin,label,go);b.addEventListener('click',()=>{
+          phoneEmit('volts:phoneMapWaypoint',JSON.stringify({x:String(p[2]),y:String(p[3]),z:String(p[4]),name:p[0]}));
+          socialToast(root,'Destino marcado: '+p[0]);
+        });list.append(b);
+      });
+    }
+    search.addEventListener('input',draw);draw();
+    const clear=phoneButton('Limpar destino',()=>{phoneEmit('volts:phoneMapClear','');socialToast(root,'Destino removido.')});clear.style.margin='8px 0';body.append(clear);
+    const hint=document.createElement('div');hint.className='u-empty';hint.textContent='Escolha um local para marcar um checkpoint no mapa do jogo.';body.append(hint);
+  }
+  function renderMessages(){
+    const {root,head,body}=utilityShell('Mensagens SMS');
+    const search=document.createElement('input');search.placeholder='Pesquisar personagem...';search.style.cssText='margin:5px 7px;width:calc(100% - 14px)';head.after(search);
+    let active=null,chat=false;
+    const sendBtn=phoneButton('+',()=>{phoneEmit('volts:phoneSmsDirectory','');socialToast(root,'Lista de personagens atualizada.')});sendBtn.title='Atualizar lista';head.append(sendBtn);
+    function drawList(){
+      chat=false;body.replaceChildren();
+      const entries=phoneDirectory.filter(c=>(c.name||'').toLowerCase().includes(search.value.toLowerCase()));
+      if(!entries.length){const e=document.createElement('div');e.className='u-empty';e.textContent='Nenhum personagem encontrado. Toque em + para atualizar.';body.append(e)}
+      entries.forEach(c=>{
+        const b=document.createElement('button');b.className='u-chatrow';
+        const av=document.createElement('span');av.className='u-avatar';av.textContent=(c.name||'?').slice(0,1).toUpperCase();
+        const copy=document.createElement('span');copy.style.flex='1';const n=document.createElement('strong');n.textContent=c.name||'Personagem';const ph=document.createElement('small');ph.textContent=c.phone||'Número VOLTS';copy.append(n,ph);b.append(av,copy);
+        b.addEventListener('click',()=>openSms(c));body.append(b);
+      });
+    }
+    function openSms(c){
+      active=c;chat=true;body.replaceChildren();
+      const back=phoneButton('‹ Contatos',drawList);back.style.margin='0 0 5px';
+      const thread=document.createElement('div');thread.style.cssText='display:flex;flex-direction:column;gap:2px;min-height:0';
+      const compose=document.createElement('div');compose.className='u-compose';
+      const input=document.createElement('input');input.placeholder='Mensagem SMS';input.maxLength=300;
+      const send=document.createElement('button');send.className='u-send';send.textContent='➤';
+      function paint(){
+        thread.replaceChildren();
+        phoneSmsMessages.forEach(m=>{const bubble=document.createElement('div');bubble.className='u-bubble '+(m.mine?'mine':'');bubble.textContent=m.text||'';thread.append(bubble)});
+        body.scrollTop=body.scrollHeight;
+      }
+      function sendSms(){
+        const msg=input.value.trim();if(!msg)return;
+        phoneEmit('volts:phoneSmsSend',JSON.stringify({recipient:String(c.id),message:msg}));
+        phoneSmsMessages.push({text:msg,mine:true});paint();input.value='';
+      }
+      send.addEventListener('click',sendSms);input.addEventListener('keydown',e=>{if(e.key==='Enter')sendSms()});
+      body.append(back,thread);body.append(compose);compose.append(input,send);
+      phoneSmsPeer=c.id;window.voltsPhoneDrawSms=paint;phoneSmsMessages=[];
+      phoneEmit('volts:phoneSmsHistory',JSON.stringify({recipient:String(c.id)}));
+    }
+    window.voltsPhoneDrawSmsList=drawList;
+    window.voltsPhoneDrawSmsHistory=()=>{if(chat&&window.voltsPhoneDrawSms)window.voltsPhoneDrawSms()};
+    search.addEventListener('input',()=>{if(!chat)drawList()});
+    drawList();phoneEmit('volts:phoneSmsDirectory','');
   }
 
   function openApp(name){
     if(name==='whatsapp'){renderWhatsApp();return}
+    if(name==='galeria'){renderGallery();return}
+    if(name==='mapas'){renderMaps();return}
+    if(name==='mensagens'){renderMessages();return}
     if(name==='instagram'){renderInstagram();return}
     if(name==='appstore'){home.style.display='none';page.classList.add('active');renderStore();return}
     if(name==='ajustes'){home.style.display='none';page.classList.add('active');settingsHome();return}
