@@ -265,6 +265,12 @@ body{display:block;padding:0;background:transparent}
 #utilityRoot .u-card{padding:10px;border-radius:12px}
 #appPage.utility-page .home-indicator{background:#27324766}
 
+
+/* Barra inferior interativa: toque para voltar à tela inicial */
+#appPage .home-indicator-button{appearance:none;-webkit-appearance:none;cursor:pointer;border:0;padding:0;outline:none;touch-action:manipulation;z-index:100;pointer-events:auto}
+#appPage .home-indicator-button:active{width:76px;height:5px;background:#1684f8!important;transition:width .12s,height .12s}
+#appPage.arcade-page .home-indicator-button{background:#ffffffd9!important}
+
 </style>
 </head>
 <body>
@@ -291,7 +297,7 @@ body{display:block;padding:0;background:transparent}
       <button class="app" data-app="galeria"><span class="app-icon photos"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><ellipse rx="8" ry="19" cy="-12" fill="#ff625e"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(45)" fill="#ffb547"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(90)" fill="#ffe45b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(135)" fill="#5bd58b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(180)" fill="#4ab8f0"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(225)" fill="#6978ed"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(270)" fill="#a36be8"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(315)" fill="#ee75b6"/><circle r="5" fill="#fff"/></g></svg></span></button>
     </div>
   </section>
-  <section class="page" id="appPage"><div class="page-top"><button class="back" id="backHome" type="button">‹ Início</button><span style="font-size:11px;font-weight:800;color:#8490a5">VOLTS PHONE</span></div><div id="appContent"></div><div class="home-indicator"></div></section>
+  <section class="page" id="appPage"><div class="page-top"><button class="back" id="backHome" type="button">‹ Início</button><span style="font-size:11px;font-weight:800;color:#8490a5">VOLTS PHONE</span></div><div id="appContent"></div><button class="home-indicator home-indicator-button" id="homeIndicator" type="button" aria-label="Voltar para a tela inicial" title="Tela inicial"></button></section>
   <div class="home-indicator"></div>
 </main></div>
 <button class="iphone-side-button" id="closePhone" type="button" aria-label="Desligar celular" title="Desligar celular"></button>
@@ -1026,7 +1032,21 @@ body{display:block;padding:0;background:transparent}
     if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:phoneApp',name);
   }
   document.querySelectorAll('[data-app]').forEach(btn=>btn.addEventListener('click',()=>openApp(btn.dataset.app)));
-  $('backHome').addEventListener('click',()=>{stopArcade();page.classList.remove('active','arcade-page','social-page','utility-page');home.style.display='flex';});
+  $('backHome').addEventListener('click',returnToPhoneHome);
+
+  function returnToPhoneHome(){
+    stopArcade();
+    page.classList.remove('active','arcade-page','social-page','utility-page');
+    home.style.display='flex';
+    content.replaceChildren();
+    window.voltsPhoneCurrentDraw=null;
+    window.voltsPhoneDrawMessages=null;
+    window.voltsPhoneDrawSms=null;
+    window.voltsPhoneProfileRender=null;
+    renderInstalledApps();
+  }
+  $('homeIndicator').addEventListener('click',returnToPhoneHome);
+
   function closePhone(){stopArcade();if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:close',{});}
   $('closePhone').addEventListener('click',closePhone);
   function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
