@@ -182,6 +182,15 @@ body{display:block;padding:0;background:transparent}
 #utilityRoot .u-map:after{content:"LOS SANTOS";position:absolute;left:8px;top:7px;font-size:7px;font-weight:900;color:#58745b;letter-spacing:1px}
 
 
+
+
+/* Todos os aplicativos ocupam a tela inteira do aparelho */
+#appPage{inset:0!important;padding:0!important;overflow:hidden!important}
+#appPage>.page-top{display:none!important}
+#appPage #appContent{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:30px 10px 23px;}
+#appPage #homeIndicator{z-index:40;bottom:5px;width:58px;height:4px;background:#ffffffd9;box-shadow:0 1px 4px #0005;cursor:pointer;touch-action:manipulation}
+#appPage.utility-page #appContent,#appPage.social-page #appContent,#appPage.arcade-page #appContent{padding:0!important;overflow:hidden!important}
+
 /* VOLTS PHONE — acabamento das telas e arcade em tela cheia */
 #appPage.arcade-page{position:absolute!important;inset:0!important;padding:0!important;overflow:hidden!important;background:#080b12!important;color:#fff!important}
 #appPage.arcade-page #appContent{position:absolute;inset:0;display:flex;flex-direction:column;gap:0;padding:0!important;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#26395c 0,#101827 48%,#080b12 100%);color:#fff}
@@ -282,7 +291,7 @@ body{display:block;padding:0;background:transparent}
     <div class="weather"><div><small>LOS SANTOS • CLIMA</small><strong>27°</strong></div><div class="forecast">☀️ Ensolarado<br>Máx. 29° • Mín. 21°</div></div>
     <div class="apps" id="appsGrid">
       <button class="app" data-app="whatsapp"><span class="app-icon whatsapp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>WhatsApp</span></button>
-      <button class="app" data-app="appstore"><span class="app-icon appstore"><img src="https://cdn.simpleicons.org/appstore/FFFFFF" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>App Store</span></button>
+      
       <button class="app" data-app="camera"><span class="app-icon camera"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343943" d="M13 19h9l4-5h13l4 5h8a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V24a5 5 0 0 1 5-5Z"/><circle cx="32" cy="35" r="12" fill="#dce2e9"/><circle cx="32" cy="35" r="8" fill="#596273"/><circle cx="32" cy="35" r="5" fill="#222a36"/><circle cx="48" cy="25" r="2.5" fill="#dce2e9"/></svg></span><span>Câmera</span></button>
       <button class="app" data-app="galeria"><span class="app-icon photos"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><ellipse rx="8" ry="19" cy="-12" fill="#ff625e"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(45)" fill="#ffb547"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(90)" fill="#ffe45b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(135)" fill="#5bd58b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(180)" fill="#4ab8f0"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(225)" fill="#6978ed"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(270)" fill="#a36be8"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(315)" fill="#ee75b6"/><circle r="5" fill="#fff"/></g></svg></span><span>Galeria</span></button>
       <button class="app" data-app="mensagens"><span class="app-icon messages"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M32 11c-13 0-23 8-23 19 0 6 3 11 9 15l-2 9 12-5h4c13 0 23-8 23-19S45 11 32 11Z"/><circle cx="22" cy="30" r="3" fill="#25b85d"/><circle cx="32" cy="30" r="3" fill="#25b85d"/><circle cx="42" cy="30" r="3" fill="#25b85d"/></svg></span><span>Mensagens</span></button>
@@ -305,10 +314,9 @@ body{display:block;padding:0;background:transparent}
 (function(){
   const $=id=>document.getElementById(id);
   const home=$('home'), page=$('appPage'), content=$('appContent');
-  const titles={whatsapp:'WhatsApp',appstore:'App Store',camera:'Câmera',galeria:'Galeria',mensagens:'Mensagens',instagram:'Instagram',ajustes:'Configurações',mapas:'Maps'};
+  const titles={whatsapp:'WhatsApp',camera:'Câmera',galeria:'Galeria',mensagens:'Mensagens',instagram:'Instagram',ajustes:'Configurações',mapas:'Maps'};
   const descriptions={
     whatsapp:['☎','WhatsApp','Mensagens e conversas do personagem.'],
-    appstore:['A','App Store','Loja de aplicativos do Volts Phone.'],
     camera:['◉','Câmera','Câmera do personagem.'],
     galeria:['✿','Galeria','Fotos e imagens do personagem.'],
     mensagens:['●','Mensagens','Suas mensagens dentro do Volts RolePlay.'],
@@ -1004,7 +1012,6 @@ body{display:block;padding:0;background:transparent}
     if(name==='mapas'){renderMaps();return}
     if(name==='mensagens'){renderMessages();return}
     if(name==='instagram'){renderInstagram();return}
-    if(name==='appstore'){home.style.display='none';page.classList.add('active');renderStore();return}
     if(name==='ajustes'){home.style.display='none';page.classList.add('active');settingsHome();return}
     if(name==='voltsflight'){renderFlight();return}
     if(name==='tigrematch'){renderTiger();return}
