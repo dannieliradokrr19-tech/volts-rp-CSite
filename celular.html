@@ -545,6 +545,7 @@ body{display:block;padding:0;background:transparent}
       <button class="app" data-app="calculadora"><span class="app-icon gray">🧮</span><span>Calculadora</span></button>
       <button class="app" data-app="gravacoes"><span class="app-icon red">🎙️</span><span>Gravações</span></button>
       <button class="app" data-app="voltsbank"><span class="app-icon green">ϟ</span><span>VoltsBank</span></button>
+      <button class="app" data-app="tigrinho"><span class="app-icon" style="background:linear-gradient(145deg,#ffb52e,#d94b22);font-size:19px">🐯</span><span>Tigrinho</span></button>
       <button class="app" data-app="instagram"><span class="app-icon instagram">◎</span><span>Instagram</span></button>
       <button class="app" data-app="darkchat"><span class="app-icon gray">💬</span><span>Dark Chat</span></button>
       <button class="app" data-app="birdy"><span class="app-icon blue">🐦</span><span>Birdy</span></button>
@@ -845,7 +846,7 @@ body{display:block;padding:0;background:transparent}
     controls.append(left,start,right);root.append(stats,board,msg,controls);
   }
   function renderTiger(){
-    const root=arcadeShell('🐯 TIGRE MATCH','Combine 3 ou mais símbolos iguais. Toque em duas peças vizinhas para trocar.');
+    const root=arcadeShell('🐯 VOLTS TIGRINHO','Minigame grátis: combine 3 ou mais símbolos iguais para marcar pontos.');
     let board=Array.from({length:16},()=>Math.floor(Math.random()*4)),selected=-1,score=0,moves=18;
     const symbols=['🐯','💎','🍊','🐾'],bestKey='volts_best_tigrematch';
     const stats=document.createElement('div');stats.className='info-card';stats.style.cssText='display:flex;justify-content:space-between;padding:8px;margin:6px 0';
@@ -1326,7 +1327,7 @@ body{display:block;padding:0;background:transparent}
     if(name==='cloud'){renderMaps();return}
     if(name==='ajustes'){home.style.display='none';page.classList.add('active');settingsHome();return}
     if(name==='voltsflight'){renderFlight();return}
-    if(name==='tigrematch'){renderTiger();return}
+    if(name==='tigrematch'||name==='tigrinho'){renderTiger();return}
     const extra=storeApps.find(a=>a.id===name);
     if(extra&&!installed().includes(name)&&!['notas','calculadora','darkchat','birdy','trendy','news','banco'].includes(name))return;
     if(extra&&name==='notas'){
