@@ -31,8 +31,8 @@ body{display:block;padding:0;background:transparent}
 .settings-detail{margin-top:10px}
 .settings-detail h3{font-size:14px;margin:0 0 5px;color:#202a3b}
 .settings-detail p{font-size:9px;color:#788398;line-height:1.4;margin:0 0 12px}
-.wallpaper-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.wallpaper-choice{height:66px;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;position:relative}
+.wallpaper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.wallpaper-choice{height:112px;border:2px solid transparent;border-radius:11px;overflow:hidden;padding:0;position:relative;background:#172033}
 .wallpaper-choice.selected{border-color:#1684f8;box-shadow:0 0 0 2px #1684f833}
 .wallpaper-choice span{position:absolute;bottom:4px;left:0;right:0;color:white;font-size:8px;font-weight:700;text-shadow:0 1px 4px #000}
 .wallpaper-preview{height:100%;width:100%;display:block}
@@ -58,14 +58,14 @@ body{display:block;padding:0;background:transparent}
   <section class="home" id="home">
     <div class="weather"><div><small>LOS SANTOS • CLIMA</small><strong>27°</strong></div><div class="forecast">☀️ Ensolarado<br>Máx. 29° • Mín. 21°</div></div>
     <div class="apps">
-      <button class="app" data-app="whatsapp"><span class="app-icon whatsapp"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="5" d="M32 8a23 23 0 0 0-19.8 34.7L9 55l12.7-3.2A23 23 0 1 0 32 8Z"/><path fill="#fff" d="M23 19c-2 0-4 3-4 6 0 7 10 18 18 18 3 0 6-3 6-5l-7-4-4 4c-4-2-7-5-9-9l3-3-3-7Z"/></svg></span><span>WhatsApp</span></button>
-      <button class="app" data-app="appstore"><span class="app-icon appstore"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M18 47 39 11M29 47 48 15M12 47h40M21 32h22"/></g></svg></span><span>App Store</span></button>
+      <button class="app" data-app="whatsapp"><span class="app-icon whatsapp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>WhatsApp</span></button>
+      <button class="app" data-app="appstore"><span class="app-icon appstore"><img src="https://cdn.simpleicons.org/appstore/FFFFFF" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>App Store</span></button>
       <button class="app" data-app="camera"><span class="app-icon camera"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343943" d="M13 19h9l4-5h13l4 5h8a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V24a5 5 0 0 1 5-5Z"/><circle cx="32" cy="35" r="12" fill="#dce2e9"/><circle cx="32" cy="35" r="8" fill="#596273"/><circle cx="32" cy="35" r="5" fill="#222a36"/><circle cx="48" cy="25" r="2.5" fill="#dce2e9"/></svg></span><span>Câmera</span></button>
       <button class="app" data-app="galeria"><span class="app-icon photos"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><ellipse rx="8" ry="19" cy="-12" fill="#ff625e"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(45)" fill="#ffb547"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(90)" fill="#ffe45b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(135)" fill="#5bd58b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(180)" fill="#4ab8f0"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(225)" fill="#6978ed"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(270)" fill="#a36be8"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(315)" fill="#ee75b6"/><circle r="5" fill="#fff"/></g></svg></span><span>Galeria</span></button>
       <button class="app" data-app="mensagens"><span class="app-icon messages"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M32 11c-13 0-23 8-23 19 0 6 3 11 9 15l-2 9 12-5h4c13 0 23-8 23-19S45 11 32 11Z"/><circle cx="22" cy="30" r="3" fill="#25b85d"/><circle cx="32" cy="30" r="3" fill="#25b85d"/><circle cx="42" cy="30" r="3" fill="#25b85d"/></svg></span><span>Mensagens</span></button>
-      <button class="app" data-app="instagram"><span class="app-icon instagram"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="11" width="42" height="42" rx="13" fill="none" stroke="#fff" stroke-width="5"/><circle cx="32" cy="32" r="10" fill="none" stroke="#fff" stroke-width="5"/><circle cx="45" cy="19" r="3" fill="#fff"/></svg></span><span>Instagram</span></button>
+      <button class="app" data-app="instagram"><span class="app-icon instagram"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>Instagram</span></button>
       <button class="app" data-app="ajustes"><span class="app-icon settings"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#68717e" d="m27 7 10 0 2 7 6 3 7-2 5 9-5 5v7l5 5-5 9-7-2-6 3-2 7H27l-2-7-6-3-7 2-5-9 5-5v-7l-5-5 5-9 7 2 6-3Z"/><circle cx="32" cy="32" r="13" fill="#dfe3e8"/><circle cx="32" cy="32" r="7" fill="#78818e"/></svg></span><span>Configurações</span></button>
-      <button class="app" data-app="mapas"><span class="app-icon maps"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#60bd74" d="m5 16 17-8 20 7 17-7v40l-17 8-20-7-17 7Z"/><path fill="#f5d35c" d="m22 8 20 7v41l-20-7Z"/><path fill="#58a9e8" d="m5 16 17-8v41L5 57Z"/><path fill="#fff" d="M32 17c-8 0-13 6-13 13 0 9 13 22 13 22s13-13 13-22c0-7-5-13-13-13Z"/><circle cx="32" cy="30" r="5" fill="#4285db"/></svg></span><span>Maps</span></button>
+      <button class="app" data-app="mapas"><span class="app-icon maps"><img src="https://cdn.simpleicons.org/googlemaps/4285F4" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>Maps</span></button>
     </div>
     <div class="dock">
       <button class="app" data-app="whatsapp"><span class="app-icon whatsapp"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="5" d="M32 8a23 23 0 0 0-19.8 34.7L9 55l12.7-3.2A23 23 0 1 0 32 8Z"/><path fill="#fff" d="M23 19c-2 0-4 3-4 6 0 7 10 18 18 18 3 0 6-3 6-5l-7-4-4 4c-4-2-7-5-9-9l3-3-3-7Z"/></svg></span></button>
@@ -108,7 +108,15 @@ body{display:block;padding:0;background:transparent}
     por_do_sol:'url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85")',
     noite:'url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85")',
     flores:'url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85")',
-    oceano:'url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85")'
+    oceano:'url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85")',
+    cartoon_cores:'url("https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=900&q=85")',
+    cartoon_3d:'url("https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85")',
+    neon_urbano:'url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85")',
+    grafite:'url("https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=900&q=85")',
+    arcade:'url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85")',
+    skate:'url("https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?auto=format&fit=crop&w=900&q=85")',
+    comic:'url("https://images.unsplash.com/photo-1561839561-b13bcfe95249?auto=format&fit=crop&w=900&q=85")',
+    vaporwave:'url("https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=900&q=85")'
   };
   const readSetting=(key,fallback)=>{try{return localStorage.getItem('volts_'+key)||fallback}catch(e){return fallback}};
   const saveSetting=(key,value)=>{try{localStorage.setItem('volts_'+key,String(value))}catch(e){}};
@@ -143,7 +151,7 @@ body{display:block;padding:0;background:transparent}
     if(id==='wallpaper'){
       const box=settingDetail('Papel de Parede','Escolha o visual da tela inicial.');
       const grid=document.createElement('div');grid.className='wallpaper-grid';
-      [['azul','Azul'],['roxo','Roxo'],['escuro','Escuro'],['praia','Praia'],['verde','Verde'],['rosa','Rosa'],['simpsons','Simpsons'],['montanhas','Montanhas'],['lago','Lago'],['praia_real','Praia'],['floresta','Floresta'],['por_do_sol','Pôr do sol'],['noite','Montanha à noite'],['flores','Flores'],['oceano','Oceano']].forEach(([key,label])=>{const btn=document.createElement('button');btn.className='wallpaper-choice'+(readSetting('wallpaper','azul')===key?' selected':'');btn.innerHTML='<span class="wallpaper-preview"></span><span>'+label+'</span>';btn.firstChild.style.background=wallpaperThemes[key];btn.firstChild.style.backgroundSize='cover';btn.firstChild.style.backgroundPosition='center';btn.addEventListener('click',()=>{saveSetting('wallpaper',key);applyPhoneSettings();renderSetting('wallpaper')});grid.append(btn)});
+      [['azul','Azul'],['roxo','Roxo'],['escuro','Escuro'],['praia','Praia'],['verde','Verde'],['rosa','Rosa'],['simpsons','Simpsons'],['montanhas','Montanhas'],['lago','Lago'],['praia_real','Praia'],['floresta','Floresta'],['por_do_sol','Pôr do sol'],['noite','Montanha à noite'],['flores','Flores'],['oceano','Oceano'],['cartoon_cores','Cartoon colorido'],['cartoon_3d','Cartoon 3D'],['neon_urbano','Neon urbano'],['grafite','Grafite'],['arcade','Arcade'],['skate','Skate'],['comic','Quadrinhos'],['vaporwave','Vaporwave']].forEach(([key,label])=>{const btn=document.createElement('button');btn.className='wallpaper-choice'+(readSetting('wallpaper','azul')===key?' selected':'');btn.innerHTML='<span class="wallpaper-preview"></span><span>'+label+'</span>';btn.firstChild.style.background=wallpaperThemes[key];btn.firstChild.style.backgroundSize='contain';btn.firstChild.style.backgroundRepeat='no-repeat';btn.firstChild.style.backgroundPosition='center';btn.addEventListener('click',()=>{saveSetting('wallpaper',key);applyPhoneSettings();renderSetting('wallpaper')});grid.append(btn)});
       box.append(grid);const note=document.createElement('p');note.className='setting-note';note.textContent='A escolha fica salva neste aparelho e continua ativa quando você fechar o celular.';box.append(note);
     }else if(id==='brightness'){
       const box=settingDetail('Tela e Brilho','Ajuste a aparência da tela do seu celular.');
