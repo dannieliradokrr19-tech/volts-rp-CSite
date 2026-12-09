@@ -306,7 +306,7 @@ body{display:block;padding:0;background:transparent}
       <button class="app" data-app="galeria"><span class="app-icon photos"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><ellipse rx="8" ry="19" cy="-12" fill="#ff625e"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(45)" fill="#ffb547"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(90)" fill="#ffe45b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(135)" fill="#5bd58b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(180)" fill="#4ab8f0"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(225)" fill="#6978ed"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(270)" fill="#a36be8"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(315)" fill="#ee75b6"/><circle r="5" fill="#fff"/></g></svg></span></button>
     </div>
   </section>
-  <section class="page" id="appPage"><div class="page-top"><button class="back" id="backHome" type="button">‹ Início</button><span style="font-size:11px;font-weight:800;color:#8490a5">VOLTS PHONE</span></div><div id="appContent"></div><button class="home-indicator home-indicator-button" id="homeIndicator" type="button" aria-label="Voltar para a tela inicial" title="Tela inicial"></button></section>
+  <section class="page" id="appPage"><div class="page-top"><button class="back" id="backHome" type="button">‹ Início</button></div><div id="appContent"></div><button class="home-indicator home-indicator-button" id="homeIndicator" type="button" aria-label="Voltar para a tela inicial" title="Tela inicial"></button></section>
   <div class="home-indicator"></div>
 </main></div>
 <button class="iphone-side-button" id="closePhone" type="button" aria-label="Desligar celular" title="Desligar celular"></button>
@@ -506,7 +506,7 @@ body{display:block;padding:0;background:transparent}
     content.append(style);
     const head=document.createElement('div');head.className='store-head';
     const back=document.createElement('button');back.className='back';back.textContent='‹ Início';back.addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex'});
-    const brand=document.createElement('span');brand.className='store-brand';brand.textContent='VOLTS STORE';head.append(back,brand);content.append(head);
+    head.append(back);content.append(head);
     const h=document.createElement('h2');h.className='store-title';h.textContent='Descobrir';content.append(h);
     const search=document.createElement('label');search.className='store-search';search.innerHTML='<span>⌕</span>';const searchInput=document.createElement('input');searchInput.type='search';searchInput.placeholder='Buscar aplicativos';searchInput.setAttribute('aria-label','Buscar aplicativos');search.append(searchInput);content.append(search);
     const feature=document.createElement('div');feature.className='store-feature';feature.innerHTML='<small>EM DESTAQUE • VOLTS RP</small><h3>InstaVolts</h3><p>Compartilhe seus momentos e acompanhe a vida em Los Santos.</p><div class="store-feature-icon">📸</div>';content.append(feature);
