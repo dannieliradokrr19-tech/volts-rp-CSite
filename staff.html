@@ -808,7 +808,7 @@ function updateEmbedPreview(){const cat=$('embedCategory').value,theme=embedThem
 function sendEmbedAnnouncement(){const title=$('embedTitle').value.trim(),message=$('embedMessage').value.trim(),category=$('embedCategory').value,theme=embedThemes[category]||embedThemes.admin;if(!title||!message){toast('Preencha o título e a mensagem.');return}const payload={action:'send_embed',command:activeEmbedCommand,category,icon:$('embedIcon').value.trim()||theme.icon,color:category==='custom'?$('embedColor').value:theme.color,title,message,duration:$('embedDuration').value};if(!staffAuthorized){toast('Ação não autorizada.');return}if(emit('volts:staffAction',payload)){toast('Anúncio enviado ao servidor.');closeEmbedModal()}}
 
 
-$('exit').addEventListener('click',()=>emit('volts:staffClose',{}));
+$('exit').addEventListener('click',()=>emit('volts:close',{}));
 function request(type){if(!staffAuthorized){toast('Aguardando autorização do servidor.');return}emit('volts:staffRequest',{type})}
 function action(type,id='',extra={}){if(!staffAuthorized){toast('Ação não autorizada.');return}emit('volts:staffAction',{action:type,target:String(id),...extra})}
 function saveTeleport(){const name=$('tpName').value.trim();if(!name){toast('Digite o nome do teleporte.');return}action('save_teleport','',{name});$('tpName').value=''}
@@ -872,7 +872,7 @@ function setMapRemovals(items){
 }
 function registerBridge(){if(cefReady||!window.cef||typeof window.cef.on!=='function')return;cefReady=true;
 onEvent('volts:staffWallState',d=>{wallStaffEnabled=!!(d&&d.enabled);renderWallStaffState()});
-onEvent('volts:staffData',d=>{staffAuthorized=!!(d&&d.authorized);if(!staffAuthorized){toast('Acesso negado pelo servidor.');return}currentRank=Number(d.rank||0);maxManageRank=Number(d.maxManageRank||0);setStaff(d.name,d.roleName);$('staffNav').style.display=staffAuthorized?'flex':'none';$('wallStaffNav').style.display=staffAuthorized?'flex':'none';updateRoleOptions();if(d.stats){$('statPlayers').textContent=d.stats.players??'--';$('statStaff').textContent=d.stats.staff??'--'}toast('Painel conectado ao servidor.')});
+onEvent('volts:staffData',d=>{staffAuthorized=!!(d&&d.authorized);if(!staffAuthorized){toast('Acesso negado pelo servidor.');return}currentRank=Number(d.rank||0);maxManageRank=Number(d.maxManageRank||0);setStaff(d.name,d.roleName);$('staffNav').style.display=staffAuthorized?'flex':'none';$('wallStaffNav').style.display=staffAuthorized?'flex':'none';updateRoleOptions();if(d.stats){$('statPlayers').textContent=d.stats.players??'--';$('statStaff').textContent=d.stats.staff??'--'}toast('Painel conectado ao servidor.');request('stats');request('players');request('staff');request('logs')});
 onEvent('volts:staffPlayers',setPlayers);onEvent('volts:mapObjects',setMapObjects);onEvent('volts:mapRemovals',setMapRemovals);onEvent('volts:staffPlayerProfile',showPlayerProfile);onEvent('volts:staffLogs',setLogs);onEvent('volts:staffTeleports',setTeleports);onEvent('volts:staffTeam',setStaffTeam);
 onEvent('volts:staffStats',s=>{$('statPlayers').textContent=s.players??'--';$('statStaff').textContent=s.staff??'--'});
 onEvent('volts:staffMessage',m=>toast(typeof m==='string'?m:(m&&m.message)||'Ação processada.'));
