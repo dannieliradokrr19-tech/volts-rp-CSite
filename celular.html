@@ -188,7 +188,7 @@ body{display:block;padding:0;background:transparent}
 #appPage{inset:0!important;padding:0!important;overflow:hidden!important}
 #appPage>.page-top{display:none!important}
 #appPage #appContent{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:30px 10px 23px;}
-#appPage #homeIndicator{z-index:40;bottom:5px;width:58px;height:4px;background:#ffffffd9;box-shadow:0 1px 4px #0005;cursor:pointer;touch-action:manipulation}
+#appPage #homeIndicator{position:absolute!important;z-index:99999!important;left:50%!important;bottom:5px!important;width:58px;height:4px;background:#ffffffd9;box-shadow:0 1px 4px #0005;cursor:pointer;touch-action:manipulation}
 #appPage.utility-page #appContent,#appPage.social-page #appContent,#appPage.arcade-page #appContent{padding:0!important;overflow:hidden!important}
 
 /* VOLTS PHONE — acabamento das telas e arcade em tela cheia */
@@ -276,7 +276,7 @@ body{display:block;padding:0;background:transparent}
 
 
 /* Barra inferior interativa: toque para voltar à tela inicial */
-#appPage .home-indicator-button{appearance:none;-webkit-appearance:none;cursor:pointer;border:0;padding:0;outline:none;touch-action:manipulation;z-index:100;pointer-events:auto}
+#appPage .home-indicator-button{position:absolute!important;z-index:99999!important;pointer-events:auto!important;appearance:none;-webkit-appearance:none;cursor:pointer;border:0;padding:0;outline:none;touch-action:manipulation;z-index:100;pointer-events:auto}
 #appPage .home-indicator-button:active{width:76px;height:5px;background:#1684f8!important;transition:width .12s,height .12s}
 #appPage.arcade-page .home-indicator-button{background:#ffffffd9!important}
 
@@ -291,7 +291,7 @@ body{display:block;padding:0;background:transparent}
     <div class="weather"><div><small>LOS SANTOS • CLIMA</small><strong>27°</strong></div><div class="forecast">☀️ Ensolarado<br>Máx. 29° • Mín. 21°</div></div>
     <div class="apps" id="appsGrid">
       <button class="app" data-app="whatsapp"><span class="app-icon whatsapp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>WhatsApp</span></button>
-      
+      <button class="app" data-app="appstore"><span class="app-icon appstore"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 14l-3 5 20 35h7L29 14a2.3 2.3 0 0 0-4 0ZM17 27 5 48a4 4 0 0 0 3.5 6h31l-4-7H17l8-14-4-6ZM42 27l-4 7h10l-7 12h8l7-12a4 4 0 0 0-3.5-6H42Z" fill="white"/><path d="m16 14 32 40M48 14 16 54" stroke="white" stroke-width="5" stroke-linecap="round"/></svg></span><span>App Store</span></button>
       <button class="app" data-app="camera"><span class="app-icon camera"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343943" d="M13 19h9l4-5h13l4 5h8a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V24a5 5 0 0 1 5-5Z"/><circle cx="32" cy="35" r="12" fill="#dce2e9"/><circle cx="32" cy="35" r="8" fill="#596273"/><circle cx="32" cy="35" r="5" fill="#222a36"/><circle cx="48" cy="25" r="2.5" fill="#dce2e9"/></svg></span><span>Câmera</span></button>
       <button class="app" data-app="galeria"><span class="app-icon photos"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><ellipse rx="8" ry="19" cy="-12" fill="#ff625e"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(45)" fill="#ffb547"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(90)" fill="#ffe45b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(135)" fill="#5bd58b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(180)" fill="#4ab8f0"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(225)" fill="#6978ed"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(270)" fill="#a36be8"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(315)" fill="#ee75b6"/><circle r="5" fill="#fff"/></g></svg></span><span>Galeria</span></button>
       <button class="app" data-app="mensagens"><span class="app-icon messages"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M32 11c-13 0-23 8-23 19 0 6 3 11 9 15l-2 9 12-5h4c13 0 23-8 23-19S45 11 32 11Z"/><circle cx="22" cy="30" r="3" fill="#25b85d"/><circle cx="32" cy="30" r="3" fill="#25b85d"/><circle cx="42" cy="30" r="3" fill="#25b85d"/></svg></span><span>Mensagens</span></button>
@@ -1007,6 +1007,7 @@ body{display:block;padding:0;background:transparent}
   }
 
   function openApp(name){
+    if(name==='appstore'){home.style.display='none';page.classList.add('active');page.classList.remove('arcade-page','social-page','utility-page');renderStore();return}
     if(name==='whatsapp'){renderWhatsApp();return}
     if(name==='galeria'){renderGallery();return}
     if(name==='mapas'){renderMaps();return}
