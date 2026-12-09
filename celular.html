@@ -287,10 +287,26 @@ body{display:block;padding:0;background:transparent}
 #appPage.utility-page .home-indicator{background:#27324766}
 
 
-/* Barra inferior interativa: toque para voltar à tela inicial */
-#appPage .home-indicator-button{position:absolute!important;z-index:99999!important;pointer-events:auto!important;appearance:none;-webkit-appearance:none;cursor:pointer;border:0;padding:0;outline:none;touch-action:manipulation;z-index:100;pointer-events:auto}
-#appPage .home-indicator-button:active{width:76px;height:5px;background:#1684f8!important;transition:width .12s,height .12s}
-#appPage.arcade-page .home-indicator-button{background:#ffffffd9!important}
+/* VOLTS PHONE — áreas de toque ampliadas para voltar */
+#appPage .home-indicator-button{
+ position:absolute!important;z-index:1000000!important;left:50%!important;bottom:0!important;
+ transform:translateX(-50%)!important;width:min(112px,78%)!important;height:36px!important;
+ display:block!important;appearance:none!important;-webkit-appearance:none!important;
+ border:0!important;border-radius:22px!important;padding:0!important;margin:0!important;
+ outline:none!important;background:transparent!important;cursor:pointer!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#appPage .home-indicator-button::after{
+ content:"";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+ width:58px;height:3px;border-radius:5px;background:#ffffffd9;pointer-events:none;
+}
+#appPage .home-indicator-button:active::after{width:76px;height:4px;background:#1684f8}
+#appPage .back,#appPage .settings-back{
+ min-height:36px!important;min-width:64px!important;padding:8px 12px!important;
+ border-radius:20px!important;touch-action:manipulation!important;cursor:pointer!important;
+ position:relative!important;z-index:1000001!important;
+}
+#appPage.arcade-page .home-indicator-button::after{background:#ffffffd9}
 
 
 /* Atualização visual dos apps sociais — layouts móveis recentes */
