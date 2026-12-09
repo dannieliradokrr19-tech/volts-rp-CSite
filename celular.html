@@ -740,11 +740,11 @@ body{display:block;padding:0;background:transparent}
     {id:'tigrematch',name:'TIGRE MATCH',icon:'🐯',color:'linear-gradient(145deg,#ffb52e,#d94b22)',desc:'Quebra-cabeça de combinar símbolos com tema de tigre.',category:'Entretenimento'}
   ];
 
-  // Ícones reais do conjunto iOS 18: imagens PNG, não desenhos SVG feitos no projeto.
+  // Ícones reais do conjunto iOS 26 Liquid Glass: imagens PNG, não desenhos SVG feitos no projeto.
   // Apps próprios VOLTS mantêm fallback neutro; apps Apple e marcas usam seus ícones reconhecíveis.
   const IOS_ICON_BASE='https://raw.githubusercontent.com/SysAdminDoc/iOSIconPack/master/app/src/main/res/drawable-xxxhdpi/';
   const PHONE_ICON_FILES={
-    settings:'ios18_settings.png',
+    settings:'ios26_lg_settings.png',
     appstore:'ios18_appstore.png',
     clock:'ios18_clock.png',
     mail:'ios18_mail.png',
@@ -765,7 +765,7 @@ body{display:block;padding:0;background:transparent}
   function phoneIconSvg(id){
     const file=PHONE_ICON_FILES[id];
     if(file){
-      const src=IOS_ICON_BASE+file+'?volts-ios-icons=2';
+      const src=IOS_ICON_BASE+file+'?volts-ios-icons=3';
       return '<img src="'+src+'" alt="" draggable="false" loading="eager" decoding="async">';
     }
     const initials={darkchat:'DC',trash:'×',news:'VN',voice:'REC',yellowpages:'YP',radio:'VR',corridas:'VC',gps:'GPS',voltsflight:'VF',tigrematch:'TM'};
