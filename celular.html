@@ -181,6 +181,90 @@ body{display:block;padding:0;background:transparent}
 #utilityRoot .u-map{height:115px;border-radius:10px;margin-bottom:7px;position:relative;overflow:hidden;background-color:#d9e3d4;background-image:linear-gradient(35deg,transparent 46%,#fff 47%,#fff 51%,transparent 52%),linear-gradient(120deg,transparent 42%,#f7f4df 43%,#f7f4df 48%,transparent 49%),repeating-linear-gradient(0deg,transparent 0 18px,#c4d2c1 19px 20px),repeating-linear-gradient(90deg,transparent 0 24px,#c4d2c1 25px 26px)}
 #utilityRoot .u-map:after{content:"LOS SANTOS";position:absolute;left:8px;top:7px;font-size:7px;font-weight:900;color:#58745b;letter-spacing:1px}
 
+
+/* VOLTS PHONE — acabamento das telas e arcade em tela cheia */
+#appPage.arcade-page{position:absolute!important;inset:0!important;padding:0!important;overflow:hidden!important;background:#080b12!important;color:#fff!important}
+#appPage.arcade-page #appContent{position:absolute;inset:0;display:flex;flex-direction:column;gap:0;padding:0!important;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#26395c 0,#101827 48%,#080b12 100%);color:#fff}
+#appPage.arcade-page #appContent>.page-top,
+#appPage.arcade-page #appContent>h2,
+#appPage.arcade-page #appContent>.page-sub{display:none!important}
+#appPage.arcade-page #appContent>.info-card{flex:none;margin:0!important;padding:7px 10px!important;border:0;border-radius:0 0 12px 12px;background:#111c2eeF;color:#fff;box-shadow:0 4px 18px #0006}
+#appPage.arcade-page #appContent>.info-card strong{font-size:9px;color:#fff}
+#appPage.arcade-page #appContent>div[style*="height:91px"]{height:auto!important;min-height:0;flex:1!important;width:100%;border-radius:0!important;padding:12px!important;gap:6px!important;box-shadow:inset 0 0 40px #06172b}
+#appPage.arcade-page #appContent>div[style*="grid-template-columns:repeat(4"]{flex:1;min-height:0;align-content:center;grid-template-rows:repeat(4,minmax(0,1fr))!important;gap:7px!important;padding:10px!important;border-radius:0!important;box-shadow:inset 0 0 35px #160803}
+#appPage.arcade-page #appContent>div[style*="grid-template-columns:repeat(4"] button{width:100%;height:100%;min-height:0;font-size:clamp(19px,7vh,34px)!important;border-radius:12px!important;background:linear-gradient(145deg,#fff8e9,#f2d7ad)!important;box-shadow:0 3px 0 #9b592c,0 5px 12px #0005!important}
+#appPage.arcade-page #appContent>p{flex:none;margin:0!important;padding:5px 8px!important;color:#dbe7ff!important;background:#101a2b;font-size:8px!important;text-align:center}
+#appPage.arcade-page #appContent>div[style*="grid-template-columns:1fr 1fr 1fr"]{flex:none!important;margin:0!important;padding:8px!important;gap:8px!important;background:#101a2b}
+#appPage.arcade-page #appContent>button.setting-action{flex:none!important;margin:0!important;border-radius:0!important;padding:9px!important;background:#f2a52c!important;color:#241506!important;font-weight:900}
+#appPage.arcade-page .home-indicator{z-index:30;bottom:4px}
+
+/* Aplicativos com hierarquia visual mais próxima dos apps móveis reais */
+#appPage.social-page #socialRoot{font-size:10px}
+#socialRoot .social-top{height:42px;min-height:42px;padding:0 11px}
+#socialRoot .social-brand{font-size:17px}
+#socialRoot .wa-top{height:43px;min-height:43px;padding:0 10px}
+#socialRoot .wa-brand{font-size:16px;letter-spacing:-.3px}
+#socialRoot .wa-tabs{height:34px;font-size:9px}
+#socialRoot .wa-search{height:30px;margin:8px 9px;border-radius:18px}
+#socialRoot .wa-search input{font-size:10px}
+#socialRoot .wa-contact{min-height:54px;padding:6px 10px;gap:10px}
+#socialRoot .wa-avatar{width:38px;height:38px;font-size:13px}
+#socialRoot .wa-contact-name{font-size:11px}
+#socialRoot .wa-contact-last{font-size:9px}
+#socialRoot .wa-chat-head{height:43px;min-height:43px;padding:0 9px}
+#socialRoot .wa-chat-title{font-size:11px}
+#socialRoot .wa-bubble{font-size:10px;padding:7px 9px}
+#socialRoot .wa-compose{height:42px;min-height:42px;padding:5px 8px}
+#socialRoot .wa-input{height:31px;font-size:10px}
+#socialRoot .wa-send{width:31px;height:31px;font-size:14px}
+#socialRoot .ig-top{height:42px;min-height:42px;padding:0 10px}
+#socialRoot .ig-brand{font-size:19px}
+#socialRoot .ig-top-icons{font-size:17px}
+#socialRoot .ig-stories{height:70px;gap:11px;padding:7px 10px}
+#socialRoot .ig-story{width:45px;font-size:7px}
+#socialRoot .ig-ring{width:42px;height:42px}
+#socialRoot .ig-ring span{font-size:11px}
+#socialRoot .ig-composer{padding:8px 10px;gap:8px}
+#socialRoot .ig-me{width:30px;height:30px;font-size:10px}
+#socialRoot .ig-caption{height:30px;font-size:9px}
+#socialRoot .ig-publish{font-size:8px;padding:7px 9px}
+#socialRoot .ig-post-head{height:38px;padding:0 10px;gap:8px}
+#socialRoot .ig-avatar{width:27px;height:27px;font-size:9px}
+#socialRoot .ig-author{font-size:9px}
+#socialRoot .ig-art{min-height:110px;font-size:14px}
+#socialRoot .ig-actions{font-size:17px;padding:7px 10px 3px}
+#socialRoot .ig-like,#socialRoot .ig-action-btn{font-size:17px}
+#socialRoot .ig-likes{font-size:9px;padding:0 10px}
+#socialRoot .ig-text{font-size:9px;padding:4px 10px 9px}
+#socialRoot .ig-bottom{height:34px;min-height:34px;font-size:17px}
+
+/* Galeria com grelha fotográfica, Maps com pesquisa e Mensagens com lista/conversa */
+#appPage.utility-page{padding:0!important;background:#f5f6fa!important}
+#utilityRoot .u-head{height:44px;min-height:44px;padding:0 10px;gap:9px}
+#utilityRoot .u-head strong{font-size:15px;letter-spacing:-.3px}
+#utilityRoot .u-btn{font-size:10px;padding:7px 10px;border-radius:18px}
+#utilityRoot .u-scroll{padding:9px}
+#utilityRoot .u-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#utilityRoot .u-photo{height:92px;border-radius:3px}
+#utilityRoot .u-photo span{font-size:8px;left:5px;bottom:5px}
+#utilityRoot .u-empty{font-size:10px;padding:18px 10px;line-height:1.45}
+#utilityRoot .u-place{padding:11px 9px;gap:9px}
+#utilityRoot .u-place strong{font-size:10px}
+#utilityRoot .u-place small{font-size:8px}
+#utilityRoot .u-pin{width:30px;height:30px;border-radius:50%;font-size:15px}
+#utilityRoot input{font-size:10px;padding:9px 10px;border-radius:12px}
+#utilityRoot .u-search{margin-bottom:9px}
+#utilityRoot .u-chatrow{min-height:53px;padding:7px 9px;gap:9px}
+#utilityRoot .u-chatrow strong{font-size:10px}
+#utilityRoot .u-chatrow small{font-size:8px}
+#utilityRoot .u-avatar{width:36px;height:36px;font-size:12px}
+#utilityRoot .u-compose{padding:7px;gap:6px}
+#utilityRoot .u-compose input{font-size:10px}
+#utilityRoot .u-send{width:31px;height:31px;font-size:13px}
+#utilityRoot .u-bubble{font-size:10px;padding:7px 9px;border-radius:12px}
+#utilityRoot .u-card{padding:10px;border-radius:12px}
+#appPage.utility-page .home-indicator{background:#27324766}
+
 </style>
 </head>
 <body>
@@ -450,10 +534,10 @@ body{display:block;padding:0;background:transparent}
   let arcadeTimer=null;
   function stopArcade(){if(arcadeTimer){clearInterval(arcadeTimer);arcadeTimer=null}}
   function arcadeShell(title,subtitle){
-    stopArcade();home.style.display='none';page.classList.add('active');content.replaceChildren();
+    stopArcade();home.style.display='none';page.classList.add('active','arcade-page');content.replaceChildren();
     const top=document.createElement('div');top.className='page-top';
     const back=document.createElement('button');back.className='back';back.textContent='‹ Início';
-    back.addEventListener('click',()=>{stopArcade();page.classList.remove('active');home.style.display='flex'});
+    back.addEventListener('click',()=>{stopArcade();page.classList.remove('active','arcade-page');home.style.display='flex'});
     const brand=document.createElement('span');brand.style.cssText='font-size:8px;font-weight:900;color:#8792a5';brand.textContent='VOLTS ARCADE';top.append(back,brand);
     const h=document.createElement('h2');h.textContent=title;h.style.cssText='font-size:17px;margin:0 0 4px';
     const sub=document.createElement('p');sub.className='page-sub';sub.textContent=subtitle;
@@ -546,7 +630,7 @@ body{display:block;padding:0;background:transparent}
   function phoneEmit(event,data){if(window.cef&&typeof window.cef.emit==='function')window.cef.emit(event,data||'');}
   function phoneButton(label,fn){const b=document.createElement('button');b.className='setting-action';b.textContent=label;b.addEventListener('click',fn);return b;}
   function socialBackHome(){
-    stopArcade();page.classList.remove('active','social-page');home.style.display='flex';content.replaceChildren();
+    stopArcade();page.classList.remove('active','social-page','utility-page','arcade-page');home.style.display='flex';content.replaceChildren();
   }
   function socialToast(root,message){
     const old=root.querySelector('.social-toast');if(old)old.remove();
@@ -942,7 +1026,7 @@ body{display:block;padding:0;background:transparent}
     if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:phoneApp',name);
   }
   document.querySelectorAll('[data-app]').forEach(btn=>btn.addEventListener('click',()=>openApp(btn.dataset.app)));
-  $('backHome').addEventListener('click',()=>{stopArcade();page.classList.remove('active');home.style.display='flex';});
+  $('backHome').addEventListener('click',()=>{stopArcade();page.classList.remove('active','arcade-page','social-page','utility-page');home.style.display='flex';});
   function closePhone(){stopArcade();if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:close',{});}
   $('closePhone').addEventListener('click',closePhone);
   function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
