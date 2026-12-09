@@ -24,7 +24,7 @@ body{display:block;padding:0;background:transparent}
 .settings-group{background:#fff;border-radius:13px;padding:3px 10px;box-shadow:0 5px 18px #293b580d}
 .settings-row{width:100%;display:flex;align-items:center;gap:9px;padding:9px 0;border:0;border-bottom:1px solid #edf0f5;background:transparent;color:#202a3b;text-align:left}
 .settings-row:last-child{border-bottom:0}
-.settings-icon{width:23px;height:23px;flex:none;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+.settings-icon{width:23px;height:23px;flex:none;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}.settings-icon svg{width:16px;height:16px;display:block}
 .settings-row strong{font-size:10px;font-weight:650;flex:1}
 .settings-row small{font-size:8px;color:#8a94a6}
 .settings-arrow{color:#a2aabb;font-size:15px}
@@ -98,7 +98,8 @@ body{display:block;padding:0;background:transparent}
     escuro:'radial-gradient(circle at 70% 20%,#35435a 0,transparent 40%),linear-gradient(145deg,#10151e,#05070c 65%,#182334)',
     praia:'radial-gradient(circle at 75% 20%,#f5d58b 0,transparent 35%),linear-gradient(160deg,#56a7c5,#267e9b 48%,#17445f)',
     verde:'radial-gradient(circle at 20% 15%,#8bd7a1 0,transparent 38%),linear-gradient(145deg,#145d4a,#123e42 55%,#101c2b)',
-    rosa:'radial-gradient(circle at 25% 20%,#ffb5d8 0,transparent 40%),linear-gradient(145deg,#8d3d86,#482d77 55%,#171d40)'
+    rosa:'radial-gradient(circle at 25% 20%,#ffb5d8 0,transparent 40%),linear-gradient(145deg,#8d3d86,#482d77 55%,#171d40)',
+    simpsons:'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 420 780\'%3E%3Cdefs%3E%3ClinearGradient id=\'bg\' x2=\'0\' y2=\'1\'%3E%3Cstop stop-color=\'%2358b9ed\'/%3E%3Cstop offset=\'1\' stop-color=\'%23f5a2b8\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'420\' height=\'780\' fill=\'url(%23bg)\'/%3E%3Cg opacity=\'.95\' stroke=\'%233e3041\' stroke-width=\'5\' stroke-linejoin=\'round\'%3E%3Cpath fill=\'%23f6d64a\' d=\'M0 500h420v280H0z\'/%3E%3Cpath fill=\'%23e98b45\' d=\'M35 390l90-95 95 95v150H35z\'/%3E%3Cpath fill=\'%23a9d8ed\' d=\'M90 425h35v50H90zM155 425h35v50h-35z\'/%3E%3Cpath fill=\'%23f8d84c\' d=\'M250 450q0-100 75-100t75 100v110H250z\'/%3E%3Ccircle fill=\'%23fff\' cx=\'290\' cy=\'390\' r=\'22\'/%3E%3Ccircle fill=\'%23fff\' cx=\'340\' cy=\'390\' r=\'22\'/%3E%3Ccircle fill=\'%23252b45\' cx=\'296\' cy=\'393\' r=\'7\'/%3E%3Ccircle fill=\'%23252b45\' cx=\'334\' cy=\'393\' r=\'7\'/%3E%3Cpath fill=\'%23d84e59\' d=\'M292 445q25 20 50 0\'/%3E%3C/g%3E%3Cg stroke=\'%23a84b35\' stroke-width=\'7\' fill=\'%23f6d64a\'%3E%3Ccircle cx=\'90\' cy=\'160\' r=\'52\'/%3E%3Ccircle cx=\'75\' cy=\'150\' r=\'7\' fill=\'%23252b45\'/%3E%3Ccircle cx=\'105\' cy=\'150\' r=\'7\' fill=\'%23252b45\'/%3E%3Cpath d=\'M72 180q18 15 36 0\' fill=\'none\'/%3E%3C/g%3E%3Cg fill=\'%23fff\' opacity=\'.9\'%3E%3Cpath d=\'M300 100h8v28h-8zM290 110h28v8h-28zM210 230h7v25h-7zM201 239h25v7h-25z\'/%3E%3C/g%3E%3Ccircle cx=\'340\' cy=\'250\' r=\'48\' fill=\'%23f7c83e\' stroke=\'%23a84b35\' stroke-width=\'9\'/%3E%3Ccircle cx=\'340\' cy=\'250\' r=\'17\' fill=\'%23e97885\'/%3E%3C/svg%3E")'
   };
   const readSetting=(key,fallback)=>{try{return localStorage.getItem('volts_'+key)||fallback}catch(e){return fallback}};
   const saveSetting=(key,value)=>{try{localStorage.setItem('volts_'+key,String(value))}catch(e){}};
@@ -107,6 +108,20 @@ body{display:block;padding:0;background:transparent}
     $('screen').style.backgroundImage='linear-gradient(145deg,rgba(8,15,35,.12),rgba(4,8,18,.30)),'+(wallpaperThemes[wallpaper]||wallpaperThemes.azul);
     $('screen').style.filter='brightness('+readSetting('brightness','100')+'%)';
     $('screen').classList.toggle('light-mode',readSetting('appearance','escuro')==='claro');
+  }
+  function settingIconSvg(id){
+    const paths={
+      wallpaper:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6"/>',
+      brightness:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+      connectivity:'<path d="M5 9a11 11 0 0 1 14 0M8 12a6.5 6.5 0 0 1 8 0m-5 4h2"/><circle cx="12" cy="19" r="1"/>',
+      sound:'<path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/>',
+      notifications:'<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/>',
+      focus:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>',
+      privacy:'<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+      general:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8z"/>',
+      about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'
+    };
+    return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[id]||paths.general)+'</svg>';
   }
   function settingsHome(){
     content.replaceChildren();
@@ -120,7 +135,7 @@ body{display:block;padding:0;background:transparent}
       [['about','ⓘ','Sobre','Versão do Volts Phone','linear-gradient(135deg,#57c7a0,#208c72)']]
     ];
     const list=document.createElement('div');list.className='settings-list';
-    groups.forEach(rows=>{const group=document.createElement('div');group.className='settings-group';rows.forEach(([id,icon,title,desc,bg])=>{const row=document.createElement('button');row.className='settings-row';row.dataset.setting=id;const ico=document.createElement('span');ico.className='settings-icon';ico.style.background=bg;ico.textContent=icon;const label=document.createElement('strong');label.textContent=title;const small=document.createElement('small');small.textContent=desc;const arrow=document.createElement('span');arrow.className='settings-arrow';arrow.textContent='›';row.append(ico,label,small,arrow);group.append(row)});list.append(group)});
+    groups.forEach(rows=>{const group=document.createElement('div');group.className='settings-group';rows.forEach(([id,icon,title,desc,bg])=>{const row=document.createElement('button');row.className='settings-row';row.dataset.setting=id;const ico=document.createElement('span');ico.className='settings-icon';ico.style.background=bg;ico.innerHTML=settingIconSvg(id);const label=document.createElement('strong');label.textContent=title;const small=document.createElement('small');small.textContent=desc;const arrow=document.createElement('span');arrow.className='settings-arrow';arrow.textContent='›';row.append(ico,label,small,arrow);group.append(row)});list.append(group)});
     content.append(list);
     list.addEventListener('click',e=>{const row=e.target.closest('[data-setting]');if(row)renderSetting(row.dataset.setting)});
   }
@@ -133,7 +148,7 @@ body{display:block;padding:0;background:transparent}
     if(id==='wallpaper'){
       const box=settingDetail('Papel de Parede','Escolha o visual da tela inicial.');
       const grid=document.createElement('div');grid.className='wallpaper-grid';
-      [['azul','Azul'],['roxo','Roxo'],['escuro','Escuro'],['praia','Praia'],['verde','Verde'],['rosa','Rosa']].forEach(([key,label])=>{const btn=document.createElement('button');btn.className='wallpaper-choice'+(readSetting('wallpaper','azul')===key?' selected':'');btn.innerHTML='<span class="wallpaper-preview"></span><span>'+label+'</span>';btn.firstChild.style.background=wallpaperThemes[key];btn.addEventListener('click',()=>{saveSetting('wallpaper',key);applyPhoneSettings();renderSetting('wallpaper')});grid.append(btn)});
+      [['azul','Azul'],['roxo','Roxo'],['escuro','Escuro'],['praia','Praia'],['verde','Verde'],['rosa','Rosa'],['simpsons','Simpsons']].forEach(([key,label])=>{const btn=document.createElement('button');btn.className='wallpaper-choice'+(readSetting('wallpaper','azul')===key?' selected':'');btn.innerHTML='<span class="wallpaper-preview"></span><span>'+label+'</span>';btn.firstChild.style.background=wallpaperThemes[key];btn.addEventListener('click',()=>{saveSetting('wallpaper',key);applyPhoneSettings();renderSetting('wallpaper')});grid.append(btn)});
       box.append(grid);const note=document.createElement('p');note.className='setting-note';note.textContent='A escolha fica salva neste aparelho e continua ativa quando você fechar o celular.';box.append(note);
     }else if(id==='brightness'){
       const box=settingDetail('Tela e Brilho','Ajuste a aparência da tela do seu celular.');
