@@ -277,7 +277,7 @@ body{display:block;padding:0;background:transparent}
     const search=document.createElement('label');search.className='store-search';search.innerHTML='<span>⌕</span>';const searchInput=document.createElement('input');searchInput.type='search';searchInput.placeholder='Buscar aplicativos';searchInput.setAttribute('aria-label','Buscar aplicativos');search.append(searchInput);content.append(search);
     const feature=document.createElement('div');feature.className='store-feature';feature.innerHTML='<small>EM DESTAQUE • VOLTS RP</small><h3>InstaVolts</h3><p>Compartilhe seus momentos e acompanhe a vida em Los Santos.</p><div class="store-feature-icon">📸</div>';content.append(feature);
     const section=document.createElement('div');section.className='store-section';const sectionTitle=document.createElement('strong');sectionTitle.textContent='Explore os aplicativos';const count=document.createElement('small');count.textContent=storeApps.length+' APPS';section.append(sectionTitle,count);content.append(section);
-    const categories=['Todos','Redes sociais','Comunicação','Serviços','Transporte','Finanças','Entretenimento','Utilidades'];
+    const categories=['Todos','Redes sociais','Comunicação','Compras','Serviços','Transporte','Empregos','Notícias','Finanças','Entretenimento','Utilidades','Navegação'];
     const chips=document.createElement('div');chips.className='store-chips';content.append(chips);
     const list=document.createElement('div');content.append(list);
     let activeCategory='Todos';
