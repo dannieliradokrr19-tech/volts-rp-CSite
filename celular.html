@@ -247,6 +247,18 @@ body{display:block;padding:0;background:transparent}
 #socialRoot .ig-text{font-size:9px;padding:4px 10px 9px}
 #socialRoot .ig-bottom{height:34px;min-height:34px;font-size:17px}
 
+/* Câmera: retorno próprio e barra inferior sempre acima da tela */
+#appPage.camera-page{background:#090d14!important;color:#fff!important}
+#appPage.camera-page #appContent{padding:0!important;overflow:hidden!important;background:#090d14}
+#cameraRoot{position:absolute;inset:0;display:flex;flex-direction:column;background:#090d14;color:#fff}
+#cameraRoot .u-head{height:42px;min-height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:#111722;border-bottom:1px solid #ffffff18}
+#cameraRoot .u-head strong{font-size:12px;color:#fff}
+#cameraRoot .u-btn{border:0;border-radius:16px;padding:6px 9px;background:#ffffff18;color:#fff;font-size:9px;font-weight:800}
+.camera-viewfinder{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 42%,#28384b 0,#121c2a 36%,#080c13 78%);}
+.camera-lens{width:48px;height:48px;border:2px solid #ffffff55;border-radius:50%;display:grid;place-items:center;color:#ffffffa8;font-size:29px}
+.camera-hint{font-size:9px;color:#ffffffa8;font-weight:650}
+#appPage.camera-page #homeIndicator{z-index:1000000!important;pointer-events:auto!important;bottom:5px!important;background:#fff!important}
+
 /* Galeria com grelha fotográfica, Maps com pesquisa e Mensagens com lista/conversa */
 #appPage.utility-page{padding:0!important;background:#f5f6fa!important}
 #utilityRoot .u-head{height:44px;min-height:44px;padding:0 10px;gap:9px}
@@ -291,7 +303,7 @@ body{display:block;padding:0;background:transparent}
     <div class="weather"><div><small>LOS SANTOS • CLIMA</small><strong>27°</strong></div><div class="forecast">☀️ Ensolarado<br>Máx. 29° • Mín. 21°</div></div>
     <div class="apps" id="appsGrid">
       <button class="app" data-app="whatsapp"><span class="app-icon whatsapp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>WhatsApp</span></button>
-      <button class="app" data-app="appstore"><span class="app-icon appstore"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 14l-3 5 20 35h7L29 14a2.3 2.3 0 0 0-4 0ZM17 27 5 48a4 4 0 0 0 3.5 6h31l-4-7H17l8-14-4-6ZM42 27l-4 7h10l-7 12h8l7-12a4 4 0 0 0-3.5-6H42Z" fill="white"/><path d="m16 14 32 40M48 14 16 54" stroke="white" stroke-width="5" stroke-linecap="round"/></svg></span><span>App Store</span></button>
+      <button class="app" data-app="appstore"><span class="app-icon appstore"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14 43 47"/><path d="M40 14 21 47"/><path d="M14 38h36"/></g></svg></span><span>App Store</span></button>
       <button class="app" data-app="camera"><span class="app-icon camera"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343943" d="M13 19h9l4-5h13l4 5h8a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V24a5 5 0 0 1 5-5Z"/><circle cx="32" cy="35" r="12" fill="#dce2e9"/><circle cx="32" cy="35" r="8" fill="#596273"/><circle cx="32" cy="35" r="5" fill="#222a36"/><circle cx="48" cy="25" r="2.5" fill="#dce2e9"/></svg></span><span>Câmera</span></button>
       <button class="app" data-app="galeria"><span class="app-icon photos"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><ellipse rx="8" ry="19" cy="-12" fill="#ff625e"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(45)" fill="#ffb547"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(90)" fill="#ffe45b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(135)" fill="#5bd58b"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(180)" fill="#4ab8f0"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(225)" fill="#6978ed"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(270)" fill="#a36be8"/><ellipse rx="8" ry="19" cy="-12" transform="rotate(315)" fill="#ee75b6"/><circle r="5" fill="#fff"/></g></svg></span><span>Galeria</span></button>
       <button class="app" data-app="mensagens"><span class="app-icon messages"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M32 11c-13 0-23 8-23 19 0 6 3 11 9 15l-2 9 12-5h4c13 0 23-8 23-19S45 11 32 11Z"/><circle cx="22" cy="30" r="3" fill="#25b85d"/><circle cx="32" cy="30" r="3" fill="#25b85d"/><circle cx="42" cy="30" r="3" fill="#25b85d"/></svg></span><span>Mensagens</span></button>
@@ -926,6 +938,21 @@ body{display:block;padding:0;background:transparent}
     }
     draw();
   }
+  function renderCamera(){
+    home.style.display='none';
+    page.classList.remove('social-page','arcade-page');
+    page.classList.add('active','utility-page','camera-page');
+    content.replaceChildren();
+    const root=document.createElement('div');root.id='cameraRoot';
+    const head=document.createElement('div');head.className='u-head';
+    const back=document.createElement('button');back.type='button';back.className='u-btn';back.textContent='‹ Voltar';back.addEventListener('click',returnToPhoneHome);
+    const title=document.createElement('strong');title.textContent='Câmera';head.append(back,title);
+    const view=document.createElement('div');view.className='camera-viewfinder';
+    const lens=document.createElement('div');lens.className='camera-lens';lens.textContent='◎';
+    const hint=document.createElement('div');hint.className='camera-hint';hint.textContent='Câmera do personagem';
+    view.append(lens,hint);root.append(head,view);content.append(root);
+  }
+
   function renderMaps(){
     const {root,body}=utilityShell('VOLTS Maps');
     const places=[
@@ -1008,6 +1035,7 @@ body{display:block;padding:0;background:transparent}
 
   function openApp(name){
     if(name==='appstore'){home.style.display='none';page.classList.add('active');page.classList.remove('arcade-page','social-page','utility-page');renderStore();return}
+    if(name==='camera'){renderCamera();return}
     if(name==='whatsapp'){renderWhatsApp();return}
     if(name==='galeria'){renderGallery();return}
     if(name==='mapas'){renderMaps();return}
