@@ -14,7 +14,7 @@ body{display:block;padding:0;background:transparent}
 .screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:26px;background:#121827;background-image:linear-gradient(145deg,rgba(8,15,35,.15),rgba(4,8,18,.42)),radial-gradient(circle at 20% 15%,#5475a7 0,transparent 37%),radial-gradient(circle at 85% 75%,#704b82 0,transparent 34%),linear-gradient(145deg,#172b49,#27395a 48%,#171c35)}
 .screen:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.08) 48%,transparent 67%);pointer-events:none}
 .status{position:absolute;z-index:5;top:9px;left:10px;right:10px;height:20px;display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:700;text-shadow:0 1px 5px #0008}
-.status-right{display:flex;gap:4px;align-items:center}.signal{letter-spacing:-2px;font-size:10px}.battery{width:15px;height:8px;border:1px solid #fff;border-radius:3px;position:relative}.battery:before{content:"";position:absolute;inset:1px;background:#fff;border-radius:1px}.battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:#fff;border-radius:0 2px 2px 0}
+.status-left{display:flex;align-items:center;gap:3px}.location-arrow{font-size:8px;color:#fff;transform:rotate(-25deg)}.status-right{display:flex;gap:3px;align-items:center}.signal{letter-spacing:-2px;font-size:8px}.battery{width:15px;height:8px;border:1px solid #fff;border-radius:3px;position:relative}.battery:before{content:"";position:absolute;inset:1px;background:#fff;border-radius:1px}.battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:#fff;border-radius:0 2px 2px 0}
 .dynamic{position:absolute;z-index:7;top:7px;left:50%;transform:translateX(-50%);width:72px;height:20px;border-radius:20px;background:#020204;box-shadow:0 1px 2px #fff2;display:flex;align-items:center;justify-content:center}
 .dynamic:after{content:"";position:absolute;right:11px;width:4px;height:4px;border-radius:50%;background:#14233e;box-shadow:0 0 5px #5274a8}
 .header{display:none!important}
@@ -25,7 +25,7 @@ body{display:block;padding:0;background:transparent}
 </head>
 <body>
 <div class="phone"><main class="screen" id="screen">
-  <div class="status"><span class="status-left"><span id="clock">09:41</span><span class="location-arrow">➤</span></span><span class="status-right"><span class="signal">▮▮▮</span><span class="wifi">◔</span><span class="battery"></span></span></div>
+  <div class="status"><span class="status-left"><span id="clock">09:41</span><span class="location-arrow">➤</span></span><span class="status-right"><span class="signal">▮▮▮</span><svg width="10" height="9" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.5C5.2 1.2 10.8 1.2 15 4.5M3.8 7.2c2.6-2 5.8-2 8.4 0M6.7 10c.8-.6 1.8-.6 2.6 0" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg><span class="battery"></span></span></div>
   <div class="dynamic"></div>
   <button class="close-phone" id="closePhone" type="button">FECHAR ✕</button>
   <header class="header"><div class="greeting"><small>VOLTS ROLEPLAY</small><h1>Olá, cidadão.</h1></div><div class="avatar">⚡</div></header>
