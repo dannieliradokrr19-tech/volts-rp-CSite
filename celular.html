@@ -225,7 +225,9 @@ body{display:block;padding:0;background:transparent}
     {id:'notas',name:'Notas',icon:'📝',color:'linear-gradient(145deg,#ffd45b,#e69b24)',desc:'Guarde lembretes do seu personagem.',category:'Utilidades'},
     {id:'radio',name:'Rádio LS',icon:'📻',color:'linear-gradient(145deg,#bd65ed,#7436b5)',desc:'Central de rádio e música do roleplay.',category:'Entretenimento'},
     {id:'corridas',name:'Corridas',icon:'🚖',color:'linear-gradient(145deg,#f6b84b,#d87921)',desc:'Aplicativo de transporte para Los Santos.',category:'Serviços'},
-    {id:'gps',name:'GPS',icon:'🧭',color:'linear-gradient(145deg,#45a9f4,#2461c5)',desc:'Acesse locais importantes de Los Santos.',category:'Navegação'}
+    {id:'gps',name:'GPS',icon:'🧭',color:'linear-gradient(145deg,#45a9f4,#2461c5)',desc:'Acesse locais importantes de Los Santos.',category:'Navegação'},
+    {id:'voltsflight',name:'VOLTS FLIGHT',icon:'✈️',color:'linear-gradient(145deg,#43b8ff,#244bb8)',desc:'Jogo arcade de avião: pilote, desvie e colete estrelas.',category:'Entretenimento'},
+    {id:'tigrematch',name:'TIGRE MATCH',icon:'🐯',color:'linear-gradient(145deg,#ffb52e,#d94b22)',desc:'Quebra-cabeça de combinar símbolos com tema de tigre.',category:'Entretenimento'}
   ];
   const installed=()=>{try{return JSON.parse(localStorage.getItem('volts_installed_apps')||'[]')}catch(e){return []}};
   function saveInstalled(list){try{localStorage.setItem('volts_installed_apps',JSON.stringify(list))}catch(e){}}
@@ -311,9 +313,106 @@ body{display:block;padding:0;background:transparent}
     drawChips();drawApps();
     const note=document.createElement('p');note.className='setting-note';note.textContent='Os aplicativos são instalados no celular do personagem.';content.append(note);
   }
+  let arcadeTimer=null;
+  function stopArcade(){if(arcadeTimer){clearInterval(arcadeTimer);arcadeTimer=null}}
+  function arcadeShell(title,subtitle){
+    stopArcade();home.style.display='none';page.classList.add('active');content.replaceChildren();
+    const top=document.createElement('div');top.className='page-top';
+    const back=document.createElement('button');back.className='back';back.textContent='‹ Início';
+    back.addEventListener('click',()=>{stopArcade();page.classList.remove('active');home.style.display='flex'});
+    const brand=document.createElement('span');brand.style.cssText='font-size:8px;font-weight:900;color:#8792a5';brand.textContent='VOLTS ARCADE';top.append(back,brand);
+    const h=document.createElement('h2');h.textContent=title;h.style.cssText='font-size:17px;margin:0 0 4px';
+    const sub=document.createElement('p');sub.className='page-sub';sub.textContent=subtitle;
+    content.append(top,h,sub);
+    return content;
+  }
+  function renderFlight(){
+    const root=arcadeShell('✈️ VOLTS FLIGHT','Pilote e colete estrelas. Use as setas para mudar de faixa.');
+    let lane=1,score=0,steps=0,playing=false;
+    const bestKey='volts_best_voltsflight';
+    const best=Number(localStorage.getItem(bestKey)||0);
+    const stats=document.createElement('div');stats.className='info-card';stats.style.cssText='display:flex;justify-content:space-between;padding:8px;margin:7px 0';
+    const scoreText=document.createElement('strong');scoreText.textContent='Pontos: 0';
+    const bestText=document.createElement('strong');bestText.textContent='Recorde: '+best;
+    stats.append(scoreText,bestText);
+    const board=document.createElement('div');board.style.cssText='height:91px;border-radius:12px;background:linear-gradient(180deg,#142b56,#286c9b 65%,#b5d9e8);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px;position:relative;overflow:hidden';
+    const lanes=[];
+    for(let i=0;i<3;i++){const col=document.createElement('div');col.style.cssText='border-left:1px dashed #ffffff55;border-right:1px dashed #ffffff35;display:grid;place-items:center;color:white;font-size:19px';col.textContent='·';board.append(col);lanes.push(col)}
+    const plane=document.createElement('div');plane.style.cssText='position:absolute;bottom:7px;left:calc(16.66% - 8px);font-size:19px;transition:left .12s';plane.textContent='🛩️';board.append(plane);
+    const msg=document.createElement('p');msg.style.cssText='font-size:8px;text-align:center;color:#65738a;margin:7px 0';msg.textContent='Toque em INICIAR para começar.';
+    const controls=document.createElement('div');controls.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:7px';
+    const left=document.createElement('button'),start=document.createElement('button'),right=document.createElement('button');
+    [left,start,right].forEach(b=>{b.className='setting-action';b.style.cssText='margin:0;padding:9px 2px;font-size:9px'});
+    left.textContent='◀';start.textContent='INICIAR';right.textContent='▶';
+    const update=()=>{scoreText.textContent='Pontos: '+score;plane.style.left='calc('+(lane*33.333+16.666)+'% - 8px)'};
+    function move(dir){if(!playing)return;lane=Math.max(0,Math.min(2,lane+dir));update()}
+    left.addEventListener('click',()=>move(-1));right.addEventListener('click',()=>move(1));
+    start.addEventListener('click',()=>{
+      if(playing)return;playing=true;score=0;steps=0;lane=1;start.textContent='VOANDO';msg.textContent='Mude de faixa para pegar as estrelas!';
+      update();
+      arcadeTimer=setInterval(()=>{
+        steps++;const target=[0,2,1,0,1,2,2,1,0][(steps-1)%9];
+        lanes.forEach((el,i)=>el.textContent=i===target?'⭐':'·');
+        if(lane===target){score++;scoreText.textContent='Pontos: '+score}
+        if(steps>=18){stopArcade();playing=false;start.textContent='JOGAR DE NOVO';msg.textContent='Voo encerrado! Você coletou '+score+' estrelas.';if(score>Number(localStorage.getItem(bestKey)||0)){localStorage.setItem(bestKey,String(score));bestText.textContent='Recorde: '+score}}
+      },850);
+    });
+    controls.append(left,start,right);root.append(stats,board,msg,controls);
+  }
+  function renderTiger(){
+    const root=arcadeShell('🐯 TIGRE MATCH','Combine 3 ou mais símbolos iguais. Toque em duas peças vizinhas para trocar.');
+    let board=Array.from({length:16},()=>Math.floor(Math.random()*4)),selected=-1,score=0,moves=18;
+    const symbols=['🐯','💎','🍊','🐾'],bestKey='volts_best_tigrematch';
+    const stats=document.createElement('div');stats.className='info-card';stats.style.cssText='display:flex;justify-content:space-between;padding:8px;margin:6px 0';
+    const scoreText=document.createElement('strong');const movesText=document.createElement('strong');
+    const updateStats=()=>{scoreText.textContent='Pontos: '+score;movesText.textContent='Jogadas: '+moves};stats.append(scoreText,movesText);
+    const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px;border-radius:12px;background:linear-gradient(145deg,#47231a,#a64b20);';
+    const cells=[];
+    function matches(){
+      const found=new Set();
+      for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+        const i=r*4+c,v=board[i];
+        if(c<2&&board[i+1]===v&&board[i+2]===v){let k=c;while(k<4&&board[r*4+k]===v)found.add(r*4+k++);}
+        if(r<2&&board[i+4]===v&&board[i+8]===v){let k=r;while(k<4&&board[k*4+c]===v)found.add(k++*4+c);}
+      }
+      return found;
+    }
+    function draw(){
+      cells.forEach((b,i)=>{b.textContent=symbols[board[i]];b.style.outline=selected===i?'2px solid #fff':'none';b.style.background=selected===i?'#f7a62d':'#fff3df'});
+      updateStats();
+    }
+    function adjacent(a,b){return Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1}
+    function resolve(){
+      let found=matches();
+      if(!found.size)return false;
+      while(found.size){
+        score+=found.size*10;
+        found.forEach(i=>board[i]=Math.floor(Math.random()*4));
+        found=matches();
+      }
+      return true;
+    }
+    cells.length=0;
+    for(let i=0;i<16;i++){const b=document.createElement('button');b.type='button';b.style.cssText='aspect-ratio:1;border:0;border-radius:8px;font-size:18px;box-shadow:0 2px 4px #0003';b.addEventListener('click',()=>{
+      if(moves<=0)return;
+      if(selected<0){selected=i;draw();return}
+      if(selected===i){selected=-1;draw();return}
+      if(!adjacent(selected,i)){selected=i;draw();return}
+      const a=selected;[board[a],board[i]]=[board[i],board[a]];selected=-1;
+      if(resolve()){moves--;draw()}else{[board[a],board[i]]=[board[i],board[a]];draw()}
+      if(moves===0){status.textContent='Fim de jogo! Pontuação: '+score+'. Recorde: '+Math.max(score,Number(localStorage.getItem(bestKey)||0));if(score>Number(localStorage.getItem(bestKey)||0))localStorage.setItem(bestKey,String(score))}
+    });grid.append(b);cells.push(b)}
+    const status=document.createElement('p');status.style.cssText='font-size:8px;text-align:center;color:#65738a;margin:7px 0';status.textContent='Faça combinações para marcar pontos.';
+    const reset=document.createElement('button');reset.className='setting-action';reset.style.cssText='width:100%;margin:0';reset.textContent='NOVO JOGO';
+    reset.addEventListener('click',()=>{board=Array.from({length:16},()=>Math.floor(Math.random()*4));selected=-1;score=0;moves=18;status.textContent='Faça combinações para marcar pontos.';draw()});
+    root.append(stats,grid,status,reset);draw();
+  }
+
   function openApp(name){
     if(name==='appstore'){home.style.display='none';page.classList.add('active');renderStore();return}
     if(name==='ajustes'){home.style.display='none';page.classList.add('active');settingsHome();return}
+    if(name==='voltsflight'){renderFlight();return}
+    if(name==='tigrematch'){renderTiger();return}
     const extra=storeApps.find(a=>a.id===name);
     if(extra&&!installed().includes(name))return;
     if(extra&&name==='notas'){
@@ -338,8 +437,8 @@ body{display:block;padding:0;background:transparent}
     if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:phoneApp',name);
   }
   document.querySelectorAll('[data-app]').forEach(btn=>btn.addEventListener('click',()=>openApp(btn.dataset.app)));
-  $('backHome').addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex';});
-  function closePhone(){if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:close',{});}
+  $('backHome').addEventListener('click',()=>{stopArcade();page.classList.remove('active');home.style.display='flex';});
+  function closePhone(){stopArcade();if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:close',{});}
   $('closePhone').addEventListener('click',closePhone);
   function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
   renderInstalledApps();
