@@ -123,6 +123,7 @@ body{display:grid;place-items:center;overflow:hidden}
 <button data-page="carros"><span class="ico">▰</span>Carros</button>
 <button data-page="manage"><span class="ico">⚙</span>Gerenciar</button>
 <button data-page="staff" id="staffNav" style="display:none"><span class="ico">♜</span>Equipe Staff</button>
+<button data-page="wallstaff" id="wallStaffNav" style="display:none"><span class="ico">◉</span>Wall Staff</button>
 <button data-page="punish"><span class="ico">⚑</span>Punições</button>
 <button data-page="commands"><span class="ico">⌘</span>Comandos</button>
 <button data-page="logs"><span class="ico">≡</span>Logs Painel</button>
@@ -147,6 +148,18 @@ body{display:grid;place-items:center;overflow:hidden}
 </div><div class="split"><div><div class="section-title">Logs Painel</div><div class="card" id="homeLogs"><div class="empty">Aguardando registros do servidor...</div></div></div><div><div class="section-title">Acesso rápido</div><div class="card"><p class="muted">Abra a lista de jogadores para usar as ferramentas administrativas disponíveis.</p><button class="btn" onclick="showPage('players')">VER JOGADORES</button><button class="btn secondary" style="margin-left:6px" onclick="showPage('teleports')">TELEPORTES</button></div></div></div></section>
 <section class="page" id="page-players"><div class="eyebrow">ADMINISTRAÇÃO</div><h1>Jogadores</h1><p class="muted">Jogadores conectados ao servidor. As ações são validadas pelo gamemode.</p><div class="toolbar"><input class="field" id="playerSearch" placeholder="Buscar por nome ou ID..."><button class="btn" onclick="request('players')">ATUALIZAR LISTA</button></div><div class="card table-wrap"><table><thead><tr><th>ID</th><th>JOGADOR</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="playersBody"><tr><td colspan="4" class="muted">Aguardando dados do servidor...</td></tr></tbody></table></div></section>
 <section class="page" id="page-staff"><div class="eyebrow">ADMINISTRAÇÃO DA EQUIPE</div><h1>Gerenciar Staff</h1><p class="muted">Adicione contas e gerencie cargos conforme o seu nível de permissão.</p><div class="card"><div class="section-title" style="margin-top:0">Adicionar staff</div><div class="toolbar"><input class="field" id="staffAccount" maxlength="24" placeholder="Nome da conta (ex.: Jogador_123)"><select class="field" id="staffRoleSelect"><option value="1">HELPER</option><option value="2">MODERADOR</option><option value="3">ADM</option><option value="4">SUB DONO</option><option value="5">DONO</option></select><button class="btn" onclick="addStaff()">ADICIONAR</button></div><p class="muted">O servidor valida o cargo permitido. A conta principal Dan_TK é protegida.</p></div><div class="section-title">Equipe cadastrada</div><div class="card table-wrap"><table><thead><tr><th>CONTA</th><th>STATUS</th><th>CARGO</th><th>AÇÕES</th></tr></thead><tbody id="staffBody"><tr><td colspan="4" class="muted">Aguardando equipe...</td></tr></tbody></table></div></section>
+<section class="page" id="page-wallstaff">
+<div class="eyebrow">FERRAMENTAS DA EQUIPE</div>
+<h1>Wall Staff</h1>
+<p class="muted">Visualização administrativa integrada ao painel VOLTS. O recurso é validado pelo servidor e disponível a partir do cargo Moderador.</p>
+<div class="card" style="max-width:720px">
+ <div class="stat-head"><span>STATUS DO WALL STAFF</span><span class="stat-icon">◉</span></div>
+ <div class="stat-num" id="wallStaffStatus" style="font-size:22px">DESATIVADO</div>
+ <div class="stat-sub" id="wallStaffDescription">O recurso está desligado neste momento.</div>
+ <div class="toolbar" style="margin-top:18px"><button class="btn" id="wallStaffToggle" type="button" onclick="toggleWallStaff()">ATIVAR WALL STAFF</button></div>
+ <p class="muted" style="margin-top:14px">A alteração é aplicada pelo servidor. Se sua permissão não permitir o uso, a solicitação será recusada.</p>
+</div>
+</section>
 <section class="page" id="page-logs"><div class="eyebrow">AUDITORIA</div><h1>Logs Painel</h1><p class="muted">Histórico de ações administrativas.</p><div class="toolbar"><button class="btn" onclick="request('logs')">ATUALIZAR LOGS</button></div><div class="card" id="logsList"><div class="empty">Aguardando registros do servidor...</div></div></section>
 <section class="page" id="page-teleports"><div class="eyebrow">LOCALIZAÇÕES</div><h1>Teleportes</h1><p class="muted">Salve locais para acessar rapidamente durante a administração.</p><div class="card"><div class="section-title" style="margin-top:0">Adicionar teleporte</div><div class="toolbar"><input class="field" id="tpName" placeholder="Nome do local (ex.: LogTeste)"><button class="btn" onclick="saveTeleport()">ADICIONAR</button></div><p class="muted">A posição será capturada pelo servidor no local onde seu personagem estiver.</p></div><div class="section-title">Teleportes salvos</div><div class="card" id="teleportsList"><div class="empty">Nenhum teleporte recebido.</div></div></section>
 <section class="page" id="page-manage"><div class="eyebrow">FERRAMENTAS</div><h1>Gerenciar</h1><div class="grid"><div class="card"><b>Atualizar jogadores</b><p class="muted">Solicitar a lista atual do servidor.</p><button class="btn" onclick="request('players')">ATUALIZAR</button></div><div class="card"><b>Atualizar estatísticas</b><p class="muted">Consultar os dados disponíveis.</p><button class="btn" onclick="request('stats')">ATUALIZAR</button></div></div></section>
@@ -761,6 +774,20 @@ function deleteFavela(id) {
     emit('volts:staffAction', { action: 'favela_manager', favelaAction: 'delete', id: Number(id) });
 }
 
+let wallStaffEnabled=false;
+function renderWallStaffState(){
+ const status=$('wallStaffStatus'),description=$('wallStaffDescription'),button=$('wallStaffToggle');
+ if(!status||!description||!button)return;
+ status.textContent=wallStaffEnabled?'ATIVADO':'DESATIVADO';
+ description.textContent=wallStaffEnabled?'Wall Staff ativo no servidor.':'O recurso está desligado neste momento.';
+ button.textContent=wallStaffEnabled?'DESATIVAR WALL STAFF':'ATIVAR WALL STAFF';
+ button.classList.toggle('secondary',wallStaffEnabled);
+}
+function toggleWallStaff(){
+ if(!staffAuthorized)return toast('Ação não autorizada.');
+ if(currentRank<2)return toast('Wall Staff liberado somente para Moderador ou superior.');
+ if(emit('volts:staffWallToggle',{}))toast('Solicitação enviada ao servidor.');
+}
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
 function emit(name,data={}){if(!window.cef||typeof window.cef.emit!=='function'){toast('Comunicação com o servidor indisponível.');return false}window.cef.emit(name,data);return true}
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const p=$('page-'+name);if(p)p.classList.add('active');if(name==='players')request('players');if(name==='logs')request('logs');if(name==='teleports')request('teleports');if(name==='staff')request('staff');if(name==='carros')renderAdminVehicles();if(name==='mapeditor')request('mapeditor');if(name==='factions')request('factions');if(name==='favelas')request('favelas')}
@@ -844,7 +871,8 @@ function setMapRemovals(items){
  });
 }
 function registerBridge(){if(cefReady||!window.cef||typeof window.cef.on!=='function')return;cefReady=true;
-onEvent('volts:staffData',d=>{staffAuthorized=!!(d&&d.authorized);if(!staffAuthorized){toast('Acesso negado pelo servidor.');return}currentRank=Number(d.rank||0);maxManageRank=Number(d.maxManageRank||0);setStaff(d.name,d.roleName);$('staffNav').style.display=staffAuthorized?'flex':'none';updateRoleOptions();if(d.stats){$('statPlayers').textContent=d.stats.players??'--';$('statStaff').textContent=d.stats.staff??'--'}toast('Painel conectado ao servidor.')});
+onEvent('volts:staffWallState',d=>{wallStaffEnabled=!!(d&&d.enabled);renderWallStaffState()});
+onEvent('volts:staffData',d=>{staffAuthorized=!!(d&&d.authorized);if(!staffAuthorized){toast('Acesso negado pelo servidor.');return}currentRank=Number(d.rank||0);maxManageRank=Number(d.maxManageRank||0);setStaff(d.name,d.roleName);$('staffNav').style.display=staffAuthorized?'flex':'none';$('wallStaffNav').style.display=staffAuthorized?'flex':'none';updateRoleOptions();if(d.stats){$('statPlayers').textContent=d.stats.players??'--';$('statStaff').textContent=d.stats.staff??'--'}toast('Painel conectado ao servidor.')});
 onEvent('volts:staffPlayers',setPlayers);onEvent('volts:mapObjects',setMapObjects);onEvent('volts:mapRemovals',setMapRemovals);onEvent('volts:staffPlayerProfile',showPlayerProfile);onEvent('volts:staffLogs',setLogs);onEvent('volts:staffTeleports',setTeleports);onEvent('volts:staffTeam',setStaffTeam);
 onEvent('volts:staffStats',s=>{$('statPlayers').textContent=s.players??'--';$('statStaff').textContent=s.staff??'--'});
 onEvent('volts:staffMessage',m=>toast(typeof m==='string'?m:(m&&m.message)||'Ação processada.'));
