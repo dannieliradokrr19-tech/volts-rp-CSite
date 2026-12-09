@@ -18,33 +18,34 @@ body{display:block;padding:0;background:transparent}
 .dynamic{position:absolute;z-index:7;top:7px;left:50%;transform:translateX(-50%);width:72px;height:20px;border-radius:20px;background:#020204;box-shadow:0 1px 2px #fff2;display:flex;align-items:center;justify-content:center}
 .dynamic:after{content:"";position:absolute;right:11px;width:4px;height:4px;border-radius:50%;background:#14233e;box-shadow:0 0 5px #5274a8}
 .header{display:none!important}
-.home{position:absolute;inset:39px 5px 37px;display:flex;flex-direction:column;justify-content:space-between;z-index:2}.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:10px 2px}.app{border:0;background:transparent;color:white;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:0;min-width:0;width:100%;}.app-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:17px;box-shadow:0 5px 12px #0004;border:1px solid #ffffff30;background:linear-gradient(145deg,#ffffff44,#ffffff12);backdrop-filter:blur(10px)}.app span:last-child{font-size:8px;font-weight:700;text-align:center;line-height:1.05;text-shadow:0 1px 4px #000b;white-space:normal;overflow-wrap:anywhere;width:100%;min-height:14px;}.green{background:linear-gradient(145deg,#45d879,#168b51)}.blue{background:linear-gradient(145deg,#55b9ff,#1765cb)}.purple{background:linear-gradient(145deg,#bd8bff,#7040bf)}.orange{background:linear-gradient(145deg,#ffbd66,#e66a27)}.gray{background:linear-gradient(145deg,#aeb7c6,#596170)}.red{background:linear-gradient(145deg,#ff777c,#c42d45)}.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px 8px;border:1px solid #ffffff2b;border-radius:17px;background:#ffffff25;backdrop-filter:blur(18px)}.dock .app-icon{width:32px;height:32px}
+.home{position:absolute;inset:31px 6px 12px;display:flex;flex-direction:column;justify-content:space-between;z-index:2}.weather{height:48px;flex:none;border-radius:10px;padding:6px 8px;margin-bottom:7px;background:linear-gradient(135deg,#3274ad,#31527f);box-shadow:0 4px 10px #0003;display:grid;grid-template-columns:1fr auto;align-items:center}.weather small{display:block;font-size:6px;font-weight:700;opacity:.9}.weather strong{font-size:17px;line-height:1.1}.weather .forecast{text-align:right;font-size:6px;line-height:1.3}.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:7px 3px;flex:1}.app{border:0;background:transparent;color:white;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:0;min-width:0;width:100%;}.app-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:15px;box-shadow:0 5px 12px #0004;border:1px solid #ffffff30;background:linear-gradient(145deg,#ffffff44,#ffffff12);backdrop-filter:blur(10px)}.app span:last-child{font-size:6.5px;font-weight:700;text-align:center;line-height:1.05;text-shadow:0 1px 4px #000b;white-space:normal;overflow-wrap:anywhere;width:100%;min-height:14px;}.green{background:linear-gradient(145deg,#45d879,#168b51)}.blue{background:linear-gradient(145deg,#55b9ff,#1765cb)}.purple{background:linear-gradient(145deg,#bd8bff,#7040bf)}.orange{background:linear-gradient(145deg,#ffbd66,#e66a27)}.gray{background:linear-gradient(145deg,#aeb7c6,#596170)}.red{background:linear-gradient(145deg,#ff777c,#c42d45)}.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px;margin-bottom:0;border:1px solid #ffffff2b;border-radius:14px;background:#ffffff25;backdrop-filter:blur(18px)}.dock .app-icon{width:27px;height:27px;border-radius:8px;font-size:13px}
 .page{position:absolute;z-index:8;inset:0;background:linear-gradient(160deg,#f4f6fb,#e7ebf3);color:#182033;display:none;padding:45px 13px 18px;overflow:auto}.page.active{display:block;animation:slide .22s ease}@keyframes slide{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}.page-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.back{border:0;background:#dce2ed;color:#26334a;border-radius:20px;padding:7px 9px;font-size:10px;font-weight:700}.page h2{font-size:21px;margin:0;font-weight:800;letter-spacing:-.7px}.page-sub{font-size:10px;color:#758096;margin:5px 0 15px}.info-card{padding:12px;border-radius:14px;background:white;box-shadow:0 6px 22px #293b5812;margin-bottom:9px}.info-card strong{display:block;font-size:12px;margin-bottom:4px}.info-card p{font-size:9px;color:#778197;line-height:1.45;margin:0}.big-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:18px;margin-bottom:9px}.placeholder{margin-top:18px;text-align:center;color:#7c879c;font-size:10px;line-height:1.5;padding:12px 7px}.placeholder b{display:block;color:#26334a;font-size:12px;margin-bottom:5px}.close-phone{position:absolute;z-index:10;right:10px;top:34px;border:1px solid #ffffff55;border-radius:14px;padding:5px 7px;color:#fff;background:#0005;font-size:8px;font-weight:800;backdrop-filter:blur(10px)}.home-indicator{position:absolute;z-index:9;bottom:6px;left:50%;transform:translateX(-50%);width:58px;height:3px;border-radius:5px;background:#ffffffc9}.page .home-indicator{background:#28324766}
 /* Regras responsivas removidas: o viewport CEF do jogo é reduzido e acionava estas regras, ampliando o celular. */
 </style>
 </head>
 <body>
 <div class="phone"><main class="screen" id="screen">
-  <div class="status"><span id="clock">09:41</span><span class="status-right"><span class="signal">▮▮▮</span><span>Wi-Fi</span><span class="battery"></span></span></div>
+  <div class="status"><span class="status-left"><span id="clock">09:41</span><span class="location-arrow">➤</span></span><span class="status-right"><span class="signal">▮▮▮</span><span class="wifi">◔</span><span class="battery"></span></span></div>
   <div class="dynamic"></div>
   <button class="close-phone" id="closePhone" type="button">FECHAR ✕</button>
   <header class="header"><div class="greeting"><small>VOLTS ROLEPLAY</small><h1>Olá, cidadão.</h1></div><div class="avatar">⚡</div></header>
   <section class="home" id="home">
+    <div class="weather"><div><small>LOS SANTOS • CLIMA</small><strong>27°</strong></div><div class="forecast">☀️ Ensolarado<br>Máx. 29° • Mín. 21°</div></div>
     <div class="apps">
-      <button class="app" data-app="telefone"><span class="app-icon green">☎</span><span>Telefone</span></button>
-      <button class="app" data-app="mensagens"><span class="app-icon green">▤</span><span>Mensagens</span></button>
-      <button class="app" data-app="contatos"><span class="app-icon gray">♟</span><span>Contatos</span></button>
-      <button class="app" data-app="banco"><span class="app-icon blue">▣</span><span>Banco</span></button>
+      <button class="app" data-app="whatsapp"><span class="app-icon green">☎</span><span>WhatsApp</span></button>
+      <button class="app" data-app="appstore"><span class="app-icon blue">A</span><span>App Store</span></button>
       <button class="app" data-app="camera"><span class="app-icon gray">◉</span><span>Câmera</span></button>
-      <button class="app" data-app="mapas"><span class="app-icon blue">⌖</span><span>Mapas</span></button>
-      <button class="app" data-app="ajustes"><span class="app-icon gray">⚙</span><span>Ajustes</span></button>
-      <button class="app" data-app="volts"><span class="app-icon red">⚡</span><span>Volts RP</span></button>
+      <button class="app" data-app="galeria"><span class="app-icon purple">✿</span><span>Galeria</span></button>
+      <button class="app" data-app="mensagens"><span class="app-icon green">●</span><span>Mensagens</span></button>
+      <button class="app" data-app="instagram"><span class="app-icon red">◎</span><span>Instagram</span></button>
+      <button class="app" data-app="ajustes"><span class="app-icon gray">⚙</span><span>Configurações</span></button>
+      <button class="app" data-app="mapas"><span class="app-icon blue">⌖</span><span>Maps</span></button>
     </div>
     <div class="dock">
-      <button class="app" data-app="telefone"><span class="app-icon green">☎</span></button>
-      <button class="app" data-app="mensagens"><span class="app-icon green">▤</span></button>
-      <button class="app" data-app="contatos"><span class="app-icon gray">♟</span></button>
-      <button class="app" data-app="banco"><span class="app-icon blue">▣</span></button>
+      <button class="app" data-app="whatsapp"><span class="app-icon green">☎</span></button>
+      <button class="app" data-app="mensagens"><span class="app-icon green">●</span></button>
+      <button class="app" data-app="camera"><span class="app-icon gray">◉</span></button>
+      <button class="app" data-app="galeria"><span class="app-icon purple">✿</span></button>
     </div>
   </section>
   <section class="page" id="appPage"><div class="page-top"><button class="back" id="backHome" type="button">‹ Início</button><span style="font-size:11px;font-weight:800;color:#8490a5">VOLTS PHONE</span></div><div id="appContent"></div><div class="home-indicator"></div></section>
@@ -54,16 +55,16 @@ body{display:block;padding:0;background:transparent}
 (function(){
   const $=id=>document.getElementById(id);
   const home=$('home'), page=$('appPage'), content=$('appContent');
-  const titles={telefone:'Telefone',mensagens:'Mensagens',contatos:'Contatos',banco:'Banco',camera:'Câmera',mapas:'Mapas',ajustes:'Ajustes',volts:'Volts RP'};
+  const titles={whatsapp:'WhatsApp',appstore:'App Store',camera:'Câmera',galeria:'Galeria',mensagens:'Mensagens',instagram:'Instagram',ajustes:'Configurações',mapas:'Maps'};
   const descriptions={
-    telefone:['☎','Chamadas','Seu telefone estará conectado ao sistema de comunicação do servidor quando essa função for integrada.'],
-    mensagens:['▤','Mensagens','Aqui ficarão suas conversas e mensagens recebidas dentro do Volts RolePlay.'],
-    contatos:['♟','Contatos','Sua lista de contatos ficará disponível aqui quando o sistema de contatos for integrado.'],
-    banco:['▣','Banco Volts','Consulte seu saldo e utilize os serviços bancários do personagem quando a integração financeira estiver pronta.'],
-    camera:['◉','Câmera','A interface da câmera será conectada aos recursos de captura do jogo em uma próxima etapa.'],
-    mapas:['⌖','Mapas','A navegação pelo mapa da cidade será adicionada nesta área.'],
-    ajustes:['⚙','Ajustes','Personalize as opções do seu celular Volts. Mais configurações serão adicionadas depois.'],
-    volts:['⚡','VOLTS ROLEPLAY','Seu dispositivo pessoal dentro da cidade. Novos aplicativos e funções serão liberados em atualizações.']
+    whatsapp:['☎','WhatsApp','Mensagens e conversas do personagem.'],
+    appstore:['A','App Store','Loja de aplicativos do Volts Phone.'],
+    camera:['◉','Câmera','Câmera do personagem.'],
+    galeria:['✿','Galeria','Fotos e imagens do personagem.'],
+    mensagens:['●','Mensagens','Suas mensagens dentro do Volts RolePlay.'],
+    instagram:['◎','Instagram','Rede social do personagem.'],
+    ajustes:['⚙','Configurações','Configurações do celular Volts.'],
+    mapas:['⌖','Maps','Mapa e localização em Los Santos.']
   };
   function openApp(name){const d=descriptions[name];if(!d)return;home.style.display='none';page.classList.add('active');content.replaceChildren();const icon=document.createElement('div');icon.className='big-icon';icon.style.background='linear-gradient(145deg,#ed3545,#9b1727)';icon.textContent=d[0];const h=document.createElement('h2');h.textContent=d[1];const sub=document.createElement('p');sub.className='page-sub';sub.textContent=titles[name]+' • VOLTS RP';const card=document.createElement('div');card.className='info-card';const strong=document.createElement('strong');strong.textContent='Em desenvolvimento';const p=document.createElement('p');p.textContent=d[2];card.append(strong,p);const placeholder=document.createElement('div');placeholder.className='placeholder';const b=document.createElement('b');b.textContent='Em breve no Volts';placeholder.append(b,document.createTextNode('Este aplicativo já está preparado visualmente. As funções serão conectadas aos sistemas do servidor nas próximas etapas.'));content.append(icon,h,sub,card,placeholder);if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:phoneApp',name);}
   document.querySelectorAll('[data-app]').forEach(btn=>btn.addEventListener('click',()=>openApp(btn.dataset.app)));
