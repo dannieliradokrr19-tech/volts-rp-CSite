@@ -208,11 +208,23 @@ body{display:block;padding:0;background:transparent}
   }
 
   const storeApps=[
+    {id:'instavolts',name:'InstaVolts',icon:'📸',color:'linear-gradient(145deg,#ff8a3d,#d52b85 58%,#6944c8)',desc:'Rede social para publicar fotos, curtir e acompanhar cidadãos.',category:'Redes sociais'},
+    {id:'birdy',name:'Birdy',icon:'🐦',color:'linear-gradient(145deg,#55c9f2,#2373c9)',desc:'Compartilhe pensamentos e novidades em publicações curtas.',category:'Redes sociais'},
+    {id:'trendy',name:'Trendy',icon:'🎬',color:'linear-gradient(145deg,#25253b,#e52d62)',desc:'Vídeos curtos, tendências e momentos de Los Santos.',category:'Redes sociais'},
+    {id:'darkchat',name:'DarkChat',icon:'💬',color:'linear-gradient(145deg,#35334d,#11111d)',desc:'Mensagens privadas e conversas entre personagens.',category:'Comunicação'},
+    {id:'marketplace',name:'Marketplace',icon:'🛍️',color:'linear-gradient(145deg,#42c98b,#16865b)',desc:'Anuncie, encontre e negocie produtos com outros cidadãos.',category:'Compras'},
+    {id:'driver',name:'Volts Driver',icon:'🚕',color:'linear-gradient(145deg,#f6c44b,#df8125)',desc:'Peça uma corrida e encontre motoristas pela cidade.',category:'Transporte'},
+    {id:'entregas',name:'Volts Entregas',icon:'🛵',color:'linear-gradient(145deg,#ff9855,#d84c35)',desc:'Solicite entregas e acompanhe serviços pela cidade.',category:'Serviços'},
+    {id:'jobs',name:'Volts Jobs',icon:'💼',color:'linear-gradient(145deg,#5c9cf2,#3156b8)',desc:'Veja oportunidades de emprego e serviços disponíveis.',category:'Empregos'},
+    {id:'news',name:'Volts News',icon:'📰',color:'linear-gradient(145deg,#ef6868,#b82f48)',desc:'Acompanhe notícias, avisos e acontecimentos de Los Santos.',category:'Notícias'},
+    {id:'music',name:'Volts Music',icon:'🎵',color:'linear-gradient(145deg,#b76cf0,#663bb8)',desc:'Central de música e entretenimento do seu personagem.',category:'Entretenimento'},
+    {id:'yellowpages',name:'Yellow Pages',icon:'📒',color:'linear-gradient(145deg,#f7d34d,#e99a25)',desc:'Encontre empresas, lojas e prestadores de serviços.',category:'Serviços'},
+    {id:'wallet',name:'Volts Wallet',icon:'👛',color:'linear-gradient(145deg,#38c6b0,#167e86)',desc:'Carteira digital e documentos do seu personagem.',category:'Finanças'},
     {id:'banco',name:'Banco Volts',icon:'💳',color:'linear-gradient(145deg,#22b78a,#08765d)',desc:'Consulte sua conta e acompanhe seu dinheiro no servidor.',category:'Finanças'},
     {id:'calculadora',name:'Calculadora',icon:'🧮',color:'linear-gradient(145deg,#697386,#303949)',desc:'Faça cálculos rápidos dentro do celular.',category:'Utilidades'},
     {id:'notas',name:'Notas',icon:'📝',color:'linear-gradient(145deg,#ffd45b,#e69b24)',desc:'Guarde lembretes do seu personagem.',category:'Utilidades'},
     {id:'radio',name:'Rádio LS',icon:'📻',color:'linear-gradient(145deg,#bd65ed,#7436b5)',desc:'Central de rádio e música do roleplay.',category:'Entretenimento'},
-    {id:'corridas',name:'Corridas',icon:'🚕',color:'linear-gradient(145deg,#f6b84b,#d87921)',desc:'Aplicativo de transporte para Los Santos.',category:'Serviços'},
+    {id:'corridas',name:'Corridas',icon:'🚖',color:'linear-gradient(145deg,#f6b84b,#d87921)',desc:'Aplicativo de transporte para Los Santos.',category:'Serviços'},
     {id:'gps',name:'GPS',icon:'🧭',color:'linear-gradient(145deg,#45a9f4,#2461c5)',desc:'Acesse locais importantes de Los Santos.',category:'Navegação'}
   ];
   const installed=()=>{try{return JSON.parse(localStorage.getItem('volts_installed_apps')||'[]')}catch(e){return []}};
