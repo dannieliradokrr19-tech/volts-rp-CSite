@@ -57,7 +57,7 @@ body{display:block;padding:0;background:transparent}
   <header class="header"><div class="greeting"><small>VOLTS ROLEPLAY</small><h1>Olá, cidadão.</h1></div><div class="avatar">⚡</div></header>
   <section class="home" id="home">
     <div class="weather"><div><small>LOS SANTOS • CLIMA</small><strong>27°</strong></div><div class="forecast">☀️ Ensolarado<br>Máx. 29° • Mín. 21°</div></div>
-    <div class="apps">
+    <div class="apps" id="appsGrid">
       <button class="app" data-app="whatsapp"><span class="app-icon whatsapp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>WhatsApp</span></button>
       <button class="app" data-app="appstore"><span class="app-icon appstore"><img src="https://cdn.simpleicons.org/appstore/FFFFFF" alt="" style="width:70%;height:70%;object-fit:contain" loading="lazy"></span><span>App Store</span></button>
       <button class="app" data-app="camera"><span class="app-icon camera"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#343943" d="M13 19h9l4-5h13l4 5h8a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V24a5 5 0 0 1 5-5Z"/><circle cx="32" cy="35" r="12" fill="#dce2e9"/><circle cx="32" cy="35" r="8" fill="#596273"/><circle cx="32" cy="35" r="5" fill="#222a36"/><circle cx="48" cy="25" r="2.5" fill="#dce2e9"/></svg></span><span>Câmera</span></button>
@@ -206,12 +206,76 @@ body{display:block;padding:0;background:transparent}
   function playTone(kind){
     try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();const patterns={classic:[440,660,880],radar:[880,0,880,0,660],digital:[660,880,660,1320],waves:[523,659,784]};const seq=patterns[kind]||patterns.classic;let t=ctx.currentTime;seq.forEach(freq=>{if(freq){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;const level=Math.max(0,Math.min(100,Number(readSetting('ring_volume','70'))))/100;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(Math.max(.0001,.12*level),t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.2)}t+=.23});setTimeout(()=>ctx.close(),1600)}catch(e){}
   }
-  function openApp(name){if(name==='ajustes'){home.style.display='none';page.classList.add('active');settingsHome();return}const d=descriptions[name];if(!d)return;home.style.display='none';page.classList.add('active');content.replaceChildren();const icon=document.createElement('div');icon.className='big-icon';icon.style.background='linear-gradient(145deg,#ed3545,#9b1727)';icon.textContent=d[0];const h=document.createElement('h2');h.textContent=d[1];const sub=document.createElement('p');sub.className='page-sub';sub.textContent=titles[name]+' • VOLTS RP';const card=document.createElement('div');card.className='info-card';const strong=document.createElement('strong');strong.textContent='Em desenvolvimento';const p=document.createElement('p');p.textContent=d[2];card.append(strong,p);const placeholder=document.createElement('div');placeholder.className='placeholder';const b=document.createElement('b');b.textContent='Em breve no Volts';placeholder.append(b,document.createTextNode('Este aplicativo já está preparado visualmente. As funções serão conectadas aos sistemas do servidor nas próximas etapas.'));content.append(icon,h,sub,card,placeholder);if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:phoneApp',name);}
+
+  const storeApps=[
+    {id:'banco',name:'Banco Volts',icon:'💳',color:'linear-gradient(145deg,#22b78a,#08765d)',desc:'Consulte sua conta e acompanhe seu dinheiro no servidor.',category:'Finanças'},
+    {id:'calculadora',name:'Calculadora',icon:'🧮',color:'linear-gradient(145deg,#697386,#303949)',desc:'Faça cálculos rápidos dentro do celular.',category:'Utilidades'},
+    {id:'notas',name:'Notas',icon:'📝',color:'linear-gradient(145deg,#ffd45b,#e69b24)',desc:'Guarde lembretes do seu personagem.',category:'Utilidades'},
+    {id:'radio',name:'Rádio LS',icon:'📻',color:'linear-gradient(145deg,#bd65ed,#7436b5)',desc:'Central de rádio e música do roleplay.',category:'Entretenimento'},
+    {id:'corridas',name:'Corridas',icon:'🚕',color:'linear-gradient(145deg,#f6b84b,#d87921)',desc:'Aplicativo de transporte para Los Santos.',category:'Serviços'},
+    {id:'gps',name:'GPS',icon:'🧭',color:'linear-gradient(145deg,#45a9f4,#2461c5)',desc:'Acesse locais importantes de Los Santos.',category:'Navegação'}
+  ];
+  const installed=()=>{try{return JSON.parse(localStorage.getItem('volts_installed_apps')||'[]')}catch(e){return []}};
+  function saveInstalled(list){try{localStorage.setItem('volts_installed_apps',JSON.stringify(list))}catch(e){}}
+  function renderInstalledApps(){
+    const grid=$('appsGrid');if(!grid)return;
+    grid.querySelectorAll('[data-installed="true"]').forEach(el=>el.remove());
+    storeApps.filter(a=>installed().includes(a.id)).forEach(a=>{
+      const btn=document.createElement('button');btn.className='app';btn.dataset.app=a.id;btn.dataset.installed='true';
+      const ico=document.createElement('span');ico.className='app-icon';ico.style.background=a.color;ico.textContent=a.icon;
+      const label=document.createElement('span');label.textContent=a.name;btn.append(ico,label);btn.addEventListener('click',()=>openApp(a.id));grid.append(btn);
+    });
+  }
+  function renderStore(){
+    content.replaceChildren();
+    const head=document.createElement('div');head.className='page-top';
+    const back=document.createElement('button');back.className='back';back.textContent='‹ Início';back.addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex'});
+    const brand=document.createElement('span');brand.textContent='VOLTS STORE';brand.style.cssText='font-size:11px;font-weight:900;color:#2878d0';head.append(back,brand);content.append(head);
+    const h=document.createElement('h2');h.textContent='App Store';content.append(h);
+    const sub=document.createElement('p');sub.className='page-sub';sub.textContent='Aplicativos para seu personagem';content.append(sub);
+    const featured=document.createElement('div');featured.className='info-card';featured.style.background='linear-gradient(135deg,#2678d8,#6846b8)';featured.style.color='white';featured.innerHTML='<strong style="font-size:13px">Deixe seu celular completo</strong><p style="color:#ffffffd9">Baixe novos aplicativos para usar em Los Santos.</p>';content.append(featured);
+    storeApps.forEach(a=>{
+      const card=document.createElement('div');card.className='info-card';card.style.display='grid';card.style.gridTemplateColumns='34px 1fr auto';card.style.alignItems='center';card.style.gap='7px';
+      const ico=document.createElement('div');ico.className='big-icon';ico.style.cssText='width:32px;height:32px;margin:0;border-radius:9px;background:'+a.color+';font-size:16px';ico.textContent=a.icon;
+      const info=document.createElement('div');const name=document.createElement('strong');name.textContent=a.name;name.style.cssText='font-size:9px;margin:0 0 3px';const desc=document.createElement('p');desc.textContent=a.desc;desc.style.cssText='font-size:7px;line-height:1.25;margin:0';info.append(name,desc);
+      const btn=document.createElement('button');btn.className='setting-action';btn.style.cssText='margin:0;padding:6px 7px;font-size:8px';btn.textContent=installed().includes(a.id)?'ABRIR':'OBTER';
+      btn.addEventListener('click',()=>{if(installed().includes(a.id)){openApp(a.id);return}saveInstalled([...installed(),a.id]);renderInstalledApps();renderStore()});
+      card.append(ico,info,btn);content.append(card);
+    });
+    const note=document.createElement('p');note.className='setting-note';note.textContent='Os aplicativos ficam instalados no celular do personagem e salvos neste aparelho.';content.append(note);
+  }
+  function openApp(name){
+    if(name==='appstore'){home.style.display='none';page.classList.add('active');renderStore();return}
+    if(name==='ajustes'){home.style.display='none';page.classList.add('active');settingsHome();return}
+    const extra=storeApps.find(a=>a.id===name);
+    if(extra&&!installed().includes(name))return;
+    if(extra&&name==='notas'){
+      home.style.display='none';page.classList.add('active');content.replaceChildren();
+      const h=document.createElement('h2');h.textContent='Notas';content.append(h);
+      const area=document.createElement('textarea');area.value=readSetting('notes','');area.placeholder='Escreva um lembrete...';area.style.cssText='width:100%;height:95px;margin-top:12px;border:1px solid #dce2eb;border-radius:10px;padding:8px;font-size:10px;color:#202a3b;background:white';area.addEventListener('input',()=>saveSetting('notes',area.value));content.append(area);return;
+    }
+    if(extra&&name==='calculadora'){
+      home.style.display='none';page.classList.add('active');content.replaceChildren();
+      const h=document.createElement('h2');h.textContent='Calculadora';content.append(h);
+      const input=document.createElement('input');input.type='text';input.readOnly=true;input.value='0';input.style.cssText='width:100%;padding:10px;margin:12px 0;border:1px solid #dce2eb;border-radius:9px;text-align:right;font-size:18px;color:#202a3b;background:white';content.append(input);
+      const pad=document.createElement('div');pad.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:5px';
+      ['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].forEach(v=>{const b=document.createElement('button');b.className='setting-action';b.style.cssText='margin:0;padding:9px 0;font-size:12px';b.textContent=v;b.addEventListener('click',()=>{if(v==='C')input.value='0';else if(v==='='){try{const expr=input.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[0-9+*/.() -]+$/.test(expr))throw 0;input.value=String(Function('return ('+expr+')')())}catch(e){input.value='Erro'}}else input.value=input.value==='0'?v:input.value+v});pad.append(b)});content.append(pad);return;
+    }
+    const d=extra?[extra.icon,extra.name,extra.desc]:descriptions[name];if(!d)return;
+    home.style.display='none';page.classList.add('active');content.replaceChildren();
+    const icon=document.createElement('div');icon.className='big-icon';icon.style.background=extra?extra.color:'linear-gradient(145deg,#ed3545,#9b1727)';icon.textContent=d[0];
+    const h=document.createElement('h2');h.textContent=d[1];const sub=document.createElement('p');sub.className='page-sub';sub.textContent=(extra?extra.category:titles[name])+' • VOLTS RP';
+    const card=document.createElement('div');card.className='info-card';const strong=document.createElement('strong');strong.textContent=extra?'Aplicativo instalado':'Em desenvolvimento';const p=document.createElement('p');p.textContent=d[2];card.append(strong,p);content.append(icon,h,sub,card);
+    if(extra){const remove=document.createElement('button');remove.className='setting-action';remove.textContent='Desinstalar aplicativo';remove.addEventListener('click',()=>{saveInstalled(installed().filter(x=>x!==name));renderInstalledApps();page.classList.remove('active');home.style.display='flex'});content.append(remove)}
+    else{const placeholder=document.createElement('div');placeholder.className='placeholder';const b=document.createElement('b');b.textContent='Em breve no Volts';placeholder.append(b,document.createTextNode('As funções serão conectadas aos sistemas do servidor nas próximas etapas.'));content.append(placeholder)}
+    if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:phoneApp',name);
+  }
   document.querySelectorAll('[data-app]').forEach(btn=>btn.addEventListener('click',()=>openApp(btn.dataset.app)));
   $('backHome').addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex';});
   function closePhone(){if(window.cef&&typeof window.cef.emit==='function')window.cef.emit('volts:close',{});}
   $('closePhone').addEventListener('click',closePhone);
   function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+  renderInstalledApps();
   applyPhoneSettings();
   tick();setInterval(tick,15000);
   if(window.cef&&typeof window.cef.on==='function'){window.cef.on('volts:phoneClose',closePhone);}
