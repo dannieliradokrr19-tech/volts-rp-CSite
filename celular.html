@@ -240,21 +240,76 @@ body{display:block;padding:0;background:transparent}
   }
   function renderStore(){
     content.replaceChildren();
-    const head=document.createElement('div');head.className='page-top';
+    const style=document.createElement('style');
+    style.textContent=`
+      .store-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+      .store-brand{font-size:8px;font-weight:900;letter-spacing:1.2px;color:#8792a7}
+      .store-title{font-size:21px!important;letter-spacing:-.8px;margin:0 0 10px!important;color:#172033}
+      .store-search{height:31px;border:1px solid #e0e5ed;border-radius:10px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 9px;margin-bottom:13px;box-shadow:0 3px 10px #26344b0a}
+      .store-search span{font-size:13px;color:#929caf}
+      .store-search input{border:0;outline:0;background:transparent;width:100%;min-width:0;color:#263247;font-size:9px}
+      .store-section{display:flex;align-items:center;justify-content:space-between;margin:13px 0 7px}
+      .store-section strong{font-size:11px;color:#202a3b}
+      .store-section small{font-size:7px;color:#8792a5}
+      .store-feature{position:relative;overflow:hidden;border-radius:14px;padding:11px;color:#fff;background:linear-gradient(125deg,#202b54,#5b48a8 58%,#d24e83);min-height:88px;box-shadow:0 7px 16px #4b43822b}
+      .store-feature:after{content:'✦';position:absolute;right:10px;top:4px;font-size:64px;line-height:1;color:#ffffff20}
+      .store-feature small{font-size:7px;font-weight:800;letter-spacing:1px;color:#e8e5ff}
+      .store-feature h3{font-size:15px;line-height:1.05;margin:5px 0 4px;max-width:72%;color:white}
+      .store-feature p{font-size:7px;line-height:1.35;margin:0;max-width:72%;color:#ffffffd9}
+      .store-feature .store-feature-icon{position:absolute;right:12px;bottom:10px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#ff9c53,#d72e85);box-shadow:0 5px 12px #1b173a66;border:1px solid #ffffff55}
+      .store-chips{display:flex;gap:5px;overflow-x:auto;padding:1px 0 5px;scrollbar-width:none}
+      .store-chip{flex:none;border:1px solid #e0e5ed;border-radius:15px;padding:6px 9px;background:#fff;color:#68748a;font-size:7px;font-weight:750}
+      .store-chip.active{background:#2878d0;color:white;border-color:#2878d0}
+      .store-app-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #e9edf3}
+      .store-app-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 3px 7px #1e293b20;border:1px solid #ffffff70}
+      .store-app-name{font-size:9px;font-weight:800;color:#202a3b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .store-app-desc{font-size:6.5px;line-height:1.25;color:#8993a5;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .store-app-meta{font-size:6px;color:#a0a9b8;margin-top:3px}
+      .store-get{min-width:38px;border:0;border-radius:13px;padding:5px 7px;background:#e8f2ff;color:#2477ce;font-size:7px;font-weight:900}
+      .store-get.installed{background:#edf0f4;color:#657187}
+      .store-empty{padding:20px 8px;text-align:center;color:#8792a5;font-size:8px}
+    `;
+    content.append(style);
+    const head=document.createElement('div');head.className='store-head';
     const back=document.createElement('button');back.className='back';back.textContent='‹ Início';back.addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex'});
-    const brand=document.createElement('span');brand.textContent='VOLTS STORE';brand.style.cssText='font-size:11px;font-weight:900;color:#2878d0';head.append(back,brand);content.append(head);
-    const h=document.createElement('h2');h.textContent='App Store';content.append(h);
-    const sub=document.createElement('p');sub.className='page-sub';sub.textContent='Aplicativos para seu personagem';content.append(sub);
-    const featured=document.createElement('div');featured.className='info-card';featured.style.background='linear-gradient(135deg,#2678d8,#6846b8)';featured.style.color='white';featured.innerHTML='<strong style="font-size:13px">Deixe seu celular completo</strong><p style="color:#ffffffd9">Baixe novos aplicativos para usar em Los Santos.</p>';content.append(featured);
-    storeApps.forEach(a=>{
-      const card=document.createElement('div');card.className='info-card';card.style.display='grid';card.style.gridTemplateColumns='34px 1fr auto';card.style.alignItems='center';card.style.gap='7px';
-      const ico=document.createElement('div');ico.className='big-icon';ico.style.cssText='width:32px;height:32px;margin:0;border-radius:9px;background:'+a.color+';font-size:16px';ico.textContent=a.icon;
-      const info=document.createElement('div');const name=document.createElement('strong');name.textContent=a.name;name.style.cssText='font-size:9px;margin:0 0 3px';const desc=document.createElement('p');desc.textContent=a.desc;desc.style.cssText='font-size:7px;line-height:1.25;margin:0';info.append(name,desc);
-      const btn=document.createElement('button');btn.className='setting-action';btn.style.cssText='margin:0;padding:6px 7px;font-size:8px';btn.textContent=installed().includes(a.id)?'ABRIR':'OBTER';
-      btn.addEventListener('click',()=>{if(installed().includes(a.id)){openApp(a.id);return}saveInstalled([...installed(),a.id]);renderInstalledApps();renderStore()});
-      card.append(ico,info,btn);content.append(card);
-    });
-    const note=document.createElement('p');note.className='setting-note';note.textContent='Os aplicativos ficam instalados no celular do personagem e salvos neste aparelho.';content.append(note);
+    const brand=document.createElement('span');brand.className='store-brand';brand.textContent='VOLTS STORE';head.append(back,brand);content.append(head);
+    const h=document.createElement('h2');h.className='store-title';h.textContent='Descobrir';content.append(h);
+    const search=document.createElement('label');search.className='store-search';search.innerHTML='<span>⌕</span>';const searchInput=document.createElement('input');searchInput.type='search';searchInput.placeholder='Buscar aplicativos';searchInput.setAttribute('aria-label','Buscar aplicativos');search.append(searchInput);content.append(search);
+    const feature=document.createElement('div');feature.className='store-feature';feature.innerHTML='<small>EM DESTAQUE • VOLTS RP</small><h3>InstaVolts</h3><p>Compartilhe seus momentos e acompanhe a vida em Los Santos.</p><div class="store-feature-icon">📸</div>';content.append(feature);
+    const section=document.createElement('div');section.className='store-section';const sectionTitle=document.createElement('strong');sectionTitle.textContent='Explore os aplicativos';const count=document.createElement('small');count.textContent=storeApps.length+' APPS';section.append(sectionTitle,count);content.append(section);
+    const categories=['Todos','Redes sociais','Comunicação','Serviços','Transporte','Finanças','Entretenimento','Utilidades'];
+    const chips=document.createElement('div');chips.className='store-chips';content.append(chips);
+    const list=document.createElement('div');content.append(list);
+    let activeCategory='Todos';
+    function drawChips(){
+      chips.replaceChildren();
+      categories.forEach(category=>{
+        const chip=document.createElement('button');chip.className='store-chip'+(activeCategory===category?' active':'');chip.textContent=category;
+        chip.addEventListener('click',()=>{activeCategory=category;drawChips();drawApps()});chips.append(chip);
+      });
+    }
+    function drawApps(){
+      list.replaceChildren();
+      const term=searchInput.value.trim().toLocaleLowerCase('pt-BR');
+      const results=storeApps.filter(a=>(activeCategory==='Todos'||a.category===activeCategory)&&(!term||(a.name+' '+a.desc+' '+a.category).toLocaleLowerCase('pt-BR').includes(term)));
+      if(!results.length){const empty=document.createElement('div');empty.className='store-empty';empty.textContent='Nenhum aplicativo encontrado.';list.append(empty);return}
+      results.forEach(a=>{
+        const row=document.createElement('div');row.className='store-app-row';
+        const ico=document.createElement('div');ico.className='store-app-icon';ico.style.background=a.color;ico.textContent=a.icon;
+        const info=document.createElement('div');info.style.minWidth='0';
+        const name=document.createElement('div');name.className='store-app-name';name.textContent=a.name;
+        const desc=document.createElement('div');desc.className='store-app-desc';desc.textContent=a.desc;
+        const meta=document.createElement('div');meta.className='store-app-meta';meta.textContent='★ 4,8  ·  '+a.category;
+        info.append(name,desc,meta);
+        const isInstalled=installed().includes(a.id);const btn=document.createElement('button');btn.className='store-get'+(isInstalled?' installed':'');btn.textContent=isInstalled?'ABRIR':'OBTER';
+        btn.addEventListener('click',()=>{if(installed().includes(a.id)){openApp(a.id);return}saveInstalled([...installed(),a.id]);renderInstalledApps();drawApps()});
+        row.append(ico,info,btn);list.append(row);
+      });
+    }
+    searchInput.addEventListener('input',drawApps);
+    feature.addEventListener('click',()=>{searchInput.value='InstaVolts';activeCategory='Todos';drawChips();drawApps()});
+    drawChips();drawApps();
+    const note=document.createElement('p');note.className='setting-note';note.textContent='Os aplicativos são instalados no celular do personagem.';content.append(note);
   }
   function openApp(name){
     if(name==='appstore'){home.style.display='none';page.classList.add('active');renderStore();return}
