@@ -348,6 +348,116 @@ body{display:block;padding:0;background:transparent}
 #socialRoot .ig-bottom{height:43px;min-height:43px;font-size:20px}
 #socialRoot .ig-nav-btn{font-size:20px;padding:5px 10px}
 #socialRoot .ig-empty{font-size:9px;padding:24px 12px}
+
+/* VOLTS SOCIAL REDESIGN — estrutura Android atual */
+#appPage.social-page{padding:0!important;background:#fff!important;color:#111b21!important}
+#appPage.social-page #appContent{padding:0!important;overflow:hidden!important}
+#appPage.social-page #homeIndicator{background:#111b21!important;opacity:.55}
+#socialRoot{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;min-height:0!important;width:100%!important;background:#fff!important;color:#111b21!important;font-family:Roboto,"Arial",sans-serif!important}
+#socialRoot button{font-family:inherit}
+#socialRoot .social-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#socialRoot .social-scroll::-webkit-scrollbar{display:none}
+/* WhatsApp */
+#socialRoot .wa-top{height:54px;min-height:54px;display:flex;align-items:center;gap:12px;padding:0 15px;background:#fff;color:#111b21;border:0}
+#socialRoot .wa-brand{flex:1;font-size:21px;font-weight:700;letter-spacing:-.6px;color:#075e54}
+#socialRoot .wa-top .social-back{color:#54656f!important;font-size:20px;padding:5px}
+#socialRoot .wa-top .wa-plus{width:34px;height:34px;border-radius:50%;font-size:23px;line-height:30px;background:#e7f5f0;color:#087f68}
+#socialRoot .wa-top .wa-action-icon{border:0;background:transparent;color:#54656f;font-size:20px;padding:5px}
+#socialRoot .wa-search{height:42px;min-height:42px;margin:4px 12px 10px;border-radius:13px;background:#f0f2f3;padding:0 13px}
+#socialRoot .wa-search input{font-size:13px;color:#111b21}
+#socialRoot .wa-section-heading{font-size:22px;font-weight:750;letter-spacing:-.6px;padding:8px 15px 12px;color:#111b21}
+#socialRoot .wa-archived{height:48px;display:flex;align-items:center;gap:15px;padding:0 18px;color:#54656f;border-bottom:1px solid #f1f2f3;font-size:13px;font-weight:600}
+#socialRoot .wa-archived-icon{font-size:18px;color:#667781}
+#socialRoot .wa-contact-row{display:flex;align-items:center;gap:11px;padding:8px 13px;min-height:68px;border-bottom:1px solid #f1f2f3;background:#fff}
+#socialRoot .wa-contact{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:50px;padding:0;border:0;background:transparent;text-align:left;color:#111b21}
+#socialRoot .wa-avatar{width:49px;height:49px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#dce8e5;color:#087f68;font-size:17px;font-weight:700}
+#socialRoot .wa-contact-copy{flex:1;min-width:0;display:block}
+#socialRoot .wa-contact-name{font-size:14px;font-weight:650;color:#111b21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#socialRoot .wa-contact-last{font-size:12px;color:#667781;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#socialRoot .wa-contact-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;color:#667781;font-size:10px;white-space:nowrap}
+#socialRoot .wa-unread{min-width:17px;height:17px;border-radius:50%;padding:0 5px;display:grid;place-items:center;background:#25d366;color:#fff;font-size:10px;font-weight:700}
+#socialRoot .wa-profile-open{width:28px;height:28px;border-radius:50%;background:#f1f4f5;color:#54656f}
+#socialRoot .wa-tabs{order:9;flex:none;height:65px;min-height:65px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:3px;margin:0 10px 7px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border:1px solid #edf0ef;border-radius:23px;background:rgba(248,250,249,.97);box-shadow:0 4px 18px #10251b13}
+#socialRoot .wa-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:49px;border:0!important;border-radius:16px;background:transparent;color:#667781;font-size:10px;font-weight:600}
+#socialRoot .wa-tab.active{color:#087f68;background:#dff4eb}
+#socialRoot .wa-nav-icon{font-size:20px;line-height:21px}
+#socialRoot .wa-status-row{width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:0;background:#fff;padding:12px 15px;color:#111b21}
+#socialRoot .wa-status-avatar{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;border:2px solid #00a884;color:#008f76;font-size:25px}
+#socialRoot .wa-status-row b{display:block;font-size:14px}
+#socialRoot .wa-status-row small{display:block;font-size:11px;color:#667781;margin-top:4px}
+#socialRoot .wa-section-label{font-size:11px;font-weight:750;color:#667781;letter-spacing:.7px;padding:14px 15px 6px}
+#socialRoot .wa-feature-card{margin:10px 13px;padding:16px;border-radius:15px;background:#f3f7f5;color:#111b21}
+#socialRoot .wa-feature-card strong{font-size:14px}
+#socialRoot .wa-feature-card p{font-size:12px;color:#667781;line-height:1.45;margin:6px 0 0}
+#socialRoot .wa-chat-head{height:56px;min-height:56px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#fff;color:#111b21;border-bottom:1px solid #edf0f0}
+#socialRoot .wa-chat-head .social-back{color:#087f68!important;font-size:23px}
+#socialRoot .wa-chat-title{flex:1;font-size:14px;color:#111b21}
+#socialRoot .wa-chat-head .wa-avatar{width:38px;height:38px}
+#socialRoot .wa-chat-body{flex:1;min-height:0;overflow:auto;padding:12px 10px;background-color:#efeae2;background-image:radial-gradient(#d8d1c7 .6px,transparent .6px);background-size:9px 9px}
+#socialRoot .wa-bubble{max-width:84%;width:max-content;margin:5px 0;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.4;color:#202a30;box-shadow:0 1px 1px #0001;overflow-wrap:anywhere}
+#socialRoot .wa-bubble.mine{margin-left:auto;background:#d9fdd3;border-top-right-radius:3px}
+#socialRoot .wa-bubble.theirs{margin-right:auto;background:#fff;border-top-left-radius:3px}
+#socialRoot .wa-compose{height:58px;min-height:58px;display:flex;align-items:center;gap:7px;padding:7px 9px;background:#f7f8f8}
+#socialRoot .wa-input{height:42px;min-width:0;flex:1;border:0;border-radius:24px;background:#fff;padding:0 15px;font-size:13px;color:#202a30;outline:none}
+#socialRoot .wa-send{width:42px;height:42px;border:0;border-radius:50%;background:#00a884;color:#fff;font-size:17px}
+#socialRoot .wa-chat-tool{border:0;background:transparent;color:#667781;font-size:19px;padding:4px}
+/* Instagram */
+#socialRoot .ig-top{height:54px;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border:0;background:#fff}
+#socialRoot .ig-brand{font-family:Georgia,serif;font-size:25px;font-style:italic;font-weight:700;letter-spacing:-1.2px;color:#111}
+#socialRoot .ig-top-icons{display:flex;align-items:center;gap:16px;font-size:23px;color:#111}
+#socialRoot .ig-top-btn{border:0;background:transparent;color:#111;font-size:22px;padding:3px}
+#socialRoot .ig-stories{height:96px;min-height:96px;display:flex;align-items:flex-start;gap:13px;padding:8px 11px 9px;border-bottom:1px solid #f0f0f0;overflow-x:auto}
+#socialRoot .ig-story{width:61px;flex:none;text-align:center;font-size:10px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#socialRoot .ig-ring{width:58px;height:58px;margin:0 auto 5px;padding:2.5px;border-radius:50%;background:conic-gradient(#ffb000,#ff3040,#c13584,#833ab4,#ffb000)}
+#socialRoot .ig-ring span{width:100%;height:100%;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#d7e4eb,#b9c8d5);color:#34495e;font-size:15px;font-weight:750}
+#socialRoot .ig-composer{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid #eee}
+#socialRoot .ig-me{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#d8e2ec;color:#40556d;font-size:11px;font-weight:800}
+#socialRoot .ig-caption{height:36px;flex:1;min-width:0;border:0;border-radius:20px;padding:0 13px;font-size:12px;color:#222;background:#f5f5f5;outline:0}
+#socialRoot .ig-publish{border:0;border-radius:18px;background:#3797f0;color:#fff;padding:9px 12px;font-size:10px;font-weight:700}
+#socialRoot .ig-post{border-bottom:1px solid #eee;background:#fff}
+#socialRoot .ig-post-head{height:51px;display:flex;align-items:center;gap:9px;padding:0 12px}
+#socialRoot .ig-avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(45deg,#ffb000,#e1306c,#833ab4);color:#fff;font-size:11px;font-weight:800;overflow:hidden}
+#socialRoot .ig-author{flex:1;min-width:0;font-size:12px;font-weight:700;color:#111}
+#socialRoot .ig-profile-link{font-size:12px}
+#socialRoot .ig-location{font-size:10px;color:#555;margin-top:2px}
+#socialRoot .ig-more{font-size:20px;color:#111}
+#socialRoot .ig-art{position:relative;width:100%;min-height:210px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(145deg,#172c43,#394b65 45%,#8e5a65);color:#fff;font-size:20px;font-weight:800;overflow:hidden}
+#socialRoot .ig-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#socialRoot .ig-art .ig-art-caption{position:relative;z-index:1;text-shadow:0 2px 9px #0009}
+#socialRoot .ig-actions{display:flex;align-items:center;gap:14px;padding:9px 12px 4px;font-size:23px}
+#socialRoot .ig-like,#socialRoot .ig-action-btn{border:0;background:transparent;color:#111;padding:0;font-size:23px}
+#socialRoot .ig-save{margin-left:auto}
+#socialRoot .ig-likes{padding:2px 12px;font-size:11px;font-weight:750;color:#111}
+#socialRoot .ig-text{padding:4px 12px 12px;font-size:11px;line-height:1.4;color:#222;overflow-wrap:anywhere}
+#socialRoot .ig-bottom{height:57px;min-height:57px;display:flex;align-items:center;justify-content:space-around;border-top:1px solid #eee;background:#fff}
+#socialRoot .ig-nav-btn{width:20%;height:48px;border:0;background:transparent;color:#111;font-size:23px;display:grid;place-items:center}
+#socialRoot .ig-nav-btn.active{font-weight:900}
+#socialRoot .ig-empty{padding:25px 14px;text-align:center;color:#777;font-size:12px;line-height:1.45}
+#socialRoot .ig-screen-title{padding:15px 14px 8px;font-size:23px;font-weight:800;color:#111}
+#socialRoot .ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px}
+#socialRoot .ig-grid-tile{aspect-ratio:1/1;border:0;background:linear-gradient(135deg,#243b55,#87516a);color:#fff;font-size:10px;font-weight:700;overflow:hidden}
+#socialRoot .ig-grid-tile img{width:100%;height:100%;object-fit:cover}
+#socialRoot .ig-reel-screen{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#17253b,#4b3459 50%,#9b564f);color:#fff;text-align:center}
+#socialRoot .ig-reel-overlay{position:absolute;left:12px;right:65px;bottom:18px;text-align:left;text-shadow:0 2px 6px #0009;font-size:12px}
+#socialRoot .ig-reel-rail{position:absolute;right:12px;bottom:20px;display:flex;flex-direction:column;gap:17px;font-size:22px;text-align:center}
+#socialRoot .ig-reel-rail small{display:block;font-size:9px}
+#socialRoot .ig-profile-head{display:flex;align-items:center;gap:15px;padding:15px}
+#socialRoot .ig-profile-photo{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(45deg,#ffb000,#e1306c,#833ab4);color:#fff;font-size:22px;font-weight:800}
+#socialRoot .ig-profile-stats{display:flex;justify-content:space-around;flex:1;text-align:center;font-size:11px}
+#socialRoot .ig-profile-stats b{display:block;font-size:14px}
+#socialRoot .ig-profile-bio{padding:0 15px 12px;font-size:11px;color:#222}
+#socialRoot .ig-profile-actions{display:flex;gap:7px;padding:0 12px 13px}
+#socialRoot .ig-profile-actions button{flex:1;border:0;border-radius:7px;background:#efefef;padding:8px;font-size:10px;font-weight:700;color:#111}
+#socialRoot .ig-dm-row{display:flex;align-items:center;gap:11px;padding:10px 13px;border-bottom:1px solid #f1f1f1;color:#111}
+#socialRoot .ig-dm-row .ig-avatar{width:47px;height:47px}
+#socialRoot .ig-dm-row strong{display:block;font-size:12px}
+#socialRoot .ig-dm-row small{font-size:10px;color:#777}
+#socialRoot .ig-modal{position:absolute;z-index:30;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:15px}
+#socialRoot .ig-modal-card{width:100%;padding:15px;border-radius:15px;background:#fff;color:#222;font-size:12px;box-shadow:0 8px 28px #0004}
+#socialRoot .ig-modal-card input{width:100%;height:38px;border:1px solid #ddd;border-radius:8px;padding:0 10px;font-size:12px}
+#socialRoot .ig-modal-card button{border:0;border-radius:8px;background:#3797f0;color:#fff;padding:9px 13px;margin:9px 4px 0;font-size:11px}
+@media(max-height:360px){#socialRoot .ig-stories{height:72px;min-height:72px}#socialRoot .ig-ring{width:43px;height:43px}#socialRoot .ig-story{width:48px}#socialRoot .wa-tabs{height:52px;min-height:52px}}
+
 </style>
 </head>
 <body>
@@ -751,195 +861,161 @@ body{display:block;padding:0;background:transparent}
   }
 
   function renderWhatsApp(){
-    home.style.display='none';page.classList.add('active','social-page');content.replaceChildren();
+    home.style.display='none';page.classList.add('active','social-page');page.classList.remove('utility-page','arcade-page');content.replaceChildren();
     const root=document.createElement('div');root.id='socialRoot';
     const top=document.createElement('div');top.className='social-top wa-top';
-    const back=document.createElement('button');back.type='button';back.className='social-back';back.style.color='#fff';back.textContent='‹';back.addEventListener('click',socialBackHome);
     const brand=document.createElement('span');brand.className='wa-brand';brand.textContent='WhatsApp';
-    const searchBtn=document.createElement('button');searchBtn.type='button';searchBtn.className='social-back';searchBtn.style.color='#fff';searchBtn.textContent='⌕';searchBtn.addEventListener('click',()=>{searchWrap.style.display=searchWrap.style.display==='none'?'flex':'none';searchInput.focus()});
-    const plusBtn=document.createElement('button');plusBtn.type='button';plusBtn.className='wa-plus';plusBtn.textContent='+';plusBtn.title='Adicionar contato';plusBtn.addEventListener('click',()=>{phoneDirectory=[];showDirectory();phoneEmit('volts:phoneWhatsappDirectory','')});
-    const menuBtn=document.createElement('button');menuBtn.type='button';menuBtn.className='social-back';menuBtn.style.color='#fff';menuBtn.textContent='⋮';menuBtn.addEventListener('click',()=>showPhoneProfile({id:0,name:'Meu perfil'},true));
-    top.append(back,brand,searchBtn,plusBtn,menuBtn);
-    const tabs=document.createElement('div');tabs.className='wa-tabs';
-    const tabNames=[['◉','Conversas'],['◌','Atualizações'],['⌘','Comunidades'],['☎','Ligações']];let activeTab=0;
-    const tabEls=tabNames.map((v,i)=>{const t=document.createElement('button');t.type='button';t.className='wa-tab'+(i===0?' active':'');t.innerHTML='<span class="wa-nav-icon">'+v[0]+'</span><span>'+v[1]+'</span>';t.addEventListener('click',()=>selectTab(i));tabs.append(t);return t});
+    const camera=document.createElement('button');camera.type='button';camera.className='wa-action-icon';camera.textContent='▣';camera.addEventListener('click',()=>socialToast(root,'Câmera do personagem ainda não conectada.'));
+    const plus=document.createElement('button');plus.type='button';plus.className='wa-plus';plus.textContent='+';plus.title='Adicionar contato';
+    const menu=document.createElement('button');menu.type='button';menu.className='wa-action-icon';menu.textContent='⋮';menu.addEventListener('click',()=>showPhoneProfile({id:0,name:'Meu perfil'},true));
+    top.append(brand,camera,plus,menu);
+    const searchWrap=document.createElement('div');searchWrap.className='wa-search';
+    const searchInput=document.createElement('input');searchInput.placeholder='Perguntar à Meta AI ou Pesquisar';searchInput.addEventListener('input',()=>{if(activeTab===0)showList()});searchWrap.append(searchInput);
     const body=document.createElement('div');body.className='social-scroll';body.style.flex='1';
-    const searchWrap=document.createElement('div');searchWrap.className='wa-search';searchWrap.style.display='none';
-    const searchInput=document.createElement('input');searchInput.placeholder='Pesquisar nome...';searchInput.addEventListener('input',()=>showList());searchWrap.append(searchInput);
-    root.append(top,tabs,searchWrap,body);content.append(root);
-    let chatOpen=false,currentContact=null;
+    const tabs=document.createElement('div');tabs.className='wa-tabs';
+    const tabNames=[['◷','Conversas'],['◉','Atualizações'],['⌘','Comunidades'],['☎','Ligações']];let activeTab=0,chatOpen=false;
+    const tabEls=tabNames.map((v,i)=>{const b=document.createElement('button');b.type='button';b.className='wa-tab'+(i===0?' active':'');b.innerHTML='<span class="wa-nav-icon">'+v[0]+'</span><span>'+v[1]+'</span>';b.addEventListener('click',()=>selectTab(i));tabs.append(b);return b});
+    root.append(top,searchWrap,body,tabs);content.append(root);
+    plus.addEventListener('click',()=>{phoneDirectory=[];showDirectory();phoneEmit('volts:phoneWhatsappDirectory','')});
     function showDirectory(){
       const modal=document.createElement('div');modal.className='social-modal';
       const card=document.createElement('div');card.className='social-modal-card profile-card';
-      const title=document.createElement('div');title.className='profile-name';title.textContent='Adicionar contato';
-      const list=document.createElement('div');list.style.cssText='max-height:125px;overflow:auto;margin-top:8px';
-      const close=document.createElement('button');close.type='button';close.textContent='FECHAR';close.addEventListener('click',()=>modal.remove());
-      function drawDirectory(){
-        list.replaceChildren();
-        if(!phoneDirectory.length){const empty=document.createElement('div');empty.className='ig-empty';empty.textContent='Nenhum personagem encontrado.';list.append(empty)}
-        phoneDirectory.forEach(c=>{
-          const row=document.createElement('div');row.className='wa-contact-row';
-          const info=document.createElement('div');info.className='wa-contact';info.style.cursor='default';
-          const av=document.createElement('span');av.className='wa-avatar';av.textContent=(c.name||'V').trim().slice(0,1).toUpperCase();
-          const cp=document.createElement('span');cp.className='wa-contact-copy';
-          const nm=document.createElement('div');nm.className='wa-contact-name';nm.textContent=c.name||'Cidadão';
-          const sub=document.createElement('div');sub.className='wa-contact-last';sub.textContent=c.phone||('ID '+c.id);
-          cp.append(nm,sub);info.append(av,cp);
-          const add=document.createElement('button');add.type='button';add.className='wa-profile-open';add.textContent='+';add.addEventListener('click',()=>{phoneEmit('volts:phoneWhatsappAdd',JSON.stringify({contact:String(c.id)}));modal.remove();socialToast(root,'Contato adicionado!')});
-          row.append(info,add);list.append(row);
-        });
+      const title=document.createElement('div');title.className='profile-name';title.textContent='Novo contato';
+      const list=document.createElement('div');list.style.cssText='max-height:45vh;overflow:auto;margin-top:10px';
+      const close=document.createElement('button');close.type='button';close.textContent='Fechar';close.addEventListener('click',()=>modal.remove());
+      function draw(){list.replaceChildren();if(!phoneDirectory.length){const e=document.createElement('div');e.className='ig-empty';e.textContent='Nenhum personagem disponível.';list.append(e)}
+        phoneDirectory.forEach(c=>{const row=document.createElement('div');row.className='wa-contact-row';const av=document.createElement('span');av.className='wa-avatar';av.textContent=(c.name||'V').slice(0,1).toUpperCase();const name=document.createElement('span');name.className='wa-contact-copy';name.textContent=c.name||'Cidadão';const add=document.createElement('button');add.className='wa-profile-open';add.textContent='+';add.addEventListener('click',()=>{phoneEmit('volts:phoneWhatsappAdd',JSON.stringify({contact:String(c.id)}));modal.remove();socialToast(root,'Contato adicionado.')});row.append(av,name,add);list.append(row)});
       }
-      card.append(title,list,close);modal.append(card);modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});root.append(modal);window.voltsPhoneDirectoryRender=drawDirectory;drawDirectory();
+      card.append(title,list,close);modal.append(card);root.append(modal);window.voltsPhoneDirectoryRender=draw;draw();
     }
     function selectTab(i){
-      if(chatOpen){chatOpen=false;currentContact=null}
-      activeTab=i;tabEls.forEach((t,n)=>t.classList.toggle('active',n===i));
-      tabs.style.display='grid';body.style.display='block';body.style.flexDirection='';body.style.overflow='auto';body.replaceChildren();
+      chatOpen=false;activeTab=i;tabEls.forEach((b,n)=>b.classList.toggle('active',n===i));
+      searchWrap.style.display=i===0?'flex':'none';body.replaceChildren();body.style.display='block';body.style.overflow='auto';
       if(i===0){showList();return}
       if(i===1){
-        const heading=document.createElement('div');heading.className='wa-section-heading';heading.textContent='Atualizações';
-        const own=document.createElement('button');own.type='button';own.className='wa-status-row';own.innerHTML='<span class="wa-status-avatar">＋</span><span><b>Meu status</b><small>Compartilhe uma atualização com seus contatos</small></span>';own.addEventListener('click',()=>socialToast(root,'Status de texto: em breve no VOLTS RP.'));
-        const label=document.createElement('div');label.className='wa-section-label';label.textContent='VISTOS RECENTEMENTE';
-        body.append(heading,own,label);return;
+        const h=document.createElement('div');h.className='wa-section-heading';h.textContent='Atualizações';
+        const own=document.createElement('button');own.type='button';own.className='wa-status-row';own.innerHTML='<span class="wa-status-avatar">＋</span><span><b>Meu status</b><small>Compartilhe uma foto ou texto</small></span>';own.addEventListener('click',()=>socialToast(root,'A criação de status será conectada em uma próxima etapa.'));
+        const label=document.createElement('div');label.className='wa-section-label';label.textContent='RECENTES';
+        body.append(h,own,label);phoneContacts.slice(0,8).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='wa-status-row';const av=document.createElement('span');av.className='wa-status-avatar';av.textContent=(c.name||'V').slice(0,1).toUpperCase();const info=document.createElement('span');info.innerHTML='<b></b><small>Toque para ver atualização</small>';info.querySelector('b').textContent=c.name||'Contato';b.append(av,info);b.addEventListener('click',()=>socialToast(root,'Este contato ainda não publicou status.'));body.append(b)});return;
       }
       if(i===2){
-        const heading=document.createElement('div');heading.className='wa-section-heading';heading.textContent='Comunidades';
-        const card=document.createElement('div');card.className='wa-feature-card';card.innerHTML='<strong>Conecte grupos da cidade</strong><p>Organize moradores, empresas e organizações do VOLTS RP em comunidades.</p>';
-        const create=phoneButton('＋ Nova comunidade',()=>socialToast(root,'Criação de comunidades será conectada ao servidor.'));body.append(heading,card,create);return;
+        const h=document.createElement('div');h.className='wa-section-heading';h.textContent='Comunidades';
+        const card=document.createElement('div');card.className='wa-feature-card';card.innerHTML='<strong>Fique por dentro das comunidades</strong><p>Organize grupos de amigos, empresas e organizações da cidade em um só lugar.</p>';
+        const create=phoneButton('＋ Nova comunidade',()=>socialToast(root,'A criação de comunidades precisa ser conectada ao servidor.'));body.append(h,card,create);return;
       }
       if(i===3){
-        const heading=document.createElement('div');heading.className='wa-section-heading';heading.textContent='Ligações';
-        const note=document.createElement('div');note.className='wa-feature-card';note.innerHTML='<strong>Chamadas do VOLTS</strong><p>Veja seus contatos. A ligação por voz ainda não está conectada ao servidor.</p>';
-        body.append(heading,note);
-        phoneContacts.forEach(c=>{const row=document.createElement('div');row.className='wa-contact-row';const name=document.createElement('span');name.className='wa-contact-copy';name.textContent=c.name||'Contato';const call=document.createElement('button');call.className='wa-profile-open';call.textContent='☎';call.addEventListener('click',()=>socialToast(root,'Chamadas de voz ainda não estão disponíveis.'));row.append(name,call);body.append(row)});return;
+        const h=document.createElement('div');h.className='wa-section-heading';h.textContent='Ligações';
+        body.append(h);phoneContacts.forEach(c=>{const row=document.createElement('div');row.className='wa-contact-row';const av=document.createElement('span');av.className='wa-avatar';av.textContent=(c.name||'V').slice(0,1).toUpperCase();const info=document.createElement('span');info.className='wa-contact-copy';info.innerHTML='<div class="wa-contact-name"></div><div class="wa-contact-last">Nenhuma ligação recente</div>';info.querySelector('.wa-contact-name').textContent=c.name||'Contato';const call=document.createElement('button');call.className='wa-profile-open';call.textContent='☎';call.addEventListener('click',()=>socialToast(root,'Chamadas de voz ainda não estão conectadas.'));row.append(av,info,call);body.append(row)});return;
       }
     }
     function showList(){
-      chatOpen=false;tabs.style.display='grid';body.style.display='block';body.replaceChildren();
+      chatOpen=false;body.replaceChildren();body.style.display='block';body.style.overflow='auto';
+      const h=document.createElement('div');h.className='wa-section-heading';h.textContent='Conversas';body.append(h);
+      const archived=document.createElement('div');archived.className='wa-archived';archived.innerHTML='<span class="wa-archived-icon">▣</span><span>Arquivadas</span>';body.append(archived);
       const filtered=phoneContacts.filter(c=>(c.name||'Contato').toLowerCase().includes(searchInput.value.trim().toLowerCase()));
-      if(!filtered.length){const empty=document.createElement('div');empty.className='ig-empty';empty.textContent=phoneContacts.length?'Nenhum contato encontrado.':'Nenhum outro personagem disponível. Entre com outro personagem para testar as conversas.';body.append(empty)}
+      if(!filtered.length){const empty=document.createElement('div');empty.className='ig-empty';empty.textContent=phoneContacts.length?'Nenhum contato encontrado.':'Nenhuma conversa ainda. Adicione personagens para começar.';body.append(empty)}
       filtered.forEach(c=>{
         const row=document.createElement('div');row.className='wa-contact-row';
         const b=document.createElement('button');b.type='button';b.className='wa-contact';
-        const avatar=document.createElement('span');avatar.className='wa-avatar';avatar.textContent=(c.name||'P').trim().slice(0,1).toUpperCase();if(c.photo){const img=document.createElement('img');img.src=c.photo;img.alt='';img.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';img.onerror=()=>{};avatar.replaceChildren(img)}
-        const copy=document.createElement('span');copy.className='wa-contact-copy';
-        const name=document.createElement('div');name.className='wa-contact-name';name.textContent=c.name||'Contato';
-        const last=document.createElement('div');last.className='wa-contact-last';last.textContent=c.lastMessage||'Toque para conversar';
-        copy.append(name,last);b.append(avatar,copy);b.addEventListener('click',()=>openChat(c));
-        const profileBtn=document.createElement('button');profileBtn.type='button';profileBtn.className='wa-profile-open';profileBtn.textContent='ⓘ';profileBtn.addEventListener('click',()=>showPhoneProfile(c,false));
-        row.append(b,profileBtn);body.append(row);
+        const av=document.createElement('span');av.className='wa-avatar';av.textContent=(c.name||'P').trim().slice(0,1).toUpperCase();
+        if(c.photo){const img=document.createElement('img');img.src=c.photo;img.alt='';img.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';av.replaceChildren(img)}
+        const copy=document.createElement('span');copy.className='wa-contact-copy';const name=document.createElement('div');name.className='wa-contact-name';name.textContent=c.name||'Contato';const last=document.createElement('div');last.className='wa-contact-last';last.textContent=c.lastMessage||'Toque para conversar';copy.append(name,last);b.append(av,copy);b.addEventListener('click',()=>openChat(c));
+        const meta=document.createElement('span');meta.className='wa-contact-meta';const time=document.createElement('span');time.textContent=c.time||'09:41';meta.append(time);row.append(b,meta);body.append(row);
       });
     }
     function openChat(c){
-      phonePeer=c.id;currentContact=c;chatOpen=true;tabs.style.display='none';searchWrap.style.display='none';body.replaceChildren();body.style.display='flex';body.style.flexDirection='column';body.style.overflow='hidden';
+      phonePeer=c.id;chatOpen=true;searchWrap.style.display='none';tabs.style.display='none';body.replaceChildren();body.style.display='flex';body.style.flexDirection='column';body.style.overflow='hidden';
       const head=document.createElement('div');head.className='wa-chat-head';
-      const backChat=document.createElement('button');backChat.type='button';backChat.className='social-back';backChat.style.color='#fff';backChat.textContent='‹';backChat.addEventListener('click',()=>{activeTab=0;selectTab(0)});
-      const avatar=document.createElement('span');avatar.className='wa-avatar';avatar.style.background='#d9eee5';avatar.textContent=(c.name||'P').trim().slice(0,1).toUpperCase();if(c.photo){const img=document.createElement('img');img.src=c.photo;img.alt='';img.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';avatar.replaceChildren(img)}
+      const back=document.createElement('button');back.className='social-back';back.textContent='‹';back.addEventListener('click',()=>{tabs.style.display='grid';selectTab(0)});
+      const av=document.createElement('span');av.className='wa-avatar';av.textContent=(c.name||'P').slice(0,1).toUpperCase();
       const title=document.createElement('span');title.className='wa-chat-title';title.textContent=c.name||'Contato';
-      const more=document.createElement('button');more.type='button';more.className='social-back';more.style.color='#fff';more.textContent='ⓘ';more.addEventListener('click',()=>showPhoneProfile(c,false));
-      avatar.style.cursor='pointer';avatar.addEventListener('click',()=>showPhoneProfile(c,false));title.style.cursor='pointer';title.addEventListener('click',()=>showPhoneProfile(c,false));
-      head.append(backChat,avatar,title,more);
-      const messages=document.createElement('div');messages.className='social-scroll';messages.style.flex='1';messages.style.minHeight='0';messages.style.background='#e9e3d9';messages.style.padding='7px 6px';
+      const info=document.createElement('button');info.className='social-back';info.textContent='ⓘ';info.addEventListener('click',()=>showPhoneProfile(c,false));head.append(back,av,title,info);
+      const messages=document.createElement('div');messages.className='wa-chat-body social-scroll';
       const compose=document.createElement('div');compose.className='wa-compose';
+      const attach=document.createElement('button');attach.type='button';attach.className='wa-chat-tool';attach.textContent='＋';attach.addEventListener('click',()=>socialToast(root,'Anexos ainda não estão disponíveis.'));
       const input=document.createElement('input');input.className='wa-input';input.placeholder='Mensagem';input.maxLength=300;
       const send=document.createElement('button');send.type='button';send.className='wa-send';send.textContent='➤';
-      function draw(){
-        messages.replaceChildren();
-        if(!phoneMessages.length){const empty=document.createElement('div');empty.className='ig-empty';empty.textContent='Esta conversa está vazia. Envie uma mensagem!';messages.append(empty)}
-        phoneMessages.forEach(m=>{const bubble=document.createElement('div');bubble.className='wa-bubble '+(m.mine?'mine':'theirs');bubble.textContent=m.text||'';messages.append(bubble)});
-        messages.scrollTop=messages.scrollHeight;
-      }
-      function sendMessage(){
-        const value=input.value.trim();if(!value)return;
-        phoneEmit('volts:phoneWhatsappSend',JSON.stringify({recipient:String(phonePeer),message:value}));
-        phoneMessages.push({text:value,mine:true});draw();input.value='';
-      }
-      send.addEventListener('click',sendMessage);input.addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
-      compose.append(input,send);body.append(head,messages,compose);
-      window.voltsPhoneCurrentDraw=draw;window.voltsPhoneDrawMessages=draw;
-      phoneMessages=[];draw();phoneEmit('volts:phoneWhatsappHistory',JSON.stringify({recipient:String(phonePeer)}));
+      function draw(){messages.replaceChildren();if(!phoneMessages.length){const e=document.createElement('div');e.className='ig-empty';e.textContent='Esta conversa está vazia. Envie uma mensagem para começar.';messages.append(e)}
+        phoneMessages.forEach(m=>{const b=document.createElement('div');b.className='wa-bubble '+(m.mine?'mine':'theirs');b.textContent=m.text||'';messages.append(b)});messages.scrollTop=messages.scrollHeight}
+      function sendMessage(){const value=input.value.trim();if(!value)return;phoneEmit('volts:phoneWhatsappSend',JSON.stringify({recipient:String(phonePeer),message:value}));phoneMessages.push({text:value,mine:true});draw();input.value=''}
+      send.addEventListener('click',sendMessage);input.addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});compose.append(attach,input,send);body.append(head,messages,compose);
+      window.voltsPhoneCurrentDraw=draw;window.voltsPhoneDrawMessages=draw;phoneMessages=[];draw();phoneEmit('volts:phoneWhatsappHistory',JSON.stringify({recipient:String(phonePeer)}));
     }
     window.voltsPhoneDrawContacts=()=>{if(!chatOpen&&activeTab===0)showList()};
     window.voltsPhoneDrawMessages=()=>{if(chatOpen&&window.voltsPhoneCurrentDraw)window.voltsPhoneCurrentDraw()};
-    window.voltsPhoneCurrentDraw=null;
-    showList();phoneEmit('volts:phoneWhatsappOpen','');
+    window.voltsPhoneCurrentDraw=null;showList();phoneEmit('volts:phoneWhatsappOpen','');
   }
+
   function renderInstagram(){
-    home.style.display='none';page.classList.add('active','social-page');content.replaceChildren();
+    home.style.display='none';page.classList.add('active','social-page');page.classList.remove('utility-page','arcade-page');content.replaceChildren();
     const root=document.createElement('div');root.id='socialRoot';
+    let active='home';
     const top=document.createElement('div');top.className='social-top ig-top';
-    const back=document.createElement('button');back.type='button';back.className='social-back';back.textContent='‹';back.addEventListener('click',socialBackHome);
+    const create=document.createElement('button');create.type='button';create.className='ig-top-btn';create.textContent='＋';create.addEventListener('click',openCreate);
     const brand=document.createElement('span');brand.className='ig-brand';brand.textContent='Instagram';
-    const topIcons=document.createElement('span');topIcons.className='ig-top-icons';
-    const activity=document.createElement('button');activity.type='button';activity.className='ig-top-btn';activity.textContent='♡';activity.addEventListener('click',()=>socialToast(root,'Atividade • curtidas das publicações'));
-    const shareTop=document.createElement('button');shareTop.type='button';shareTop.className='ig-top-btn';shareTop.textContent='↗';shareTop.addEventListener('click',()=>socialToast(root,'Compartilhe as publicações do VOLTS RP!'));topIcons.append(activity,shareTop);top.append(back,brand,topIcons);
+    const icons=document.createElement('span');icons.className='ig-top-icons';
+    const activity=document.createElement('button');activity.className='ig-top-btn';activity.textContent='♡';activity.addEventListener('click',()=>socialToast(root,'Atividade das publicações do VOLTS RP.'));
+    const dmTop=document.createElement('button');dmTop.className='ig-top-btn';dmTop.textContent='➤';dmTop.addEventListener('click',()=>showSection('dm'));icons.append(activity,dmTop);top.append(create,brand,icons);
     const stories=document.createElement('div');stories.className='ig-stories';
-    [['Seu story','+'],['Los Santos','LS'],['Volts RP','V'],['Amigos','A'],['Cidade','C']].forEach(item=>{
+    [['Seu story','+'],['Los Santos','LS'],['Volts RP','V'],['Amigos','A'],['Cidade','C'],['Corrida','R']].forEach(item=>{
       const st=document.createElement('button');st.type='button';st.className='ig-story';st.style.border='0';st.style.background='transparent';st.style.padding='0';
-      const ring=document.createElement('div');ring.className='ig-ring';const inner=document.createElement('span');inner.textContent=item[1];ring.append(inner);const label=document.createElement('div');label.textContent=item[0];st.append(ring,label);
-      st.addEventListener('click',()=>showStory(item[0]));stories.append(st);
+      const ring=document.createElement('div');ring.className='ig-ring';const inner=document.createElement('span');inner.textContent=item[1];ring.append(inner);const label=document.createElement('div');label.textContent=item[0];st.append(ring,label);st.addEventListener('click',()=>showStory(item[0]));stories.append(st);
     });
-    const compose=document.createElement('div');compose.className='ig-composer';
-    const me=document.createElement('span');me.className='ig-me';me.textContent='EU';
-    const area=document.createElement('input');area.className='ig-caption';area.placeholder='Compartilhe algo...';area.maxLength=280;
-    const publish=document.createElement('button');publish.type='button';publish.className='ig-publish';publish.textContent='PUBLICAR';
-    publish.addEventListener('click',publishPost);area.addEventListener('keydown',e=>{if(e.key==='Enter')publishPost()});
-    compose.append(me,area,publish);
     const feed=document.createElement('div');feed.className='social-scroll';feed.style.flex='1';
     const bottom=document.createElement('div');bottom.className='ig-bottom';
-    const navItems=[['⌂','Início'],['⌕','Pesquisar'],['＋','Criar'],['♡','Atividade'],['◉','Perfil']];
-    navItems.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='ig-nav-btn';b.textContent=item[0];b.setAttribute('aria-label',item[1]);b.addEventListener('click',()=>{
-      if(i===0){searchInput.value='';drawFeed();feed.scrollTop=0}
-      if(i===1){searchBar.style.display=searchBar.style.display==='none'?'block':'none';searchInput.focus()}
-      if(i===2){area.focus();socialToast(root,'Escreva sua publicação e toque em PUBLICAR')}
-      if(i===3){socialToast(root,'Você está vendo as curtidas das publicações')}
-      if(i===4){showPhoneProfile({id:0,name:'Meu perfil'},true)}
-    });bottom.append(b)});
-    const searchBar=document.createElement('div');searchBar.className='wa-search';searchBar.style.display='none';searchBar.style.margin='5px 7px';
-    const searchInput=document.createElement('input');searchInput.placeholder='Pesquisar publicações...';searchInput.addEventListener('input',()=>drawFeed());searchBar.append(searchInput);
-    root.append(top,stories,compose,searchBar,feed,bottom);content.append(root);
-    function publishPost(){
-      const caption=area.value.trim();if(!caption){socialToast(root,'Digite algo antes de publicar.');area.focus();return}
-      phoneEmit('volts:phoneInstagramPost',JSON.stringify({caption}));area.value='';socialToast(root,'Publicação enviada!');
+    const navItems=[['⌂','Início','home'],['▣','Reels','reels'],['➤','Direct','dm'],['⌕','Explorar','explore'],['◉','Perfil','profile']];
+    const navButtons=[];
+    navItems.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='ig-nav-btn';b.textContent=item[0];b.setAttribute('aria-label',item[1]);b.addEventListener('click',()=>showSection(item[2]));bottom.append(b);navButtons.push(b)});
+    const searchBar=document.createElement('div');searchBar.className='wa-search';searchBar.style.display='none';searchBar.style.margin='7px 10px';
+    const searchInput=document.createElement('input');searchInput.placeholder='Pesquisar';searchInput.addEventListener('input',()=>drawFeed());searchBar.append(searchInput);
+    root.append(top,stories,searchBar,feed,bottom);content.append(root);
+    function showSection(section){
+      active=section;navButtons.forEach((b,i)=>b.classList.toggle('active',navItems[i][2]===section));
+      feed.replaceChildren();searchBar.style.display=section==='explore'?'flex':'none';
+      top.style.display=section==='reels'?'none':'flex';stories.style.display=section==='home'?'flex':'none';
+      if(section==='home'){drawFeed();return}
+      if(section==='reels'){
+        const reel=document.createElement('div');reel.className='ig-reel-screen';reel.innerHTML='<div style="font-size:34px">▶</div><div class="ig-reel-overlay"><b>VOLTS RP</b><br>Momentos da cidade • Reels</div><div class="ig-reel-rail"><span>♡<small>Curtir</small></span><span>◯<small>Comentar</small></span><span>➤<small>Enviar</small></span></div>';feed.append(reel);return;
+      }
+      if(section==='dm'){
+        const h=document.createElement('div');h.className='ig-screen-title';h.textContent='Mensagens';feed.append(h);
+        const search=document.createElement('input');search.placeholder='Pesquisar';search.style.cssText='margin:0 12px 10px;width:calc(100% - 24px);height:36px;border:0;border-radius:9px;background:#f3f3f3;padding:0 12px;font-size:12px';feed.append(search);
+        phoneContacts.forEach(c=>{const row=document.createElement('button');row.type='button';row.className='ig-dm-row';row.style.width='100%';row.style.textAlign='left';row.style.background='#fff';row.style.border='0';const av=document.createElement('span');av.className='ig-avatar';av.textContent=(c.name||'V').slice(0,1).toUpperCase();const info=document.createElement('span');info.style.flex='1';const name=document.createElement('strong');name.textContent=c.name||'Cidadão';const sub=document.createElement('small');sub.textContent='Conversa no VOLTS RP';info.append(name,sub);row.append(av,info);row.addEventListener('click',()=>socialToast(root,'Direct visual. A integração de mensagens do Instagram ainda não existe no servidor.'));feed.append(row)});return;
+      }
+      if(section==='explore'){
+        const h=document.createElement('div');h.className='ig-screen-title';h.textContent='Explorar';feed.append(h);
+        const grid=document.createElement('div');grid.className='ig-grid';
+        const posts=phonePosts.length?phonePosts:[{caption:'Los Santos'},{caption:'VOLTS RP'},{caption:'Vida na cidade'},{caption:'Roleplay'},{caption:'Comunidade'},{caption:'Momentos'}];
+        posts.forEach((p,i)=>{const tile=document.createElement('button');tile.type='button';tile.className='ig-grid-tile';tile.textContent=p.caption||'VOLTS RP';tile.style.background=['linear-gradient(135deg,#213b55,#a45b61)','linear-gradient(135deg,#4a315e,#c27b55)','linear-gradient(135deg,#203c34,#7da18b)'][i%3];tile.addEventListener('click',()=>showSection('home'));grid.append(tile)});feed.append(grid);return;
+      }
+      if(section==='profile'){
+        const h=document.createElement('div');h.className='ig-screen-title';h.textContent='Meu perfil';feed.append(h);
+        const head=document.createElement('div');head.className='ig-profile-head';const photo=document.createElement('div');photo.className='ig-profile-photo';photo.textContent='V';const stats=document.createElement('div');stats.className='ig-profile-stats';[['0','publicações'],['0','seguidores'],['0','seguindo']].forEach(v=>{const s=document.createElement('span');s.innerHTML='<b>'+v[0]+'</b>'+v[1];stats.append(s)});head.append(photo,stats);
+        const bio=document.createElement('div');bio.className='ig-profile-bio';bio.textContent='VOLTS RP • Sua história em Los Santos.';const actions=document.createElement('div');actions.className='ig-profile-actions';const edit=document.createElement('button');edit.textContent='Editar perfil';edit.addEventListener('click',()=>showPhoneProfile({id:0,name:'Meu perfil'},true));const share=document.createElement('button');share.textContent='Compartilhar perfil';share.addEventListener('click',()=>socialToast(root,'Perfil VOLTS RP'));actions.append(edit,share);feed.append(head,bio,actions);drawProfileGrid(feed);return;
+      }
+    }
+    function drawProfileGrid(target){const grid=document.createElement('div');grid.className='ig-grid';phonePosts.forEach(p=>{const tile=document.createElement('div');tile.className='ig-grid-tile';tile.textContent=p.caption||'VOLTS RP';grid.append(tile)});target.append(grid)}
+    function openCreate(){
+      const modal=document.createElement('div');modal.className='ig-modal';const card=document.createElement('div');card.className='ig-modal-card';const title=document.createElement('b');title.textContent='Nova publicação';const input=document.createElement('input');input.placeholder='Escreva uma legenda...';input.maxLength=280;const publish=document.createElement('button');publish.textContent='Compartilhar';const close=document.createElement('button');close.textContent='Cancelar';close.style.background='#777';publish.addEventListener('click',()=>{const caption=input.value.trim();if(!caption){input.focus();return}phoneEmit('volts:phoneInstagramPost',JSON.stringify({caption}));modal.remove();socialToast(root,'Publicação enviada!')});close.addEventListener('click',()=>modal.remove());card.append(title,input,publish,close);modal.append(card);root.append(modal);
     }
     function showStory(name){
-      const modal=document.createElement('div');modal.className='social-modal';
-      const card=document.createElement('div');card.className='social-modal-card';card.style.background='linear-gradient(145deg,#253b62,#9b4d75)';card.style.color='#fff';card.innerHTML='';
-      const title=document.createElement('div');title.style.cssText='font-size:13px;font-weight:800;margin-bottom:8px';title.textContent=name;
-      const msg=document.createElement('div');msg.textContent='Stories de Los Santos • VOLTS RP';
-      const close=document.createElement('button');close.type='button';close.textContent='Fechar';close.addEventListener('click',()=>modal.remove());
-      card.append(title,msg,close);modal.append(card);modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});root.append(modal);
+      const modal=document.createElement('div');modal.className='ig-modal';const card=document.createElement('div');card.className='ig-modal-card';card.style.cssText='background:linear-gradient(145deg,#253b62,#9b4d75);color:#fff;text-align:center;padding:30px 15px';const title=document.createElement('b');title.textContent=name;const msg=document.createElement('p');msg.textContent='Stories de Los Santos • VOLTS RP';const close=document.createElement('button');close.textContent='Fechar';close.addEventListener('click',()=>modal.remove());card.append(title,msg,close);modal.append(card);root.append(modal);
     }
-    window.voltsPhoneDrawFeed=function(profileOnly){
-      feed.replaceChildren();
-      const term=searchInput.value.trim().toLowerCase();
-      const shown=phonePosts.filter(post=>(!term||((post.author||'')+' '+(post.caption||'')).toLowerCase().includes(term)));
+    function drawFeed(){
+      feed.replaceChildren();const term=searchInput.value.trim().toLowerCase();const shown=phonePosts.filter(p=>(!term||((p.author||'')+' '+(p.caption||'')).toLowerCase().includes(term)));
       if(!shown.length){const empty=document.createElement('div');empty.className='ig-empty';empty.textContent=term?'Nenhuma publicação encontrada.':'Ainda não há publicações. Compartilhe o primeiro momento de Los Santos!';feed.append(empty);return}
       shown.forEach(post=>{
-        const card=document.createElement('article');card.className='ig-post';
-        const head=document.createElement('div');head.className='ig-post-head';
-        const avatar=document.createElement('span');avatar.className='ig-avatar';avatar.textContent=(post.author||'V').trim().slice(0,1).toUpperCase();
-        if(post.photo){const img=document.createElement('img');img.src=post.photo;img.alt='';img.style.cssText='width:19px;height:19px;border-radius:50%;object-fit:cover';img.onerror=()=>{};avatar.replaceChildren(img)}
-        const author=document.createElement('button');author.type='button';author.className='ig-profile-link';author.textContent=post.author||'Cidadão de Los Santos';
-        const openAuthor=()=>showPhoneProfile({id:post.authorId,name:post.author,phone:post.phone,bio:post.bio,photo:post.photo},false);
-        avatar.style.cursor='pointer';avatar.addEventListener('click',openAuthor);author.addEventListener('click',openAuthor);
-        const more=document.createElement('button');more.type='button';more.className='ig-action-btn ig-more';more.textContent='•••';more.addEventListener('click',()=>socialToast(root,'Publicação de '+(post.author||'Los Santos')));
-        head.append(avatar,author,more);
-        const art=document.createElement('div');art.className='ig-art';art.textContent=post.caption||'VOLTS ROLEPLAY';
-        const actions=document.createElement('div');actions.className='ig-actions';
-        const like=document.createElement('button');like.type='button';like.className='ig-like';like.textContent='♡';like.setAttribute('aria-label','Curtir publicação');like.addEventListener('click',()=>{
-          phoneEmit('volts:phoneInstagramLike',JSON.stringify({post:String(post.id)}));like.textContent='♥';like.style.color='#e1306c';likes.textContent=String(Number(post.likes||0)+1)+' curtidas';like.disabled=true;
-        });
-        const comment=document.createElement('button');comment.type='button';comment.className='ig-action-btn';comment.textContent='○';comment.addEventListener('click',()=>socialToast(root,'Comentários ainda não estão disponíveis.'));
-        const share=document.createElement('button');share.type='button';share.className='ig-action-btn';share.textContent='➤';share.addEventListener('click',()=>socialToast(root,'Publicação de '+(post.author||'Los Santos')+' • VOLTS RP'));
-        actions.append(like,comment,share);
-        const likes=document.createElement('div');likes.className='ig-likes';likes.textContent=String(post.likes||0)+' curtidas';
-        const caption=document.createElement('div');caption.className='ig-text';caption.textContent=(post.author||'')+'  '+(post.caption||'');
-        card.append(head,art,actions,likes,caption);feed.append(card);
+        const card=document.createElement('article');card.className='ig-post';const head=document.createElement('div');head.className='ig-post-head';
+        const avatar=document.createElement('span');avatar.className='ig-avatar';avatar.textContent=(post.author||'V').slice(0,1).toUpperCase();const author=document.createElement('span');author.className='ig-author';author.textContent=post.author||'Cidadão de Los Santos';const more=document.createElement('button');more.className='ig-action-btn ig-more';more.textContent='•••';head.append(avatar,author,more);
+        const media=document.createElement('div');media.className='ig-art';const captionArt=document.createElement('span');captionArt.className='ig-art-caption';captionArt.textContent=post.caption||'VOLTS ROLEPLAY';if(post.image||post.media){const img=document.createElement('img');img.src=post.image||post.media;img.alt='Publicação';media.append(img)}media.append(captionArt);
+        const actions=document.createElement('div');actions.className='ig-actions';const like=document.createElement('button');like.className='ig-like';like.textContent='♡';const comment=document.createElement('button');comment.className='ig-action-btn';comment.textContent='◯';const share=document.createElement('button');share.className='ig-action-btn';share.textContent='➤';const save=document.createElement('button');save.className='ig-action-btn ig-save';save.textContent='▱';like.addEventListener('click',()=>{phoneEmit('volts:phoneInstagramLike',JSON.stringify({post:String(post.id)}));like.textContent='♥';like.style.color='#e1306c';like.disabled=true;likes.textContent=String(Number(post.likes||0)+1)+' curtidas'});comment.addEventListener('click',()=>socialToast(root,'Comentários ainda não estão disponíveis.'));share.addEventListener('click',()=>socialToast(root,'Compartilhamento VOLTS RP'));save.addEventListener('click',()=>socialToast(root,'Publicação salva neste aparelho (visual).'));actions.append(like,comment,share,save);
+        const likes=document.createElement('div');likes.className='ig-likes';likes.textContent=String(post.likes||0)+' curtidas';const textCaption=document.createElement('div');textCaption.className='ig-text';textCaption.textContent=(post.author||'')+'  '+(post.caption||'');card.append(head,media,actions,likes,textCaption);feed.append(card);
       });
-    };
-    window.voltsPhoneDrawFeed();phoneEmit('volts:phoneInstagramOpen','');
+    }
+    window.voltsPhoneDrawFeed=()=>{if(active==='home'||active==='explore'||active==='profile')drawFeed()};
+    showSection('home');phoneEmit('volts:phoneInstagramOpen','');
   }
+
   if(window.cef&&typeof window.cef.on==='function'){
     window.cef.on('volts:phoneWhatsappContacts',data=>{try{phoneContacts=JSON.parse(data||'[]')}catch(e){phoneContacts=[]}if(window.voltsPhoneDrawContacts)window.voltsPhoneDrawContacts()});
     window.cef.on('volts:phoneWhatsappDirectory',data=>{try{phoneDirectory=JSON.parse(data||'[]')}catch(e){phoneDirectory=[]}if(window.voltsPhoneDirectoryRender)window.voltsPhoneDirectoryRender()});
