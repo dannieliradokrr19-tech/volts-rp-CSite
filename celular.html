@@ -742,7 +742,7 @@ body{display:block;padding:0;background:transparent}
 
   // Ícones reais do conjunto iOS 26 Liquid Glass: imagens PNG, não desenhos SVG feitos no projeto.
   // Apps próprios VOLTS mantêm fallback neutro; apps Apple e marcas usam seus ícones reconhecíveis.
-  const IOS_ICON_BASE='https://raw.githubusercontent.com/SysAdminDoc/iOSIconPack/master/app/src/main/res/drawable-xxxhdpi/';
+  const IOS_ICON_BASE='assets/ios-icons/';
   const PHONE_ICON_FILES={
     settings:'ios26_lg_settings.png',
     appstore:'ios18_appstore.png',
@@ -765,7 +765,7 @@ body{display:block;padding:0;background:transparent}
   function phoneIconSvg(id){
     const file=PHONE_ICON_FILES[id];
     if(file){
-      const src=IOS_ICON_BASE+file+'?volts-ios-icons=3';
+      const src=IOS_ICON_BASE+file+'?volts-ios-icons=4';
       return '<img src="'+src+'" alt="" draggable="false" loading="eager" decoding="async">';
     }
     const initials={darkchat:'DC',trash:'×',news:'VN',voice:'REC',yellowpages:'YP',radio:'VR',corridas:'VC',gps:'GPS',voltsflight:'VF',tigrematch:'TM'};
