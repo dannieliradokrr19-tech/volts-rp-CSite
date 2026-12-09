@@ -408,7 +408,38 @@ body{display:block;padding:0;background:transparent}
     root.append(stats,grid,status,reset);draw();
   }
 
+  let phoneContacts=[], phoneMessages=[], phonePeer=0, phonePosts=[];
+  function phoneEmit(event,data){if(window.cef&&typeof window.cef.emit==='function')window.cef.emit(event,data||'');}
+  function phoneButton(label,fn){const b=document.createElement('button');b.className='setting-action';b.textContent=label;b.addEventListener('click',fn);return b;}
+  function renderWhatsApp(){
+    home.style.display='none';page.classList.add('active');content.replaceChildren();
+    const top=document.createElement('div');top.className='page-top';const back=document.createElement('button');back.className='back';back.textContent='‹ Início';back.addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex'});const brand=document.createElement('b');brand.textContent='WhatsApp';brand.style.cssText='font-size:12px;color:#168b55';top.append(back,brand);
+    const status=document.createElement('p');status.className='page-sub';status.textContent='Conversas entre cidadãos do VOLTS RP';
+    const list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:5px;margin-bottom:9px;max-height:65px;overflow:auto';
+    const chat=document.createElement('div');chat.style.cssText='height:105px;overflow:auto;background:#e8eee9;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px';
+    const form=document.createElement('div');form.style.cssText='display:flex;gap:4px;margin-top:7px';const input=document.createElement('input');input.placeholder='Mensagem...';input.maxLength=300;input.style.cssText='min-width:0;flex:1;border:1px solid #dce2eb;border-radius:8px;padding:7px;font-size:9px;color:#202a3b;background:white';
+    const send=phoneButton('➤',()=>{const text=input.value.trim();if(!text||!phonePeer)return;phoneEmit('volts:phoneWhatsappSend',JSON.stringify({recipient:String(phonePeer),message:text}));input.value=''});send.style.cssText='margin:0;padding:6px 10px';form.append(input,send);content.append(top,status,list,chat,form);
+    function drawContacts(){list.replaceChildren();if(!phoneContacts.length){const e=document.createElement('small');e.textContent='Nenhum outro personagem encontrado.';e.style.color='#7d8798';list.append(e)}phoneContacts.forEach(c=>{const b=document.createElement('button');b.textContent='●  '+c.name;b.style.cssText='border:0;border-radius:8px;padding:7px;text-align:left;background:'+(phonePeer===c.id?'#d9f4e4':'#fff')+';color:#263247;font-size:9px;font-weight:700';b.addEventListener('click',()=>{phonePeer=c.id;drawContacts();phoneEmit('volts:phoneWhatsappHistory',JSON.stringify({recipient:String(c.id)}));chat.replaceChildren();const wait=document.createElement('small');wait.textContent='Carregando conversa...';chat.append(wait)});list.append(b)})}
+    function drawMessages(){chat.replaceChildren();if(!phoneMessages.length){const e=document.createElement('small');e.textContent='Ainda não há mensagens nesta conversa.';e.style.cssText='color:#738078;text-align:center';chat.append(e)}phoneMessages.forEach(m=>{const bubble=document.createElement('div');bubble.textContent=m.text;bubble.style.cssText='max-width:85%;align-self:'+(m.mine?'flex-end':'flex-start')+';padding:6px 8px;border-radius:9px;background:'+(m.mine?'#c9f3d5':'white')+';font-size:9px;color:#263247;overflow-wrap:anywhere';chat.append(bubble)})}
+    window.voltsPhoneDrawContacts=drawContacts;window.voltsPhoneDrawMessages=drawMessages;drawContacts();phoneEmit('volts:phoneWhatsappOpen','');
+  }
+  function renderInstagram(){
+    home.style.display='none';page.classList.add('active');content.replaceChildren();
+    const top=document.createElement('div');top.className='page-top';const back=document.createElement('button');back.className='back';back.textContent='‹ Início';back.addEventListener('click',()=>{page.classList.remove('active');home.style.display='flex'});const brand=document.createElement('b');brand.textContent='Instagram';brand.style.cssText='font-size:12px;color:#c13584';top.append(back,brand);
+    const sub=document.createElement('p');sub.className='page-sub';sub.textContent='Compartilhe momentos com Los Santos.';
+    const composer=document.createElement('div');composer.className='info-card';const area=document.createElement('textarea');area.maxLength=280;area.placeholder='No que você está pensando?';area.style.cssText='width:100%;height:48px;border:1px solid #e0e5ed;border-radius:8px;padding:7px;font-size:9px;color:#202a3b;background:#fff;resize:none';const publish=phoneButton('PUBLICAR',()=>{const caption=area.value.trim();if(!caption)return;phoneEmit('volts:phoneInstagramPost',JSON.stringify({caption}));area.value=''});publish.style.cssText='margin:6px 0 0;padding:7px 10px';composer.append(area,publish);
+    const feed=document.createElement('div');feed.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:8px';content.append(top,sub,composer,feed);
+    window.voltsPhoneDrawFeed=function(){feed.replaceChildren();if(!phonePosts.length){const empty=document.createElement('div');empty.className='placeholder';empty.textContent='Ainda não há publicações. Seja o primeiro a postar!';feed.append(empty)}phonePosts.forEach(post=>{const card=document.createElement('div');card.className='info-card';const author=document.createElement('strong');author.textContent='◎  '+post.author;const caption=document.createElement('p');caption.textContent=post.caption;caption.style.cssText='font-size:9px;color:#354158;margin:6px 0;overflow-wrap:anywhere';const like=phoneButton('♥  '+post.likes+' curtidas',()=>phoneEmit('volts:phoneInstagramLike',JSON.stringify({post:String(post.id)})));like.style.cssText='margin:0;padding:6px 9px;background:#fce8f1;color:#c13584';card.append(author,caption,like);feed.append(card)})};window.voltsPhoneDrawFeed();phoneEmit('volts:phoneInstagramOpen','');
+  }
+  if(window.cef&&typeof window.cef.on==='function'){
+    window.cef.on('volts:phoneWhatsappContacts',data=>{try{phoneContacts=JSON.parse(data||'[]')}catch(e){phoneContacts=[]}if(window.voltsPhoneDrawContacts)window.voltsPhoneDrawContacts()});
+    window.cef.on('volts:phoneWhatsappHistory',data=>{try{phoneMessages=JSON.parse(data||'[]')}catch(e){phoneMessages=[]}if(window.voltsPhoneDrawMessages)window.voltsPhoneDrawMessages()});
+    window.cef.on('volts:phoneInstagramFeed',data=>{try{phonePosts=JSON.parse(data||'[]')}catch(e){phonePosts=[]}if(window.voltsPhoneDrawFeed)window.voltsPhoneDrawFeed()});
+  }
+
   function openApp(name){
+    if(name==='whatsapp'){renderWhatsApp();return}
+    if(name==='instagram'){renderInstagram();return}
     if(name==='appstore'){home.style.display='none';page.classList.add('active');renderStore();return}
     if(name==='ajustes'){home.style.display='none';page.classList.add('active');settingsHome();return}
     if(name==='voltsflight'){renderFlight();return}
