@@ -43,15 +43,18 @@ html, body {
   text-shadow: 0 2px 5px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.55);
 }
 #roleplay {
+  display: block;
   font-size: clamp(8px, 1.05vw, 10px);
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: .28em;
   padding-left: .28em;
+  font-weight: 800;
+  color: #1684ff;
   background: linear-gradient(90deg, #f4f7ff 0%, #dce8ff 58%, #55aaff 82%, #1684ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  text-shadow: 0 1px 4px rgba(0,0,0,.9);
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
 }
 @keyframes logo-in {
   from { opacity: 0; transform: translate(-50%, -4px); }
