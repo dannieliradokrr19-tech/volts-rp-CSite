@@ -7,7 +7,7 @@
 <title>VOLTS ROLEPLAY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; }
 html, body {
@@ -20,47 +20,47 @@ html, body {
 }
 #server-name {
   position: fixed;
-  top: 4.1vh;
+  top: 3.6vh;
   left: 50%;
-  transform: translateX(-50%) skewX(-7deg);
-  width: max-content;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   max-width: 94vw;
-  color: #fff;
-  font-family: 'Oxanium', 'Arial Black', Impact, sans-serif;
-  font-size: clamp(13px, 1.9vw, 17px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: .105em;
   white-space: nowrap;
   text-align: center;
-  text-shadow:
-    0 1px 0 rgba(0,0,0,.95),
-    0 2px 5px rgba(0,0,0,.9),
-    0 0 9px rgba(255,255,255,.16);
+  font-family: 'Oxanium', 'Arial Black', Impact, sans-serif;
+  font-style: italic;
+  font-weight: 900;
   animation: logo-in .45s ease-out both;
 }
-#server-name::before,
-#server-name::after {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: .72em;
-  margin: 0 7px 0 2px;
-  vertical-align: -1px;
-  background: #fff;
-  opacity: .9;
-  clip-path: polygon(45% 0,100% 0,55% 100%,0 100%);
+#volts {
+  color: #fff;
+  font-size: clamp(15px, 2.15vw, 19px);
+  line-height: .95;
+  letter-spacing: .09em;
+  text-shadow: 0 2px 5px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.55);
 }
-#server-name::after {
-  margin: 0 2px 0 7px;
-  transform: scaleX(-1);
+#roleplay {
+  font-size: clamp(8px, 1.05vw, 10px);
+  line-height: 1;
+  letter-spacing: .28em;
+  padding-left: .28em;
+  background: linear-gradient(90deg, #f4f7ff 0%, #dce8ff 58%, #55aaff 82%, #1684ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 4px rgba(0,0,0,.9);
 }
 @keyframes logo-in {
-  from { opacity: 0; transform: translate(-50%, -4px) skewX(-7deg); }
-  to { opacity: 1; transform: translate(-50%, 0) skewX(-7deg); }
+  from { opacity: 0; transform: translate(-50%, -4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
 @media (orientation: portrait) {
-  #server-name { top: 1.5vh; font-size: clamp(12px, 3.6vw, 15px); }
+  #server-name { top: 1.5vh; }
+  #volts { font-size: clamp(14px, 3.8vw, 17px); }
+  #roleplay { font-size: clamp(7px, 2vw, 9px); }
 }
 @media (prefers-reduced-motion: reduce) {
   #server-name { animation: none; }
@@ -68,6 +68,9 @@ html, body {
 </style>
 </head>
 <body>
-  <div id="server-name" role="img" aria-label="VOLTS">VOLTS</div>
+  <div id="server-name" role="img" aria-label="VOLTS ROLEPLAY">
+    <div id="volts">VOLTS</div>
+    <div id="roleplay">ROLEPLAY</div>
+  </div>
 </body>
 </html>
