@@ -166,6 +166,35 @@ body.search-mode .slots{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  #inventory{height:84vh!important;max-height:84vh!important}
  .slots{grid-auto-rows:clamp(44px,7vh,58px)!important}
 }
+
+/* VOLTS RP — mochila maior e slots realmente mais altos */
+#inventory{
+ width:94vw!important;
+ height:91vh!important;
+ max-height:91vh!important;
+ grid-template-rows:auto minmax(0,1fr) 32px!important;
+ gap:8px!important;
+}
+.top{min-height:50px!important}
+.panels{min-height:0!important}
+.panel{min-height:0!important;padding:8px!important}
+.slots{
+ grid-auto-rows:clamp(60px,8.8vh,76px)!important;
+ gap:5px!important;
+}
+.slot{aspect-ratio:auto!important;min-height:60px!important}
+.item-emoji{font-size:clamp(23px,2.8vw,32px)!important}
+.item-icon{max-height:62%!important}
+.item-name{font-size:9px!important;bottom:4px!important}
+.quantity{font-size:10px!important}
+.weight{font-size:11px!important;margin-top:6px!important}
+.footer{height:32px!important;min-height:32px!important;max-height:32px!important}
+#closeInventory{padding:6px 11px!important;font-size:10px!important}
+@media(max-height:750px){
+ #inventory{height:89vh!important;max-height:89vh!important}
+ .slots{grid-auto-rows:clamp(56px,8.2vh,68px)!important}
+ .slot{min-height:56px!important}
+}
 </style>
 </head>
 <body>
