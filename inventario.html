@@ -133,6 +133,39 @@ body.search-mode .slots{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  .slots{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:clamp(28px,4.8vh,38px)!important}
  body.search-mode .slots{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+
+/* AJUSTE FINAL: tamanho intermediário e ocultação correta do painel secundário */
+#inventory{
+ width:92vw!important;
+ height:86vh!important;
+ max-height:86vh!important;
+ grid-template-rows:auto minmax(0,1fr) 30px!important;
+ gap:7px!important;
+}
+.top{min-height:48px!important}
+.logo,.player-photo{width:44px!important;height:44px!important}
+.name{font-size:14px!important}
+.sub{font-size:10px!important}
+.coins{padding:7px 14px!important;font-size:12px!important}
+.panels{gap:8px!important}
+.panel{padding:7px!important}
+.panel[hidden]{display:none!important}
+.slots{
+ grid-auto-rows:clamp(46px,7.2vh,62px)!important;
+ gap:4px!important;
+}
+.slot{border-radius:8px!important}
+.item-emoji{font-size:clamp(20px,2.4vw,28px)!important}
+.item-name{font-size:8px!important;bottom:3px!important}
+.quantity{font-size:9px!important}
+.weight{font-size:10px!important;margin-top:5px!important}
+.weight-track{height:4px!important}
+.footer{height:30px!important;min-height:30px!important;max-height:30px!important;font-size:9px!important}
+#closeInventory{padding:5px 9px!important;font-size:10px!important}
+@media(max-height:750px){
+ #inventory{height:84vh!important;max-height:84vh!important}
+ .slots{grid-auto-rows:clamp(44px,7vh,58px)!important}
+}
 </style>
 </head>
 <body>
