@@ -550,11 +550,11 @@ function showSection(id, button) {
 }
 
 function closeStore() {
+    // O app disponibiliza window.cef.emit; o servidor recebe volts:close
+    // e envia o RPC nativo que fecha o navegador CEF.
     try {
-        if (window.AndroidStoreBridge &&
-            typeof window.AndroidStoreBridge.close === 'function') {
-            window.AndroidStoreBridge.close();
-            return;
+        if (window.cef && typeof window.cef.emit === 'function') {
+            window.cef.emit('volts:close', {});
         }
     } catch (e) {
         console.error('Erro ao fechar loja:', e);
@@ -572,7 +572,7 @@ function comingSoon() {
     }, 2400);
 }
 
-window.addEventListener('volts:storeShow', function() {
+window.addEventListener('volts:storeOpen', function() {
     window.scrollTo(0, 0);
 });
 </script>
