@@ -46,6 +46,36 @@ body.search-mode .slots{grid-template-columns:repeat(5,minmax(0,1fr))}
 kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#ffffff14;font:inherit}
 #notice{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(12,10,20,.88);font-size:11px;display:none}
 @media(max-width:700px){body{padding:1vh 2vw}#inventory{width:98vw;height:96vh;max-height:96vh;gap:5px}.top{grid-template-columns:1fr auto;gap:7px}.coins{grid-column:1/-1;grid-row:2;font-size:11px;padding:6px}.server{display:flex;min-width:0;gap:6px}.logo{width:42px;height:42px}.player-photo{width:42px;height:42px}.name{font-size:12px}.sub{font-size:9px}.panel{padding:8px}.panels{gap:8px}body.search-mode .panels{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}body.search-mode .slots{grid-template-columns:repeat(4,minmax(0,1fr))}.slot{aspect-ratio:1.45}.item-name{font-size:7px}.quantity{font-size:9px}.section-title{font-size:9px}.capacity-label{font-size:8px}.weight{font-size:9px;gap:5px}.footer{font-size:9px;flex-shrink:0}}
+
+/* VOLTS RP — compactação forçada para viewport horizontal do jogo */
+body{padding:0!important;align-items:center!important;justify-content:center!important}
+#inventory{width:88vw!important;height:76vh!important;max-height:76vh!important;gap:4px!important;overflow:hidden!important}
+.top{gap:8px!important;min-height:42px!important;flex:0 0 auto!important}
+.logo,.player-photo{width:38px!important;height:38px!important}
+.name{font-size:12px!important}.sub{font-size:9px!important}
+.coins{padding:5px 10px!important;font-size:10px!important}
+.panels{gap:8px!important;min-height:0!important;overflow:hidden!important}
+.panel{padding:5px!important;min-height:0!important;overflow:hidden!important}
+.panel-head{margin-bottom:4px!important}
+.section-title{font-size:9px!important;letter-spacing:1px!important}
+.capacity-label{font-size:8px!important}
+.slots{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:3px!important}
+body.search-mode .slots{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.slot{aspect-ratio:2.2!important;min-height:0!important;border-radius:6px!important}
+.item-emoji{font-size:18px!important}
+.item-name{font-size:7px!important;bottom:2px!important}
+.quantity{font-size:8px!important;right:3px!important;bottom:2px!important}
+.slot.has-name .quantity{bottom:11px!important}
+.weight{margin-top:3px!important;font-size:8px!important;gap:5px!important}
+.weight-track{height:3px!important}
+.footer{min-height:24px!important;font-size:8px!important;flex:0 0 24px!important}
+#closeInventory{padding:3px 7px!important;font-size:9px!important}
+@media(max-height:750px){
+ #inventory{height:72vh!important;max-height:72vh!important;width:88vw!important}
+ .slot{aspect-ratio:2.5!important}
+ .top{min-height:36px!important}
+ .logo,.player-photo{width:32px!important;height:32px!important}
+}
 </style>
 </head>
 <body>
