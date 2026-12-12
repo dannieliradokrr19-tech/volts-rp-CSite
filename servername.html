@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="transparent">
-<title>VOLTS ROLEPLAY — Identidade</title>
+<title>VOLTS ROLEPLAY</title>
 <style>
-:root { color-scheme: dark; }
+:root {
+  color-scheme: dark;
+  --accent: #e32636;
+  --accent-light: #ff5968;
+}
 * { box-sizing: border-box; }
 html, body {
   width: 100%;
@@ -23,42 +27,109 @@ html, body {
 }
 #server-name {
   position: fixed;
-  top: 2.2vh;
+  top: 2.15vh;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: max-content;
-  max-width: 96vw;
-  color: rgba(255,255,255,.97);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(13px, 2.2vw, 19px);
-  line-height: 1.2;
-  font-weight: 900;
-  letter-spacing: clamp(.08em, .22vw, .19em);
-  text-align: center;
-  white-space: nowrap;
-  text-shadow: 0 2px 5px rgba(0,0,0,.95), 0 0 13px rgba(0,0,0,.55);
-  opacity: 1;
+  max-width: 94vw;
+  padding: 8px 17px 8px 9px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 9px;
+  background:
+    linear-gradient(115deg, rgba(24,25,31,.88), rgba(9,10,14,.76));
+  box-shadow:
+    0 8px 26px rgba(0,0,0,.34),
+    0 1px 0 rgba(255,255,255,.07) inset,
+    0 0 22px rgba(0,0,0,.16);
+  -webkit-backdrop-filter: blur(13px) saturate(125%);
+  backdrop-filter: blur(13px) saturate(125%);
+  animation: brand-enter .55s cubic-bezier(.2,.8,.2,1) both;
 }
-#server-name::after {
+#brand-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 31px;
+  height: 31px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 6px;
+  background: linear-gradient(145deg, #f13a4a, #9f1425);
+  color: #fff;
+  font: 900 italic 21px/1 Arial, Helvetica, sans-serif;
+  text-shadow: 0 1px 4px rgba(0,0,0,.3);
+  box-shadow: 0 2px 11px rgba(227,38,54,.3), 0 1px 0 rgba(255,255,255,.18) inset;
+}
+#brand-mark::after {
   content: "";
-  display: block;
-  width: 34%;
-  height: 2px;
-  margin: .55vh auto 0;
+  position: absolute;
+  right: -9px;
+  bottom: -12px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(255,255,255,.22);
+  transform: rotate(45deg);
+}
+#brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+#brand-title {
+  color: #fff;
+  font: 900 clamp(14px, 2.05vw, 18px)/.95 Arial, Helvetica, sans-serif;
+  letter-spacing: .15em;
+  white-space: nowrap;
+  text-shadow: 0 2px 7px rgba(0,0,0,.65);
+}
+#brand-subtitle {
+  color: rgba(255,255,255,.66);
+  font: 700 8px/1.1 Arial, Helvetica, sans-serif;
+  letter-spacing: .31em;
+  white-space: nowrap;
+}
+#brand-accent {
+  align-self: stretch;
+  width: 2px;
+  margin: 2px 0 2px 1px;
   border-radius: 2px;
-  background: #e32636;
-  box-shadow: 0 0 8px rgba(227,38,54,.65);
+  background: linear-gradient(180deg, transparent, var(--accent-light) 22%, var(--accent) 78%, transparent);
+  box-shadow: 0 0 8px rgba(227,38,54,.42);
+}
+@keyframes brand-enter {
+  from { opacity: 0; transform: translate(-50%, -7px) scale(.97); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 @media (orientation: portrait) {
   #server-name {
-    top: 1.5vh;
-    font-size: clamp(12px, 3.5vw, 17px);
-    letter-spacing: .12em;
+    top: 1.4vh;
+    gap: 8px;
+    padding: 7px 13px 7px 8px;
+    border-radius: 8px;
   }
+  #brand-mark { width: 28px; height: 28px; font-size: 19px; }
+  #brand-title { font-size: clamp(13px, 3.8vw, 16px); }
+  #brand-subtitle { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #server-name { animation: none; }
 }
 </style>
 </head>
 <body>
-  <div id="server-name" aria-label="VOLTS ROLEPLAY">VOLTS ROLEPLAY</div>
+  <div id="server-name" role="img" aria-label="VOLTS ROLEPLAY">
+    <div id="brand-mark" aria-hidden="true">V</div>
+    <div id="brand-copy">
+      <div id="brand-title">VOLTS</div>
+      <div id="brand-subtitle">ROLEPLAY</div>
+    </div>
+    <div id="brand-accent" aria-hidden="true"></div>
+  </div>
 </body>
 </html>
