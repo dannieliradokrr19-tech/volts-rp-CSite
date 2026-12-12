@@ -8,8 +8,8 @@
 <style>
 :root{--violet:#bd4cff;--pink:#f044c8;--glass:rgba(14,15,27,.48);--line:rgba(220,205,255,.22);--muted:#a8a5b8;--white:#f8f6ff}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
-body{display:flex;align-items:center;justify-content:center;padding:3.2vh 3vw}
-#inventory{width:min(1160px,96vw);max-height:94vh;display:flex;flex-direction:column;gap:14px;animation:show .22s ease}
+body{display:flex;align-items:center;justify-content:center;padding:1vh 2vw}
+#inventory{width:min(1040px,94vw);max-height:88vh;display:flex;flex-direction:column;gap:8px;animation:show .22s ease}
 @keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .identity,.server{display:flex;align-items:center;gap:12px;min-width:0}
@@ -23,13 +23,13 @@ body{display:flex;align-items:center;justify-content:center;padding:3.2vh 3vw}
 .section-title{font-size:12px;letter-spacing:1.5px;font-weight:900;color:#f5dfff;margin:0 0 9px;text-transform:uppercase}
 .panels{display:grid;grid-template-columns:1fr;gap:18px;min-height:0}
 body.search-mode .panels{grid-template-columns:1fr 1fr}
-.panel{min-width:0;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0002}
+.panel{min-width:0;padding:9px;border:1px solid var(--line);border-radius:13px;background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0002}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .panel-head .section-title{margin:0}
 .capacity-label{font-size:10px;color:#e4d9f1;white-space:nowrap}
-.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 body.search-mode .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
-.slot{position:relative;aspect-ratio:1.08;min-width:0;border:1px solid rgba(220,205,255,.19);border-radius:9px;background:rgba(255,255,255,.045);display:flex;align-items:center;justify-content:center;cursor:default;transition:.13s}
+.slot{position:relative;aspect-ratio:1.28;min-width:0;border:1px solid rgba(220,205,255,.19);border-radius:9px;background:rgba(255,255,255,.045);display:flex;align-items:center;justify-content:center;cursor:default;transition:.13s}
 .slot.filled{cursor:grab;background:rgba(255,255,255,.075)}
 .slot:active{border-color:var(--pink);background:#bd4cff26}
 .slot.drag-over{border-color:#f18aff;background:#bd4cff35}
@@ -38,10 +38,10 @@ body.search-mode .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
 .item-name{position:absolute;left:4px;right:4px;bottom:4px;font-size:8px;color:#e7e1ef;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quantity{position:absolute;right:5px;bottom:5px;font-size:10px;font-weight:900;text-shadow:0 1px 4px #000}
 .slot.has-name .quantity{bottom:15px}
-.weight{display:flex;align-items:center;gap:10px;margin-top:11px;font-size:11px;font-weight:800}
+.weight{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:800}
 .weight-track{height:5px;flex:1;background:rgba(255,255,255,.16);border-radius:10px;overflow:hidden}
 .weight-fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--pink));border-radius:10px;transition:width .2s}
-.footer{display:flex;align-items:center;justify-content:space-between;color:#eee8f7;font-size:10px}
+.footer{position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;color:#eee8f7;font-size:10px;min-height:34px;pointer-events:auto}#closeInventory{position:relative;z-index:51;pointer-events:auto;cursor:pointer;border:1px solid rgba(240,68,200,.55);border-radius:7px;padding:6px 10px;background:rgba(20,12,30,.88);color:#fff;font:inherit;font-weight:900}
 .hint{color:#c4bbd2}
 kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#ffffff14;font:inherit}
 #notice{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(12,10,20,.88);font-size:11px;display:none}
@@ -57,7 +57,7 @@ kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#fff
    <div style="min-width:0"><div class="name" id="playerName">Carregando jogador...</div><div class="sub">ID: <span id="playerId">--</span></div></div>
   </div>
   <div class="coins">◆ DIAMANTES <strong id="coins">0</strong></div>
-  <div class="server"><div><div class="name">VOLTS ROLEPLAY</div><div class="sub" id="serverStatus">INVENTÁRIO</div></div><div class="logo">VOLTS<br>RP</div></div>
+  <div class="server" id="otherIdentity"><img id="otherPhoto" class="player-photo" alt="Foto do jogador revistado"><div style="min-width:0"><div class="name" id="otherPlayerName">Jogador revistado</div><div class="sub">ID: <span id="otherPlayerId">--</span></div></div></div>
  </header>
  <section class="panels">
   <article class="panel">
@@ -71,7 +71,7 @@ kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#fff
    <div class="weight"><span>⚖</span><span id="otherWeightText">0.0 / 40.0 KG</span><div class="weight-track"><div class="weight-fill" id="otherWeightFill"></div></div></div>
   </article>
  </section>
- <footer class="footer"><span class="hint" id="modeHint">Arraste um item para organizar sua mochila.</span><span>FECHAR <kbd>ESC</kbd></span></footer>
+ <footer class="footer"><span class="hint" id="modeHint">Arraste um item para organizar sua mochila.</span><button type="button" id="closeInventory" aria-label="Fechar inventário">FECHAR&nbsp; <kbd>ESC</kbd></button></footer>
 </main>
 <div id="notice"></div>
 <script>
@@ -79,7 +79,7 @@ kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#fff
  const params=new URLSearchParams(location.search);
  const searchMode=params.get('mode')==='search';
  if(searchMode) document.body.classList.add('search-mode');
- const state={player:{name:'Jogador',id:0,photo:'',coins:0},own:{items:[],weight:0,maxWeight:40},other:{name:'Jogador revistado',id:0,items:[],weight:0,maxWeight:40}};
+ const state={player:{name:'Jogador',id:0,photo:'',coins:0},own:{items:[],weight:0,maxWeight:40},other:{name:'Jogador revistado',id:0,photo:'',items:[],weight:0,maxWeight:40}};
  const $=id=>document.getElementById(id);
  function emit(name,data){
   try{if(window.cef&&typeof window.cef.emit==='function'){window.cef.emit(name,JSON.stringify(data||{}));return true;}}catch(e){}
@@ -116,10 +116,10 @@ kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#fff
  function render(){
   $('playerName').textContent=state.player.name||'Jogador';$('playerId').textContent=state.player.id??'--';$('coins').textContent=safeNumber(state.player.coins,0).toLocaleString('pt-BR');
   if(state.player.photo){$('photo').src=state.player.photo;$('photo').style.display='block';$('brand').style.display='none';}
-  $('ownTitle').textContent='MOCHILA • '+(state.player.name||'VOCÊ');
+  $('ownTitle').textContent='MOCHILA • '+(state.player.name||'VOCÊ');$('otherIdentity').style.display=searchMode?'flex':'none';
   renderSlots('ownSlots',state.own.items);renderWeight('own');
   $('otherPanel').hidden=!searchMode;
-  if(searchMode){$('otherTitle').textContent='MOCHILA • '+(state.other.name||'JOGADOR REVISTADO')+'  ID: '+(state.other.id||'--');renderSlots('otherSlots',state.other.items);renderWeight('other');$('modeHint').textContent='Arraste itens entre as mochilas para solicitar a transferência.';}
+  if(searchMode){$('otherPlayerName').textContent=state.other.name||'JOGADOR REVISTADO';$('otherPlayerId').textContent=state.other.id??'--';if(state.other.photo){$('otherPhoto').src=state.other.photo;$('otherPhoto').style.display='block';}else{$('otherPhoto').removeAttribute('src');$('otherPhoto').style.display='none';}$('otherTitle').textContent='MOCHILA • '+(state.other.name||'JOGADOR REVISTADO');renderSlots('otherSlots',state.other.items);renderWeight('other');$('modeHint').textContent='Arraste itens entre as mochilas para solicitar a transferência.';}
  }
  function applyData(data){
   if(typeof data==='string'){try{data=JSON.parse(data);}catch(_){return;}}
@@ -138,7 +138,7 @@ kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#fff
   emit('volts:inventoryRequest',{mode:searchMode?'search':'personal'});
   return true;
  }
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();escClose();}});
+ $('closeInventory').addEventListener('click',escClose);document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();escClose();}});
  render();
  let attempts=0;const timer=setInterval(()=>{attempts++;if(listen()||attempts>100)clearInterval(timer);},100);
  window.VOLTSInventory={setData:applyData};
