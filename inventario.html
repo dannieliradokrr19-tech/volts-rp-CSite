@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080910">
+<title>Inventário | VOLTS RP</title>
+<style>
+:root{--violet:#bd4cff;--pink:#f044c8;--glass:rgba(14,15,27,.48);--line:rgba(220,205,255,.22);--muted:#a8a5b8;--white:#f8f6ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{display:flex;align-items:center;justify-content:center;padding:3.2vh 3vw}
+#inventory{width:min(1160px,96vw);max-height:94vh;display:flex;flex-direction:column;gap:14px;animation:show .22s ease}
+@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.identity,.server{display:flex;align-items:center;gap:12px;min-width:0}
+.server{justify-content:flex-end;text-align:right}
+.logo{width:54px;height:54px;border:1px solid var(--pink);border-radius:12px;background:rgba(20,12,30,.65);display:grid;place-items:center;box-shadow:0 0 18px #bd4cff33;flex-shrink:0;font-weight:1000;font-size:11px;letter-spacing:1px;text-align:center}
+.logo img{width:100%;height:100%;object-fit:contain}
+.player-photo{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#272235;display:none}
+.name{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11px;color:#d0c9df;margin-top:5px}
+.coins{text-align:center;padding:8px 18px;border:1px solid var(--line);border-radius:12px;background:var(--glass);backdrop-filter:blur(14px);font-weight:800;font-size:13px;white-space:nowrap}
+.coins strong{color:#e5a6ff;margin-left:5px}
+.section-title{font-size:12px;letter-spacing:1.5px;font-weight:900;color:#f5dfff;margin:0 0 9px;text-transform:uppercase}
+.panels{display:grid;grid-template-columns:1fr;gap:18px;min-height:0}
+body.search-mode .panels{grid-template-columns:1fr 1fr}
+.panel{min-width:0;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 12px 35px #0002}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.panel-head .section-title{margin:0}
+.capacity-label{font-size:10px;color:#e4d9f1;white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+body.search-mode .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slot{position:relative;aspect-ratio:1.08;min-width:0;border:1px solid rgba(220,205,255,.19);border-radius:9px;background:rgba(255,255,255,.045);display:flex;align-items:center;justify-content:center;cursor:default;transition:.13s}
+.slot.filled{cursor:grab;background:rgba(255,255,255,.075)}
+.slot:active{border-color:var(--pink);background:#bd4cff26}
+.slot.drag-over{border-color:#f18aff;background:#bd4cff35}
+.item-icon{max-width:72%;max-height:68%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 4px #0007)}
+.item-emoji{font-size:clamp(20px,3vw,34px);pointer-events:none}
+.item-name{position:absolute;left:4px;right:4px;bottom:4px;font-size:8px;color:#e7e1ef;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quantity{position:absolute;right:5px;bottom:5px;font-size:10px;font-weight:900;text-shadow:0 1px 4px #000}
+.slot.has-name .quantity{bottom:15px}
+.weight{display:flex;align-items:center;gap:10px;margin-top:11px;font-size:11px;font-weight:800}
+.weight-track{height:5px;flex:1;background:rgba(255,255,255,.16);border-radius:10px;overflow:hidden}
+.weight-fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--pink));border-radius:10px;transition:width .2s}
+.footer{display:flex;align-items:center;justify-content:space-between;color:#eee8f7;font-size:10px}
+.hint{color:#c4bbd2}
+kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#ffffff14;font:inherit}
+#notice{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(12,10,20,.88);font-size:11px;display:none}
+@media(max-width:700px){body{padding:2vh 2vw}#inventory{width:98vw;gap:8px}.top{grid-template-columns:1fr auto;gap:7px}.coins{grid-column:1/-1;grid-row:2;font-size:11px;padding:6px}.server{display:none}.logo{width:42px;height:42px}.player-photo{width:42px;height:42px}.name{font-size:12px}.sub{font-size:9px}.panel{padding:8px}.panels{gap:8px}body.search-mode .panels{grid-template-columns:1fr 1fr}.slots{gap:4px}body.search-mode .slots{grid-template-columns:repeat(3,minmax(0,1fr))}.slot{aspect-ratio:1}.item-name{font-size:7px}.quantity{font-size:9px}.section-title{font-size:9px}.capacity-label{font-size:8px}.weight{font-size:9px;gap:5px}.footer{font-size:9px}}
+</style>
+</head>
+<body>
+<main id="inventory">
+ <header class="top">
+  <div class="identity">
+   <div class="logo" id="brand">VOLTS<br>RP</div>
+   <img id="photo" class="player-photo" alt="Foto do jogador">
+   <div style="min-width:0"><div class="name" id="playerName">Carregando jogador...</div><div class="sub">ID: <span id="playerId">--</span></div></div>
+  </div>
+  <div class="coins">◆ DIAMANTES <strong id="coins">0</strong></div>
+  <div class="server"><div><div class="name">VOLTS ROLEPLAY</div><div class="sub" id="serverStatus">INVENTÁRIO</div></div><div class="logo">VOLTS<br>RP</div></div>
+ </header>
+ <section class="panels">
+  <article class="panel">
+   <div class="panel-head"><h2 class="section-title" id="ownTitle">MOCHILA</h2><span class="capacity-label" id="ownCapacity">0.0 / 40.0 KG</span></div>
+   <div class="slots" id="ownSlots"></div>
+   <div class="weight"><span>⚖</span><span id="ownWeightText">0.0 / 40.0 KG</span><div class="weight-track"><div class="weight-fill" id="ownWeightFill"></div></div></div>
+  </article>
+  <article class="panel" id="otherPanel" hidden>
+   <div class="panel-head"><h2 class="section-title" id="otherTitle">JOGADOR REVISTADO</h2><span class="capacity-label" id="otherCapacity">0.0 / 40.0 KG</span></div>
+   <div class="slots" id="otherSlots"></div>
+   <div class="weight"><span>⚖</span><span id="otherWeightText">0.0 / 40.0 KG</span><div class="weight-track"><div class="weight-fill" id="otherWeightFill"></div></div></div>
+  </article>
+ </section>
+ <footer class="footer"><span class="hint" id="modeHint">Arraste um item para organizar sua mochila.</span><span>FECHAR <kbd>ESC</kbd></span></footer>
+</main>
+<div id="notice"></div>
+<script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ const searchMode=params.get('mode')==='search';
+ if(searchMode) document.body.classList.add('search-mode');
+ const state={player:{name:'Jogador',id:0,photo:'',coins:0},own:{items:[],weight:0,maxWeight:40},other:{name:'Jogador revistado',id:0,items:[],weight:0,maxWeight:40}};
+ const $=id=>document.getElementById(id);
+ function emit(name,data){
+  try{if(window.cef&&typeof window.cef.emit==='function'){window.cef.emit(name,JSON.stringify(data||{}));return true;}}catch(e){}
+  return false;
+ }
+ function notify(message){$('notice').textContent=message;$('notice').style.display='block';setTimeout(()=>$('notice').style.display='none',1800);}
+ function escClose(){emit('volts:inventoryClose',{});try{if(window.cef&&window.cef.emit)window.cef.emit('volts:close',{});}catch(e){}}
+ function safeNumber(v,fallback){const n=Number(v);return Number.isFinite(n)?n:fallback;}
+ function renderSlots(target,items){
+  const root=$(target);root.replaceChildren();
+  const count=searchMode?16:20;
+  for(let i=0;i<count;i++){
+   const item=items[i]||null,slot=document.createElement('div');slot.className='slot'+(item?' filled':'');
+   slot.dataset.index=String(i);slot.dataset.side=target==='ownSlots'?'own':'other';
+   if(item){
+    if(item.icon&&/^https?:|^data:image\//i.test(item.icon)){const img=document.createElement('img');img.className='item-icon';img.src=item.icon;img.alt=item.name||'Item';slot.appendChild(img);}
+    else{const icon=document.createElement('span');icon.className='item-emoji';icon.textContent=item.icon||'📦';slot.appendChild(icon);}
+    const qty=document.createElement('span');qty.className='quantity';qty.textContent=(item.amount||1)+'x';slot.appendChild(qty);
+    if(item.name){slot.classList.add('has-name');const label=document.createElement('span');label.className='item-name';label.textContent=item.name;slot.appendChild(label);}
+    slot.draggable=true;slot.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',JSON.stringify({side:slot.dataset.side,index:i}));});
+   }
+   slot.addEventListener('dragover',e=>{e.preventDefault();slot.classList.add('drag-over');});
+   slot.addEventListener('dragleave',()=>slot.classList.remove('drag-over'));
+   slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('drag-over');let from;try{from=JSON.parse(e.dataTransfer.getData('text/plain'));}catch(_){return;}const to={side:slot.dataset.side,index:i};if(from.side===to.side&&from.index===to.index)return;emit('volts:inventoryMove',{fromSide:from.side,fromSlot:from.index,toSide:to.side,toSlot:to.index});});
+   root.appendChild(slot);
+  }
+ }
+ function renderWeight(side){
+  const data=state[side],prefix=side==='own'?'own':'other',weight=Math.max(0,safeNumber(data.weight,0)),max=Math.max(1,safeNumber(data.maxWeight,40)),pct=Math.min(100,weight/max*100);
+  $(prefix+'Capacity').textContent=weight.toFixed(1)+' / '+max.toFixed(1)+' KG';
+  $(prefix+'WeightText').textContent=weight.toFixed(1)+' / '+max.toFixed(1)+' KG';
+  $(prefix+'WeightFill').style.width=pct+'%';
+ }
+ function render(){
+  $('playerName').textContent=state.player.name||'Jogador';$('playerId').textContent=state.player.id??'--';$('coins').textContent=safeNumber(state.player.coins,0).toLocaleString('pt-BR');
+  if(state.player.photo){$('photo').src=state.player.photo;$('photo').style.display='block';$('brand').style.display='none';}
+  $('ownTitle').textContent='MOCHILA • '+(state.player.name||'VOCÊ');
+  renderSlots('ownSlots',state.own.items);renderWeight('own');
+  $('otherPanel').hidden=!searchMode;
+  if(searchMode){$('otherTitle').textContent='MOCHILA • '+(state.other.name||'JOGADOR REVISTADO')+'  ID: '+(state.other.id||'--');renderSlots('otherSlots',state.other.items);renderWeight('other');$('modeHint').textContent='Arraste itens entre as mochilas para solicitar a transferência.';}
+ }
+ function applyData(data){
+  if(typeof data==='string'){try{data=JSON.parse(data);}catch(_){return;}}
+  if(!data||typeof data!=='object')return;
+  if(data.player)Object.assign(state.player,data.player);
+  if(data.own)Object.assign(state.own,data.own);
+  if(data.other&&searchMode)Object.assign(state.other,data.other);
+  render();
+ }
+ function listen(){
+  if(!window.cef||typeof window.cef.on!=='function')return false;
+  window.cef.on('volts:inventoryData',applyData);
+  window.cef.on('volts:inventoryError',m=>notify(String(m||'Não foi possível abrir o inventário.')));
+  window.cef.on('volts:inventoryUpdated',applyData);
+  window.cef.on('volts:inventoryTransferResult',m=>notify(String(m||'Transferência processada.')));
+  emit('volts:inventoryRequest',{mode:searchMode?'search':'personal'});
+  return true;
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();escClose();}});
+ render();
+ let attempts=0;const timer=setInterval(()=>{attempts++;if(listen()||attempts>100)clearInterval(timer);},100);
+ window.VOLTSInventory={setData:applyData};
+})();
+</script>
+</body>
+</html>
