@@ -92,7 +92,7 @@ kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#fff
   const root=$(target);root.replaceChildren();
   const count=searchMode?16:20;
   for(let i=0;i<count;i++){
-   const item=items[i]||null,slot=document.createElement('div');slot.className='slot'+(item?' filled':'');
+   const item=items.find(x=>Number(x.slot)===i)||null,slot=document.createElement('div');slot.className='slot'+(item?' filled':'');
    slot.dataset.index=String(i);slot.dataset.side=target==='ownSlots'?'own':'other';
    if(item){
     if(item.icon&&/^https?:|^data:image\//i.test(item.icon)){const img=document.createElement('img');img.className='item-icon';img.src=item.icon;img.alt=item.name||'Item';slot.appendChild(img);}
