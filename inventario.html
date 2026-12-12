@@ -103,7 +103,7 @@ kbd{border:1px solid #ffffff55;border-radius:4px;padding:3px 6px;background:#fff
    }
    slot.addEventListener('dragover',e=>{e.preventDefault();slot.classList.add('drag-over');});
    slot.addEventListener('dragleave',()=>slot.classList.remove('drag-over'));
-   slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('drag-over');let from;try{from=JSON.parse(e.dataTransfer.getData('text/plain'));}catch(_){return;}const to={side:slot.dataset.side,index:i};if(from.side===to.side&&from.index===to.index)return;emit('volts:inventoryMove',{fromSide:from.side,fromSlot:from.index,toSide:to.side,toSlot:String(to.index)});});
+   slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('drag-over');let from;try{from=JSON.parse(e.dataTransfer.getData('text/plain'));}catch(_){return;}const to={side:slot.dataset.side,index:i};if(from.side===to.side&&from.index===to.index)return;emit('volts:inventoryMove',{fromSide:from.side,fromSlot:String(from.index),toSide:to.side,toSlot:String(to.index)});});
    root.appendChild(slot);
   }
  }
